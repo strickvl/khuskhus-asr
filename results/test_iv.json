@@ -1,0 +1,623 @@
+{
+  "manifest": "test_iv",
+  "manifest_sha256": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "results": {
+    "khuskhus": {
+      "n": 4560,
+      "empty": 35,
+      "audio_s": 29168.4984375,
+      "wer": 18.35015201500744,
+      "cer": 6.731788258224726,
+      "word_errors": 11347,
+      "words": 61836,
+      "character_errors": 23693,
+      "characters": 351957,
+      "raw": {
+        "wer": 18.78573858390164,
+        "cer": 6.81929174995457,
+        "word_errors": 11597,
+        "words": 61733,
+        "character_errors": 24017,
+        "characters": 352192
+      },
+      "predictions_sha256": "f02ee62660510d47ed9060f12e2c02c9ebae676980a379ccb19d043a04686510",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 22.31404958677686,
+          "cer": 11.04369759356466,
+          "word_errors": 3078,
+          "words": 13794,
+          "character_errors": 8100,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 13.034410844629823,
+          "cer": 3.315349808562478,
+          "word_errors": 500,
+          "words": 3836,
+          "character_errors": 762,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 17.574537393114056,
+          "cer": 5.801790101240866,
+          "word_errors": 7769,
+          "words": 44206,
+          "character_errors": 14831,
+          "characters": 255628
+        }
+      }
+    },
+    "parent": {
+      "n": 4560,
+      "empty": 58,
+      "audio_s": 29168.4984375,
+      "wer": 17.74209198525131,
+      "cer": 6.621263392971301,
+      "word_errors": 10971,
+      "words": 61836,
+      "character_errors": 23304,
+      "characters": 351957,
+      "raw": {
+        "wer": 18.192862812434193,
+        "cer": 6.7102603125567875,
+        "word_errors": 11231,
+        "words": 61733,
+        "character_errors": 23633,
+        "characters": 352192
+      },
+      "predictions_sha256": "2f7396d3f169247499bc69a1939348cebcab5f62aab8fc03a31736598208d721",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 22.40104393214441,
+          "cer": 10.912809325789079,
+          "word_errors": 3090,
+          "words": 13794,
+          "character_errors": 8004,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 11.939520333680917,
+          "cer": 3.18917507831535,
+          "word_errors": 458,
+          "words": 3836,
+          "character_errors": 733,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 16.79183821200742,
+          "cer": 5.698515029652464,
+          "word_errors": 7423,
+          "words": 44206,
+          "character_errors": 14567,
+          "characters": 255628
+        }
+      }
+    },
+    "khuskhus-lm": {
+      "n": 4560,
+      "empty": 108,
+      "audio_s": 29168.4984375,
+      "wer": 19.970567307070315,
+      "cer": 7.9609156800404595,
+      "word_errors": 12349,
+      "words": 61836,
+      "character_errors": 28019,
+      "characters": 351957,
+      "raw": {
+        "wer": 20.403997861759514,
+        "cer": 8.039364891877158,
+        "word_errors": 12596,
+        "words": 61733,
+        "character_errors": 28314,
+        "characters": 352192
+      },
+      "before_rescoring": {
+        "wer": 18.296785044310756,
+        "cer": 6.762189699309859,
+        "word_errors": 11314,
+        "words": 61836,
+        "character_errors": 23800,
+        "characters": 351957
+      },
+      "predictions_sha256": "27e90d4ab7f291538cada858fecf906ae7403fa29574aa72d3c3bde41345c1b0",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 25.453095548789328,
+          "cer": 13.301520212693434,
+          "word_errors": 3511,
+          "words": 13794,
+          "character_errors": 9756,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 13.451511991657977,
+          "cer": 3.8983640793595544,
+          "word_errors": 516,
+          "words": 3836,
+          "character_errors": 896,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 18.825498801067727,
+          "cer": 6.793856698014302,
+          "word_errors": 8322,
+          "words": 44206,
+          "character_errors": 17367,
+          "characters": 255628
+        }
+      }
+    },
+    "parent-lm": {
+      "n": 4560,
+      "empty": 246,
+      "audio_s": 29168.4984375,
+      "wer": 21.600685684714406,
+      "cer": 9.334663041223786,
+      "word_errors": 13357,
+      "words": 61836,
+      "character_errors": 32854,
+      "characters": 351957,
+      "raw": {
+        "wer": 22.028736656245446,
+        "cer": 9.413899236779939,
+        "word_errors": 13599,
+        "words": 61733,
+        "character_errors": 33155,
+        "characters": 352192
+      },
+      "before_rescoring": {
+        "wer": 17.814865127110423,
+        "cer": 6.719854982284768,
+        "word_errors": 11016,
+        "words": 61836,
+        "character_errors": 23651,
+        "characters": 351957
+      },
+      "predictions_sha256": "7ff2b381387d2692ad55bd75640f7abe412d64a96d50de98bee07c14ede99a38",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 28.79512831665942,
+          "cer": 15.94382711841298,
+          "word_errors": 3972,
+          "words": 13794,
+          "character_errors": 11694,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 14.62460896767466,
+          "cer": 5.107901148625131,
+          "word_errors": 561,
+          "words": 3836,
+          "character_errors": 1174,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 19.961091254580825,
+          "cer": 7.818392351385607,
+          "word_errors": 8824,
+          "words": 44206,
+          "character_errors": 19986,
+          "characters": 255628
+        }
+      }
+    },
+    "khuskhus-accuracy": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 59.4896176984281,
+      "cer": 34.07092343666982,
+      "word_errors": 36786,
+      "words": 61836,
+      "character_errors": 119915,
+      "characters": 351957,
+      "raw": {
+        "wer": 59.898271588939465,
+        "cer": 34.13138288206433,
+        "word_errors": 36977,
+        "words": 61733,
+        "character_errors": 120208,
+        "characters": 352192
+      },
+      "predictions_sha256": "e4cc0fbc9b76ef2c543f69060a2f9525de365402d930b60b45baaa4ab66a47ee",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 100.8916920400174,
+          "cer": 78.61476583270843,
+          "word_errors": 13917,
+          "words": 13794,
+          "character_errors": 57660,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 33.05526590198123,
+          "cer": 14.318656456665506,
+          "word_errors": 1268,
+          "words": 3836,
+          "character_errors": 3291,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 48.8644075464869,
+          "cer": 23.06633076188837,
+          "word_errors": 21601,
+          "words": 44206,
+          "character_errors": 58964,
+          "characters": 255628
+        }
+      }
+    },
+    "khuskhus-accuracy-beam": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 85.95640080212173,
+      "cer": 60.95773063186696,
+      "word_errors": 53152,
+      "words": 61836,
+      "character_errors": 214545,
+      "characters": 351957,
+      "raw": {
+        "wer": 86.36871689371974,
+        "cer": 61.00024986371071,
+        "word_errors": 53318,
+        "words": 61733,
+        "character_errors": 214838,
+        "characters": 352192
+      },
+      "predictions_sha256": "acbd8048f1908ad99c0f53dccc8e816bba6ebe0f1328cae5cac6f96f12eb8d39",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 177.8744381615195,
+          "cer": 167.35155770672847,
+          "word_errors": 24536,
+          "words": 13794,
+          "character_errors": 122744,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 64.62460896767466,
+          "cer": 42.8820048729551,
+          "word_errors": 2479,
+          "words": 3836,
+          "character_errors": 9856,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 59.12545808261322,
+          "cer": 32.05634750496816,
+          "word_errors": 26137,
+          "words": 44206,
+          "character_errors": 81945,
+          "characters": 255628
+        }
+      },
+      "generation": {
+        "nbest_sha256": "2d270eb1132f3da0b6e77b2f6d22426b7e6fcd5b2cc95ad2802ef657ba5f23bc",
+        "top_truncated": 0,
+        "all_truncated": 0,
+        "failed_views": 8
+      }
+    },
+    "control-accuracy-beam": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 66.67475257131768,
+      "cer": 34.903127370673126,
+      "word_errors": 41229,
+      "words": 61836,
+      "character_errors": 122844,
+      "characters": 351957,
+      "raw": {
+        "wer": 67.05003806716019,
+        "cer": 34.96672269671088,
+        "word_errors": 41392,
+        "words": 61733,
+        "character_errors": 123150,
+        "characters": 352192
+      },
+      "predictions_sha256": "20b652a53511279cca78f14fb26aabc8aabbb9957d570978567c55ce83bb9b3b",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 113.34638248513846,
+          "cer": 88.49546663030881,
+          "word_errors": 15635,
+          "words": 13794,
+          "character_errors": 64907,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 36.73096976016684,
+          "cer": 14.462234597981205,
+          "word_errors": 1409,
+          "words": 3836,
+          "character_errors": 3324,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 54.709767904809304,
+          "cer": 21.36424804794467,
+          "word_errors": 24185,
+          "words": 44206,
+          "character_errors": 54613,
+          "characters": 255628
+        }
+      },
+      "generation": {
+        "nbest_sha256": "103d0a800ede9da018f9fb19770054bb938331047ade92abf058c56b7d710615",
+        "top_truncated": 0,
+        "all_truncated": 0,
+        "failed_views": 11
+      }
+    },
+    "tiny-ne": {
+      "n": 4560,
+      "empty": 58,
+      "audio_s": 29168.4984375,
+      "wer": 17.74209198525131,
+      "cer": 6.621263392971301,
+      "word_errors": 10971,
+      "words": 61836,
+      "character_errors": 23304,
+      "characters": 351957,
+      "raw": {
+        "wer": 18.192862812434193,
+        "cer": 6.7102603125567875,
+        "word_errors": 11231,
+        "words": 61733,
+        "character_errors": 23633,
+        "characters": 352192
+      },
+      "predictions_sha256": "d394a117b7da2ea62ddd0450b893e8532e318fe8593a40c54f4f444099b49d74",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 22.40104393214441,
+          "cer": 10.912809325789079,
+          "word_errors": 3090,
+          "words": 13794,
+          "character_errors": 8004,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 11.939520333680917,
+          "cer": 3.18917507831535,
+          "word_errors": 458,
+          "words": 3836,
+          "character_errors": 733,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 16.79183821200742,
+          "cer": 5.698515029652464,
+          "word_errors": 7423,
+          "words": 44206,
+          "character_errors": 14567,
+          "characters": 255628
+        }
+      }
+    },
+    "shrota-web-beam": {
+      "n": 4560,
+      "empty": 1,
+      "audio_s": 29168.4984375,
+      "wer": 34.4863833365677,
+      "cer": 13.462724139596599,
+      "word_errors": 21325,
+      "words": 61836,
+      "character_errors": 47383,
+      "characters": 351957,
+      "raw": {
+        "wer": 34.93431390018305,
+        "cer": 13.54090950390696,
+        "word_errors": 21566,
+        "words": 61733,
+        "character_errors": 47690,
+        "characters": 352192
+      },
+      "predictions_sha256": "94b3d1588fc9476d1b58aa312b95545bf4c64da81ea07af5d6e8b03eb5f3d390",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 39.096708713933594,
+          "cer": 17.49676187879201,
+          "word_errors": 5393,
+          "words": 13794,
+          "character_errors": 12833,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 16.11053180396246,
+          "cer": 4.229028889662374,
+          "word_errors": 618,
+          "words": 3836,
+          "character_errors": 972,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 34.642356241234225,
+          "cer": 13.13549376437636,
+          "word_errors": 15314,
+          "words": 44206,
+          "character_errors": 33578,
+          "characters": 255628
+        }
+      }
+    },
+    "canary-int8": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 13.901287276020442,
+      "cer": 4.6255650548220375,
+      "word_errors": 8596,
+      "words": 61836,
+      "character_errors": 16280,
+      "characters": 351957,
+      "raw": {
+        "wer": 14.326211264639658,
+        "cer": 4.712770307105215,
+        "word_errors": 8844,
+        "words": 61733,
+        "character_errors": 16598,
+        "characters": 352192
+      },
+      "predictions_sha256": "6de135d64efb6366ed11385a8195138b6953c94d00237cd8eb3ac4e6a5137550",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 17.71059881107728,
+          "cer": 8.041447951462267,
+          "word_errors": 2443,
+          "words": 13794,
+          "character_errors": 5898,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 7.820646506777893,
+          "cer": 1.6750783153498086,
+          "word_errors": 300,
+          "words": 3836,
+          "character_errors": 385,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 13.240284124327015,
+          "cer": 3.9107609495047493,
+          "word_errors": 5853,
+          "words": 44206,
+          "character_errors": 9997,
+          "characters": 255628
+        }
+      }
+    },
+    "omni-hf-base": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 60.46477779934019,
+      "cer": 25.379520793733324,
+      "word_errors": 37389,
+      "words": 61836,
+      "character_errors": 89325,
+      "characters": 351957,
+      "raw": {
+        "wer": 60.82484246675198,
+        "cer": 25.448051063056514,
+        "word_errors": 37549,
+        "words": 61733,
+        "character_errors": 89626,
+        "characters": 352192
+      },
+      "predictions_sha256": "ce1d50272cb8c537c43cc92d2f5c33e6061e0350be7ca5fae980a7f364f868f5",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 84.54400463969841,
+          "cer": 47.00252232599359,
+          "word_errors": 11662,
+          "words": 13794,
+          "character_errors": 34474,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 36.31386861313869,
+          "cer": 11.516707274625826,
+          "word_errors": 1393,
+          "words": 3836,
+          "character_errors": 2647,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 55.0468262226847,
+          "cer": 20.421863019700503,
+          "word_errors": 24334,
+          "words": 44206,
+          "character_errors": 52204,
+          "characters": 255628
+        }
+      }
+    },
+    "ngo-v3": {
+      "n": 4560,
+      "empty": 0,
+      "audio_s": 29168.4984375,
+      "wer": 17.20518791642409,
+      "cer": 6.3550376892631775,
+      "word_errors": 10639,
+      "words": 61836,
+      "character_errors": 22367,
+      "characters": 351957,
+      "raw": {
+        "wer": 17.659922569776295,
+        "cer": 6.444780119934581,
+        "word_errors": 10902,
+        "words": 61733,
+        "character_errors": 22698,
+        "characters": 352192
+      },
+      "predictions_sha256": "0ef0930bbb8cac5ffe5315580d55c09d6453a684edf24653eecc7d39b0772a4f",
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 20.74815137016094,
+          "cer": 9.657100006817098,
+          "word_errors": 2862,
+          "words": 13794,
+          "character_errors": 7083,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 16.94473409801877,
+          "cer": 7.000522102332057,
+          "word_errors": 650,
+          "words": 3836,
+          "character_errors": 1609,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 16.122245848979777,
+          "cer": 5.349570469588621,
+          "word_errors": 7127,
+          "words": 44206,
+          "character_errors": 13675,
+          "characters": 255628
+        }
+      }
+    }
+  }
+}

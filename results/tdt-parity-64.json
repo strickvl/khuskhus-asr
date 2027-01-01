@@ -1,0 +1,20 @@
+{
+  "search": {
+    "asr_sha256": "9f59f5c2aa0f740bc4a312eabcca98386d32cae0858eafffc0c379816ec05ceb",
+    "beam": 64,
+    "k": 128,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89"
+  },
+  "n": 305,
+  "alternatives": 39040,
+  "inputs_sha256": [
+    "f728b2847c279208ce3446253ddc1c5b551ab8d60658a471ffbebd59fc5db7f6",
+    "724ef04ae12d5bbf1617ae6d82cf04ac6ad8c353c60acc1c00988d35a22e9fec"
+  ],
+  "identical_output_sha256": "5781a2d6bedeaaa051f24ba3ba397239bf3bcdea2836e53cb91e26293150c17a"
+}

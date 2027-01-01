@@ -1,0 +1,118 @@
+{
+  "manifest": "dev_fleurs",
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "first": "lowprobe-low",
+  "results": {
+    "lowprobe-low": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 25.07668711656442,
+      "cer": 8.980751391465677,
+      "word_errors": 1308,
+      "words": 5216,
+      "character_errors": 3098,
+      "characters": 34496,
+      "raw": {
+        "wer": 27.87550744248985,
+        "cer": 9.799045829116668,
+        "word_errors": 1442,
+        "words": 5173,
+        "character_errors": 3389,
+        "characters": 34585
+      },
+      "stream": {
+        "clips_with_partial": 305,
+        "clips_with_greedy_tail": 295,
+        "median_first_partial_audio_s": 1.28,
+        "chunks": 10338
+      },
+      "predictions_sha256": "8dd6a35bd703b37cdb5d60d9929dc918c688f295e37bcde2c79ca4e7f5e1a723"
+    },
+    "lowprobe-regular": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 24.86579754601227,
+      "cer": 8.922773654916512,
+      "word_errors": 1297,
+      "words": 5216,
+      "character_errors": 3078,
+      "characters": 34496,
+      "raw": {
+        "wer": 27.70152716025517,
+        "cer": 9.749891571490531,
+        "word_errors": 1433,
+        "words": 5173,
+        "character_errors": 3372,
+        "characters": 34585
+      },
+      "stream": {
+        "clips_with_partial": 305,
+        "clips_with_greedy_tail": 130,
+        "median_first_partial_audio_s": 1.28,
+        "chunks": 10338
+      },
+      "predictions_sha256": "6a5d96f64887a7979fd4bb65eba5650fb91b2bec657eba33c42ca063a5a288e1",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.21088957055214724,
+        "ci95_pp": [
+          0.03952549645315296,
+          0.4441488746798467
+        ]
+      }
+    }
+  },
+  "implementation": {
+    "default_sha256": "e655e2feceeb76cf4190e09260b620ef529b33ded5a3d1fbc4224f98eb047d7c",
+    "alternative_sha256": "0a2af7be6b13637d8513d5e4dbbc4fb08dd6034e4a5bbb38b536c0911cc06bdb",
+    "difference": "TinyASR Options.low_cpu = true for the alternative only"
+  },
+  "cpu": "Apple M5 Pro",
+  "order": [
+    "lowprobe-regular",
+    "lowprobe-low"
+  ],
+  "runs": {
+    "lowprobe-regular": {
+      "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+      "bytes": 36982211,
+      "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3",
+      "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "threads": 4,
+      "mode": "stream",
+      "warmup": true,
+      "beam": 4,
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.7200000000003,
+      "elapsed_s": 642.3957010000001,
+      "wall_s": 643.4055245000054,
+      "speed_x": 5.082101257710627,
+      "wall_x": 5.0741249114033256,
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "predictions_sha256": "6a5d96f64887a7979fd4bb65eba5650fb91b2bec657eba33c42ca063a5a288e1"
+    },
+    "lowprobe-low": {
+      "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+      "bytes": 36982211,
+      "binary_sha256": "9fcbffc75bf793f6fa6503de1b2dc5cc8fa7d09fc4005c917837578d2e3aba4e",
+      "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "threads": 4,
+      "mode": "stream",
+      "warmup": true,
+      "beam": 4,
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.7200000000003,
+      "elapsed_s": 388.1732970000001,
+      "wall_s": 389.26333049999084,
+      "speed_x": 8.410470336912432,
+      "wall_x": 8.386918942009302,
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "predictions_sha256": "8dd6a35bd703b37cdb5d60d9929dc918c688f295e37bcde2c79ca4e7f5e1a723"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+95897fc62050992d00d50de64a3b28623ae4d015703307a568aa3c982b8d0721  data/raw/omni-hf/README.md
+5ed8f5c0c1dbe3aabfd891325c4ff3d24aa7822afacb745362e27fa9557a4618  data/raw/omni-hf/chat_template.jinja
+d00d46c690d04483594a47d8d2943ecd296e9d81b2a3b5adac919a171bebb548  data/raw/omni-hf/config.json
+e315bc08fe2a47be04f673ad6348692886964c213a833e6f44227c5e59387226  data/raw/omni-hf/generation_config.json
+904d4b1c1ace4ae3b97dd234bb8c12c9f9f5caeb0ea1dde1b793ec4228e9a2d4  data/raw/omni-hf/model.safetensors
+4e217cf9d0feb7d86be83f8832c56b4d01382a75c60cc2f1bf4981fc0fddbb7d  data/raw/omni-hf/processor_config.json
+89ed0c8024c2dcea89dd4f24548ae866aa32a4d5f667af4b56a0fd476c7676ac  data/raw/omni-hf/tokenizer.json
+5ba358bea7bf06439974207942f537c059aaee1aaed7a2b498d91dc1d754e0f4  data/raw/omni-hf/tokenizer_config.json

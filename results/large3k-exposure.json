@@ -1,0 +1,68 @@
+{
+  "method": "CPU sampler replay before augmentation",
+  "ranks": 2,
+  "steps": 9600,
+  "duration": 195.0,
+  "seed": 42,
+  "mix_sha256": "280dc01d714585f226603c495409c40ed0a55d4a54969efdd7e552fb6c7cb508",
+  "batch_ids_sha256": [
+    "749ca2db3bab03c39f33af26cb500c1ce9fb0610fb297b36118c58cf45fb3ee1",
+    "5cba43de32b3e3bbdadd136204ad1cbf0cd7b404333ad92def0d6a0a16782e4f"
+  ],
+  "sources": {
+    "fleurs": {
+      "pool": 3319,
+      "seen": 3319,
+      "draws": 32610,
+      "hours": 105.85598333333333,
+      "unique_hours": 11.14475,
+      "seen_ids_sha256": "573d01892beaaef786872b959388ab4fcea4b135ecc9ca91c1c12837b1bb5b5e"
+    },
+    "slr54": {
+      "pool": 151900,
+      "seen": 151847,
+      "draws": 249657,
+      "hours": 239.67277777777778,
+      "unique_hours": 146.3635,
+      "seen_ids_sha256": "b7656ac1ae7bb65e45ccf5bbbb496ff44c81182fa5505398b9492f5e628fedd6"
+    },
+    "parliament": {
+      "pool": 25552,
+      "seen": 25551,
+      "draws": 116069,
+      "hours": 136.0468688888889,
+      "unique_hours": 30.22274277777778,
+      "seen_ids_sha256": "04ddbcc336700d2cf5763f2172b60bf2af25e6c09ab735efecc13844f2734d37"
+    },
+    "iv": {
+      "pool": 180162,
+      "seen": 142593,
+      "draws": 142593,
+      "hours": 283.92653072916664,
+      "unique_hours": 283.92653072916664,
+      "seen_ids_sha256": "fc24cbcb8f7580b9ef9846f36795eccb1d5fa05fcb9937d4b99571f099bbcc8e"
+    }
+  },
+  "verified_optimizer_inputs": [
+    {
+      "rank": 0,
+      "ranks": 2,
+      "steps": 9600,
+      "seed": 42,
+      "duration": 195.0,
+      "mix_sha256": "280dc01d714585f226603c495409c40ed0a55d4a54969efdd7e552fb6c7cb508",
+      "draws": 269111,
+      "batch_ids_sha256": "749ca2db3bab03c39f33af26cb500c1ce9fb0610fb297b36118c58cf45fb3ee1"
+    },
+    {
+      "rank": 1,
+      "ranks": 2,
+      "steps": 9600,
+      "seed": 42,
+      "duration": 195.0,
+      "mix_sha256": "280dc01d714585f226603c495409c40ed0a55d4a54969efdd7e552fb6c7cb508",
+      "draws": 271818,
+      "batch_ids_sha256": "5cba43de32b3e3bbdadd136204ad1cbf0cd7b404333ad92def0d6a0a16782e4f"
+    }
+  ]
+}

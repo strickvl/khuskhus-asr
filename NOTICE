@@ -1,0 +1,68 @@
+KhusKhus Nepali speech recognition
+Copyright 2027 Alex Strick van Linschoten
+
+KhusKhus model contributions are licensed under CC BY-SA 4.0.
+See MODEL_LICENSE.md and https://creativecommons.org/licenses/by-sa/4.0/
+
+The code builds on the TakTak ASR training and evaluation workflow, Telegram
+TinyASR, and the Rust TinyASR runtime by dkaraush. The copy of the Apache
+License in LICENSE applies to the project code. Changes include the Nepali
+data preparation, vocabulary and training recipe, Nepali sentence endings,
+streaming measurements, and optional language-model scoring. The separate
+file decoder patches the pinned Rust runtime to expose alternative paths,
+score token trigrams, share decoder states and index duplicate paths.
+
+https://github.com/strickvl/taktak-asr
+https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239
+https://github.com/k2-fsa/icefall/tree/b7d623af542d6100cbe0e982bf69ca36dbc5fe83
+
+Model and data credits
+
+khuskhus-ne.tzf.gz adapts Telegram Messenger's Bengali TinyASR checkpoint
+(Apache 2.0) with a new Nepali vocabulary and output layers, additional
+speech training and mixed-precision quantization. Telegram credits ESPnet
+YODAS v3 for pretraining (CC BY 3.0). Setup downloads Silero VAD (MIT)
+separately. Upstream models and documents retain their original terms.
+https://huggingface.co/datasets/espnet/yodas3
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/snakers4/silero-vad
+
+The historical TinyASR-ne by siddarthan007 (Apache 2.0, revision
+e66fdf9f4206b59f36da458312aa9e80824b235f) provided a comparison and
+screened Parliament transcripts. Telegram's six-language Indic checkpoint
+was a separate experiment. Neither checkpoint is bundled.
+https://huggingface.co/siddarthan007
+
+The separate GPU research decoder uses Meta's Omnilingual ASR via the
+hf-audio Transformers conversion. Its base weights are a separate download.
+The Nepali text weights, search and reranking are part of this project.
+https://github.com/facebookresearch/omnilingual-asr
+https://huggingface.co/hf-audio/omniasr-llm-7b-v2/tree/fb443900ac5b6eb2596459d3499657eb28690801
+
+Google FLEURS, Conneau et al. (2022), ne_np, CC BY 4.0
+https://huggingface.co/datasets/google/fleurs
+https://creativecommons.org/licenses/by/4.0/
+
+Google OpenSLR 54, Kjartansson, Sarin, Pipatsrisawat, Jansche and Ha (2018)
+Copyright 2016, 2017, 2018 Google, Inc.
+Crowd-Sourced Speech Corpora for Javanese, Sundanese, Sinhala, Nepali, and
+Bangladeshi Bengali. SLTU, pages 52-55. CC BY-SA 4.0
+https://doi.org/10.21437/SLTU.2018-11
+https://www.openslr.org/54/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+AI4Bharat IndicVoices, Nepali training recordings, CC BY 4.0
+https://huggingface.co/datasets/ai4bharat/IndicVoices
+
+Kiran Pantha, Nepali Parliament DS v2, CC BY 4.0. The code repository
+includes the zero-based row exclusions from our transcription screen.
+https://huggingface.co/datasets/kiranpantha/no-filter-raw-NepaliParliamentDSv2
+
+AI4Bharat IndicCorpV2, Nepali text, CC0 as identified by its publisher
+https://huggingface.co/datasets/ai4bharat/IndicCorpV2
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Training uses screened audio, normalized labels, resampling, augmentation
+and quantization. No source recordings, transcripts or training text are
+included in the release. The source licenses are listed for attribution.

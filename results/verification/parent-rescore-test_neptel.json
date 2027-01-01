@@ -1,0 +1,7 @@
+{
+  "mode": "parent-rescore",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "predictions_sha256": {
+    "parent-lm": "74147785c77b33f1df9d0c0b815f51deefc28daabe639f8313184169e8c3aa9c"
+  }
+}

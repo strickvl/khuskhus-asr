@@ -1,0 +1,7 @@
+{
+  "mode": "rescore",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "predictions_sha256": {
+    "khuskhus-lm": "aab45d6cc31a4051b540d4c1251efb9b15b248e9b7a1ce20ac02e6b23c88e008"
+  }
+}

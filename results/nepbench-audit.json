@@ -1,0 +1,29 @@
+{
+  "manifest_sha256": "c07d978bfd9f50963997594fa482211a4549492a7e9f6148e4ec85f5c342af36",
+  "sources": {
+    "fleurs": {
+      "manifest_sha256": "7c58ed1160eb4229e778b9f4dc3780fe9d62292c18da7f015f9ba9335efe68f5",
+      "audio": 0,
+      "prompts": 0
+    },
+    "slr54": {
+      "manifest_sha256": "cb86548094f1a598dcfd402487bd411c7dcf2001f5b942fd137386041b170a8c",
+      "audio": 0,
+      "prompts": 0
+    },
+    "parliament": {
+      "manifest_sha256": "8e080b1b642e456ba89ee98b43a957ee7ba16007ba897af9abb3e08c845b0e6d",
+      "audio": 0,
+      "prompts": 0
+    },
+    "iv": {
+      "manifest_sha256": "039ac05d1652bc4543f379d9f04af54e6babcdd72880e03778613c5461f7e392",
+      "audio": 0,
+      "prompts": 0
+    }
+  },
+  "web_text": {
+    "sha256": "7924cc443c5af187c6b890468c4a3e3ec2e4bda8aeb7c2bd13682be9bcdc5b0c",
+    "complete_sentences": 0
+  }
+}

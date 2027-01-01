@@ -1,0 +1,67 @@
+{
+  "shares": {
+    "fleurs": 0.16,
+    "parliament": 0.2,
+    "iv": 0.64
+  },
+  "data": {
+    "valid": {
+      "clips": 302,
+      "hours": 0.8887166666666667,
+      "mean_s": 10.593973509933775,
+      "speakers_with_id": 0,
+      "id_hash": "a38002d0d4ff640c764e2a5c109d0dd8a6514b2afe2ad0a62777cdc606281ce1",
+      "removed": {
+        "duration": 1,
+        "unknown": 2
+      }
+    },
+    "fleurs": {
+      "clips": 3319,
+      "hours": 11.14475,
+      "mean_s": 12.088309731846941,
+      "speakers_with_id": 0,
+      "id_hash": "573d01892beaaef786872b959388ab4fcea4b135ecc9ca91c1c12837b1bb5b5e",
+      "removed": {
+        "duration": 13
+      }
+    },
+    "parliament": {
+      "clips": 25552,
+      "hours": 30.22742,
+      "mean_s": 4.258716030056355,
+      "speakers_with_id": 0,
+      "id_hash": "afeed20878cd05615199ebff4d1c713c5f8c193712f4a0f4e94e5bdb52d5ad2d",
+      "removed": {
+        "duration": 5,
+        "rate": 6,
+        "audio_or_id_overlap": 1
+      }
+    },
+    "iv": {
+      "clips": 180162,
+      "hours": 389.24897427083334,
+      "mean_s": 7.777979304043028,
+      "speakers_with_id": 945,
+      "id_hash": "f73ec182f0ef82a8b99718fc9e7c952ded724750d1c21e024f50a19178d394f7",
+      "removed": {
+        "held_out_prompt": 20070,
+        "duration": 6857,
+        "rate": 182,
+        "non_nepali_or_placeholder": 3
+      }
+    }
+  },
+  "holdouts": {
+    "dev_fleurs": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+    "test_fleurs": "a2f47419d9fbf1f5ffaf984b0c2324467b4879f1459b838898ac5de0534640b6",
+    "test_neptel": "11e6c5da9d938a237aaeb058c39a35578421acd72f79a6bdbf397bdaac7d045f",
+    "test_pvspeech": "c58684118a35c411be27a46b6b459c4a4dfc1f3024fbfd3989a776c17dea22f4",
+    "test_slr43": "c131a961e50e4045b54d9582e68aba842d41b8b14959275c017833d93e4f6acb",
+    "test_slr54": "bf6033cdfe4da9629300b6ecf4f741c89b4d38480f280ad3ed17de6c4c84d4ad",
+    "dev_iv": "778134b11a208418fda475f021084c72f5922940cd299c4b95d5845d60185add",
+    "test_iv": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5"
+  },
+  "order_seed": 20261231,
+  "tokenizer_sha256": "eea9ab74577befd6c56c062787ac12ed54a5788b833c388f47925286b98b8b13"
+}

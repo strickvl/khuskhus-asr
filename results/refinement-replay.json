@@ -1,0 +1,68 @@
+{
+  "original_sha256": "df3feae200beb07d0b60892421ce4bc17dc161f0d838ee0e06ad4fd501fb4f25",
+  "script_sha256": "4bb6706fe8f6935bb0e7b91060dd72cf4eb2f05a26201c42af83a65392946958",
+  "arguments": [
+    "--data",
+    "probe",
+    "--seconds",
+    "24",
+    "--batch",
+    "3",
+    "--steps",
+    "3",
+    "--init",
+    "exp/bn-extend/full/soup.pt"
+  ],
+  "reference": {
+    "before_repeat": {
+      "changed_tensors": 477,
+      "tensors": 574,
+      "max_abs": 8.463859558105469e-06,
+      "mean_abs": 7.967510680743295e-09,
+      "above_1e_minus_6": 4248,
+      "elements": 65480801
+    },
+    "after_repeat": {
+      "changed_tensors": 482,
+      "tensors": 574,
+      "max_abs": 8.404254913330078e-06,
+      "mean_abs": 1.094733593343943e-08,
+      "above_1e_minus_6": 6813,
+      "elements": 65480801
+    },
+    "before_after": {
+      "changed_tensors": 464,
+      "tensors": 574,
+      "max_abs": 8.225440979003906e-06,
+      "mean_abs": 5.386767720053501e-09,
+      "above_1e_minus_6": 1051,
+      "elements": 65480801
+    }
+  },
+  "expected_edits": {
+    "before_repeat": {
+      "changed_tensors": 474,
+      "tensors": 574,
+      "max_abs": 8.463859558105469e-06,
+      "mean_abs": 9.562164797350758e-09,
+      "above_1e_minus_6": 8030,
+      "elements": 65480801
+    },
+    "after_repeat": {
+      "changed_tensors": 476,
+      "tensors": 574,
+      "max_abs": 8.404254913330078e-06,
+      "mean_abs": 1.0592192438239787e-08,
+      "above_1e_minus_6": 9452,
+      "elements": 65480801
+    },
+    "before_after": {
+      "changed_tensors": 475,
+      "tensors": 574,
+      "max_abs": 8.702278137207031e-06,
+      "mean_abs": 1.6254047416378308e-08,
+      "above_1e_minus_6": 18111,
+      "elements": 65480801
+    }
+  }
+}

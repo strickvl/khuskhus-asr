@@ -1,0 +1,229 @@
+{
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "audio_sha256": "9c6006b0a6ec18dec65b79ca66ce0d7815ee412b0a0f11a49fdd64773e01fafa",
+  "n": 305,
+  "results": {
+    "bn-large-act": {
+      "runs": [
+        {
+          "name": "bn-large-act",
+          "metrics": {
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.72,
+            "wer": 24.808282208588956,
+            "cer": 8.867694805194805,
+            "word_errors": 1294,
+            "words": 5216,
+            "character_errors": 3059,
+            "characters": 34496,
+            "raw": {
+              "wer": 27.58554030543205,
+              "cer": 9.683388752349284,
+              "word_errors": 1427,
+              "words": 5173,
+              "character_errors": 3349,
+              "characters": 34585
+            }
+          },
+          "run": {
+            "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+            "bytes": 36982211,
+            "binary_sha256": "60c48bbbd43f06ffab26801d1e3468bfc0a9baeede8fe46ddd63e7b0a320164a",
+            "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+            "threads": 3,
+            "mode": "file",
+            "warmup": false,
+            "beam": 4,
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.7200000000003,
+            "elapsed_s": 108.6762289999999,
+            "wall_s": 109.36711727498914,
+            "speed_x": 30.04079208526828,
+            "wall_x": 29.851019953203064,
+            "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+            "predictions_sha256": "d40e264120255bcca54cff2195248fd1323188335c1a089691716e885391d27f"
+          }
+        },
+        {
+          "name": "mac-bn-large-act",
+          "metrics": {
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.72,
+            "wer": 24.942484662576685,
+            "cer": 8.945964749536179,
+            "word_errors": 1301,
+            "words": 5216,
+            "character_errors": 3086,
+            "characters": 34496,
+            "raw": {
+              "wer": 27.70152716025517,
+              "cer": 9.758565852248084,
+              "word_errors": 1433,
+              "words": 5173,
+              "character_errors": 3375,
+              "characters": 34585
+            }
+          },
+          "run": {
+            "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+            "bytes": 36982211,
+            "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3",
+            "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+            "threads": 3,
+            "mode": "file",
+            "warmup": false,
+            "beam": 4,
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.7200000000003,
+            "elapsed_s": 48.511084000000025,
+            "wall_s": 49.189490083022974,
+            "speed_x": 67.29843431245524,
+            "wall_x": 66.37027532689895,
+            "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+            "predictions_sha256": "e0d08780a867248c393a9e5569ea37bc15d65729d764dd093e59f5e6683bebe2"
+          }
+        }
+      ],
+      "changed": 30,
+      "changed_normalized": 30,
+      "second_minus_first": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.13420245398773006,
+        "ci95_pp": [
+          -0.03830720476458085,
+          0.3003688056564324
+        ]
+      }
+    },
+    "bnlarge-tfsa-ort": {
+      "runs": [
+        {
+          "name": "bnlarge-tfsa-ort",
+          "metrics": {
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.72,
+            "wer": 21.395705521472394,
+            "cer": 8.183557513914657,
+            "word_errors": 1116,
+            "words": 5216,
+            "character_errors": 2823,
+            "characters": 34496,
+            "raw": {
+              "wer": 24.45389522520781,
+              "cer": 9.096429087754807,
+              "word_errors": 1265,
+              "words": 5173,
+              "character_errors": 3146,
+              "characters": 34585
+            },
+            "before_rescoring": {
+              "wer": 23.466257668711656,
+              "cer": 8.534322820037106,
+              "word_errors": 1224,
+              "words": 5216,
+              "character_errors": 2944,
+              "characters": 34496
+            }
+          },
+          "run": {
+            "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+            "bytes": 36982211,
+            "binary_sha256": "a5e88c7f5578030826f272499ed002a38f3cfe680968efda65f12f7084db142b",
+            "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+            "threads": 4,
+            "mode": "file",
+            "warmup": false,
+            "beam": 32,
+            "rescorer": {
+              "config.json": "ee43916517ec6b4202a4161c65a4e4d4163f66312be7f488a9e10c906a8f16ca",
+              "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+              "lm.onnx": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+              "trigram.bin": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef"
+            },
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.7200000000003,
+            "elapsed_s": 369.1876563100193,
+            "wall_s": 370.0185319080192,
+            "speed_x": 8.842982543431802,
+            "wall_x": 8.82312565039731,
+            "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+            "predictions_sha256": "e5e038ed680cd503ee8c7930d1c2c47af0a5e9c8f0dae69efdc31c909258c50f"
+          }
+        },
+        {
+          "name": "mac-bnlarge-tfsa-ort",
+          "metrics": {
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.72,
+            "wer": 21.414877300613497,
+            "cer": 8.145871985157699,
+            "word_errors": 1117,
+            "words": 5216,
+            "character_errors": 2810,
+            "characters": 34496,
+            "raw": {
+              "wer": 24.47322636767833,
+              "cer": 9.058840537805407,
+              "word_errors": 1266,
+              "words": 5173,
+              "character_errors": 3133,
+              "characters": 34585
+            },
+            "before_rescoring": {
+              "wer": 23.466257668711656,
+              "cer": 8.543019480519481,
+              "word_errors": 1224,
+              "words": 5216,
+              "character_errors": 2947,
+              "characters": 34496
+            }
+          },
+          "run": {
+            "sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+            "bytes": 36982211,
+            "binary_sha256": "efec72e87277efd315a162fb0fc6947edc06bb8a375b43c9d5dd5e93989a0787",
+            "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+            "threads": 4,
+            "mode": "file",
+            "warmup": false,
+            "beam": 32,
+            "rescorer": {
+              "config.json": "ee43916517ec6b4202a4161c65a4e4d4163f66312be7f488a9e10c906a8f16ca",
+              "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+              "lm.onnx": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+              "trigram.bin": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef"
+            },
+            "n": 305,
+            "empty": 0,
+            "audio_s": 3264.7200000000003,
+            "elapsed_s": 125.74075545343882,
+            "wall_s": 126.67193070799112,
+            "speed_x": 25.963896814735694,
+            "wall_x": 25.77303418170798,
+            "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+            "predictions_sha256": "7768d40635551ad3f9e025f59ad1b09a7018c33f7c1ec3e7845800c71f4a95ea"
+          }
+        }
+      ],
+      "changed": 22,
+      "changed_normalized": 22,
+      "second_minus_first": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.019171779141104295,
+        "ci95_pp": [
+          -0.1883354718426057,
+          0.2313174978233978
+        ]
+      }
+    }
+  }
+}

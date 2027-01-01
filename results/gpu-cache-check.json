@@ -1,0 +1,57 @@
+{
+  "ordinary": {
+    "search": {
+      "asr_sha256": "29ab54f2b6223cfec69f8948afcd85a2f6e00de91e59a86273d3e0f6e8986969",
+      "beam": 6,
+      "k": 6,
+      "settings": {
+        "base": "hf-audio/omniasr-llm-7b-v2",
+        "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+        "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+        "beams": 6,
+        "batch": 1,
+        "length_penalty": 1.0,
+        "views": 3
+      },
+      "nbest_sha256": "6c1ca7c7ca2ffd8d4d5bd33be0be604be0669b35389f850612af6cd2a4023dec",
+      "manifest_sha256": "5174e74e704c42261f92f57789a3bf048954d5a848d6e58ec95ad9ccd5dbaf6c"
+    },
+    "elapsed_s": 49.4,
+    "peak_reserved_gib": 23.04,
+    "clips": 7,
+    "alternatives": 42
+  },
+  "shared": {
+    "search": {
+      "asr_sha256": "b24c14b6816d0032e1c6833f08d7717dc000d6eb832f248f81a97c1bf9ce4fd3",
+      "beam": 6,
+      "k": 6,
+      "settings": {
+        "base": "hf-audio/omniasr-llm-7b-v2",
+        "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+        "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+        "beams": 6,
+        "batch": 1,
+        "length_penalty": 1.0,
+        "views": 3,
+        "share_prefix": true
+      },
+      "nbest_sha256": "6c1ca7c7ca2ffd8d4d5bd33be0be604be0669b35389f850612af6cd2a4023dec",
+      "manifest_sha256": "5174e74e704c42261f92f57789a3bf048954d5a848d6e58ec95ad9ccd5dbaf6c"
+    },
+    "elapsed_s": 34.7,
+    "peak_reserved_gib": 19.06,
+    "clips": 7,
+    "alternatives": 42
+  },
+  "durations_s": [
+    3.18,
+    4.86,
+    9.96,
+    13.38,
+    18.6,
+    39.9,
+    38.0
+  ],
+  "exact_match": true
+}

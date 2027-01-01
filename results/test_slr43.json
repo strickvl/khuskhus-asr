@@ -1,0 +1,275 @@
+{
+  "manifest": "test_slr43",
+  "manifest_sha256": "c131a961e50e4045b54d9582e68aba842d41b8b14959275c017833d93e4f6acb",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "results": {
+    "khuskhus": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 21.68945917046542,
+      "cer": 6.178936011287243,
+      "word_errors": 3854,
+      "words": 17769,
+      "character_errors": 7445,
+      "characters": 120490,
+      "raw": {
+        "wer": 21.88643142551635,
+        "cer": 6.212406560858852,
+        "word_errors": 3889,
+        "words": 17769,
+        "character_errors": 7488,
+        "characters": 120533
+      },
+      "predictions_sha256": "218a5debac938a147b9a2ed2836362048626ae5985e7101d7b04d689930e72a1"
+    },
+    "parent": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 24.148798469244188,
+      "cer": 5.497551664038509,
+      "word_errors": 4291,
+      "words": 17769,
+      "character_errors": 6624,
+      "characters": 120490,
+      "raw": {
+        "wer": 24.238842928696045,
+        "cer": 5.532094944952835,
+        "word_errors": 4307,
+        "words": 17769,
+        "character_errors": 6668,
+        "characters": 120533
+      },
+      "predictions_sha256": "dc1323704fab673a698cfae7305b657ed902692cd33ceb5ca0b046d170fc663c"
+    },
+    "khuskhus-lm": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 19.787269964544993,
+      "cer": 6.110880571001743,
+      "word_errors": 3516,
+      "words": 17769,
+      "character_errors": 7363,
+      "characters": 120490,
+      "raw": {
+        "wer": 19.978614440880186,
+        "cer": 6.144375399268251,
+        "word_errors": 3550,
+        "words": 17769,
+        "character_errors": 7406,
+        "characters": 120533
+      },
+      "before_rescoring": {
+        "wer": 20.547020091170015,
+        "cer": 5.992198522698979,
+        "word_errors": 3651,
+        "words": 17769,
+        "character_errors": 7220,
+        "characters": 120490
+      },
+      "predictions_sha256": "046174402a923aae1d34ce0da77e7216939e6e5e817f796b244efb0b25dada36"
+    },
+    "parent-lm": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 20.929709043840397,
+      "cer": 5.846958253796996,
+      "word_errors": 3719,
+      "words": 17769,
+      "character_errors": 7045,
+      "characters": 120490,
+      "raw": {
+        "wer": 21.070403511733918,
+        "cer": 5.879717587714568,
+        "word_errors": 3744,
+        "words": 17769,
+        "character_errors": 7087,
+        "characters": 120533
+      },
+      "before_rescoring": {
+        "wer": 21.76262029377005,
+        "cer": 5.059341024151382,
+        "word_errors": 3867,
+        "words": 17769,
+        "character_errors": 6096,
+        "characters": 120490
+      },
+      "predictions_sha256": "6bc1b06caae47b5a11abdd425b0565b6f747e7cb05faf2bcd35314c2b58639de"
+    },
+    "khuskhus-accuracy": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 22.302887050481175,
+      "cer": 5.963980413312308,
+      "word_errors": 3963,
+      "words": 17769,
+      "character_errors": 7186,
+      "characters": 120490,
+      "raw": {
+        "wer": 22.51674264167933,
+        "cer": 6.001675889590403,
+        "word_errors": 4001,
+        "words": 17769,
+        "character_errors": 7234,
+        "characters": 120533
+      },
+      "predictions_sha256": "6f3747ecfc73cd7fb4109ccb6bec30b2e63e23ef586292c950151683647b92bb"
+    },
+    "khuskhus-accuracy-beam": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 24.610276323934944,
+      "cer": 6.144908291144493,
+      "word_errors": 4373,
+      "words": 17769,
+      "character_errors": 7404,
+      "characters": 120490,
+      "raw": {
+        "wer": 24.801620800270133,
+        "cer": 6.182539221623953,
+        "word_errors": 4407,
+        "words": 17769,
+        "character_errors": 7452,
+        "characters": 120533
+      },
+      "predictions_sha256": "4eaa9cf969502a3a0e4f0e1d1a6ff14b9840195c60972ec2fa06c64c0487636d",
+      "generation": {
+        "nbest_sha256": "45b944cb2f67c75a92532e608437bbf998f6b7f414b6b44ce1dbc1354e231531",
+        "top_truncated": 0,
+        "all_truncated": 0,
+        "failed_views": 0
+      }
+    },
+    "control-accuracy-beam": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 26.805110023073894,
+      "cer": 6.1772761224997925,
+      "word_errors": 4763,
+      "words": 17769,
+      "character_errors": 7443,
+      "characters": 120490,
+      "raw": {
+        "wer": 27.052732286566492,
+        "cer": 6.220703043979657,
+        "word_errors": 4807,
+        "words": 17769,
+        "character_errors": 7498,
+        "characters": 120533
+      },
+      "predictions_sha256": "e643143e8255ac5e9705fd7b48fc961e070a93bb0ec00c366a2c0aea6a6f6ca9",
+      "generation": {
+        "nbest_sha256": "36fe514cc6b4db43d1891d1da8883c6cae18244040fc9a0b8cd089b7b5cc587b",
+        "top_truncated": 0,
+        "all_truncated": 0,
+        "failed_views": 0
+      }
+    },
+    "tiny-ne": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 24.148798469244188,
+      "cer": 5.497551664038509,
+      "word_errors": 4291,
+      "words": 17769,
+      "character_errors": 6624,
+      "characters": 120490,
+      "raw": {
+        "wer": 24.238842928696045,
+        "cer": 5.532094944952835,
+        "word_errors": 4307,
+        "words": 17769,
+        "character_errors": 6668,
+        "characters": 120533
+      },
+      "predictions_sha256": "fa61a37b6effa3a7c40d4bee7335006885cd11b498a85eec362e5020a9763c98"
+    },
+    "shrota-web-beam": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 23.608531712533065,
+      "cer": 6.206324176280189,
+      "word_errors": 4195,
+      "words": 17769,
+      "character_errors": 7478,
+      "characters": 120490,
+      "raw": {
+        "wer": 23.794248410152512,
+        "cer": 6.239784955157509,
+        "word_errors": 4228,
+        "words": 17769,
+        "character_errors": 7521,
+        "characters": 120533
+      },
+      "predictions_sha256": "fc4c5f813591553929c9ada97205fdba429cf0d7c65180bde25aa53df3d21629"
+    },
+    "canary-int8": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 15.003658056165232,
+      "cer": 2.691509668852187,
+      "word_errors": 2666,
+      "words": 17769,
+      "character_errors": 3243,
+      "characters": 120490,
+      "raw": {
+        "wer": 15.144352524058753,
+        "cer": 2.7262243534965527,
+        "word_errors": 2691,
+        "words": 17769,
+        "character_errors": 3286,
+        "characters": 120533
+      },
+      "predictions_sha256": "9716f7ea8ed2b84056fbf89c54db629c41af8e298782106144c70e0058f514c7"
+    },
+    "omni-hf-base": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 26.99082672069334,
+      "cer": 6.048634741472322,
+      "word_errors": 4796,
+      "words": 17769,
+      "character_errors": 7288,
+      "characters": 120490,
+      "raw": {
+        "wer": 27.22156564803872,
+        "cer": 6.090448258983017,
+        "word_errors": 4837,
+        "words": 17769,
+        "character_errors": 7341,
+        "characters": 120533
+      },
+      "predictions_sha256": "4d90c29bc4b46c0e1226ab0395d3a063be2eb62857068a2bfa3c7bb85782a52b"
+    },
+    "ngo-v3": {
+      "n": 2064,
+      "empty": 0,
+      "audio_s": 10065.691125,
+      "wer": 23.242726096009903,
+      "cer": 6.1299692920574325,
+      "word_errors": 4130,
+      "words": 17769,
+      "character_errors": 7386,
+      "characters": 120490,
+      "raw": {
+        "wer": 23.422815014913613,
+        "cer": 6.162627662134021,
+        "word_errors": 4162,
+        "words": 17769,
+        "character_errors": 7428,
+        "characters": 120533
+      },
+      "predictions_sha256": "9f54277473da6c502d5441871568c1def31a5deb89ef1d8faf544484aeb7fe8e"
+    }
+  }
+}

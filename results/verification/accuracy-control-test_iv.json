@@ -1,0 +1,13 @@
+{
+  "mode": "accuracy-control",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "predictions_sha256": {
+    "control-accuracy-beam": "20b652a53511279cca78f14fb26aabc8aabbb9957d570978567c55ce83bb9b3b"
+  },
+  "generation": {
+    "nbest_sha256": "103d0a800ede9da018f9fb19770054bb938331047ade92abf058c56b7d710615",
+    "top_truncated": 0,
+    "all_truncated": 0,
+    "failed_views": 11
+  }
+}

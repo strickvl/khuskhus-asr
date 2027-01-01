@@ -1,0 +1,27 @@
+{
+  "manifest": "train-probe",
+  "manifest_sha256": "716fba44ca3173db6cf383e8b680c1436ffb6e6c6cbd295745fb1f1baa9734b0",
+  "first": null,
+  "results": {
+    "omni-train-control": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3755.22,
+      "wer": 5.721482547679021,
+      "cer": 1.567209162145871,
+      "word_errors": 318,
+      "words": 5558,
+      "character_errors": 572,
+      "characters": 36498,
+      "raw": {
+        "wer": 7.802576664852114,
+        "cer": 1.9253878086082588,
+        "word_errors": 430,
+        "words": 5511,
+        "character_errors": 705,
+        "characters": 36616
+      },
+      "predictions_sha256": "69cc9e06e01816873a16036fb783ad051d6a886937cfe6fc63d568ade91c20eb"
+    }
+  }
+}

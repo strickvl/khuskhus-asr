@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+    "compressed_bytes": 36983324,
+    "uncompressed_bytes": 40654360,
+    "token_entries": 1568,
+    "tensors": 570,
+    "tensors_by_type": {
+      "float32": 404,
+      "int8": 7,
+      "int4": 159
+    },
+    "stored_values": 63872033,
+    "values_by_type": {
+      "float32": 1485857,
+      "int8": 3145728,
+      "int4": 59240448
+    },
+    "float16_scales": 943360
+  },
+  "reference": {
+    "sha256": "fc395db25f492385739826d0a018418535eaf18aa17d8deab9b9c9da274b0f31",
+    "compressed_bytes": 35831097,
+    "uncompressed_bytes": 40118349,
+    "token_entries": 1056,
+    "tensors": 570,
+    "tensors_by_type": {
+      "float32": 404,
+      "int8": 7,
+      "int4": 159
+    },
+    "stored_values": 63347233,
+    "values_by_type": {
+      "float32": 1485345,
+      "int8": 2621440,
+      "int4": 59240448
+    },
+    "float16_scales": 942336
+  }
+}

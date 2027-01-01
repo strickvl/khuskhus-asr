@@ -1,0 +1,912 @@
+{
+  "omni-shared-1x12-tf-small-full": {
+    "source_sha256": "5d9f59ddce21dcd6fc2751ec84e28ffe8d48e3da617a1ced548b9b5b6accdbc5",
+    "scale": 0.8,
+    "bonus": 1.0,
+    "dev_wer": 18.634969325153374,
+    "dev_cer": 6.11665120593692,
+    "grouped_cv_wer": 18.634969325153374,
+    "grouped_cv_cer": 6.11665120593692,
+    "beam_wer": 21.12730061349693,
+    "beam_cer": 6.571776437847866,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "566cff7c18d0ab35fb86cea9f5227bab9da6bb72db7d44208876fc5f24d90505",
+    "beam": 12,
+    "k": 12,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 12,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true
+    },
+    "calibration": {
+      "name": "omni-shared-1x12",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "cca21d1c05d7a69cd16595446c011d231086d0d2c9e471518ef2629fb81e863a",
+      "predictions_sha256": "cf95375b414c312f09da0874ac427843c86f0f587b969dc6948107dcff424994",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "cca21d1c05d7a69cd16595446c011d231086d0d2c9e471518ef2629fb81e863a",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-shared-1x12-tf-full": {
+    "source_sha256": "5fc32f41a4d1942241c37ed3d2cbd52536782eaad3ef2af47097fce150513aa0",
+    "scale": 1.0,
+    "bonus": 1.0,
+    "dev_wer": 18.692484662576685,
+    "dev_cer": 6.13404452690167,
+    "grouped_cv_wer": 18.807515337423315,
+    "grouped_cv_cer": 6.154336734693878,
+    "beam_wer": 21.12730061349693,
+    "beam_cer": 6.571776437847866,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "566cff7c18d0ab35fb86cea9f5227bab9da6bb72db7d44208876fc5f24d90505",
+    "beam": 12,
+    "k": 12,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 12,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true
+    },
+    "calibration": {
+      "name": "omni-shared-1x12",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "cca21d1c05d7a69cd16595446c011d231086d0d2c9e471518ef2629fb81e863a",
+      "predictions_sha256": "c5599ac46b0aa21014270d4bcfa67cce767f325ce8da7e46d4ab23e10ac6773f",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "cca21d1c05d7a69cd16595446c011d231086d0d2c9e471518ef2629fb81e863a",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-char40-1x12-tf-small-full": {
+    "source_sha256": "a825b17761ab023712c15bb4e81d25e63b2edaf40ba29c4bc2b135a483d285e2",
+    "scale": 0.6,
+    "bonus": 2.0,
+    "dev_wer": 18.098159509202453,
+    "dev_cer": 6.287685528756957,
+    "grouped_cv_wer": 18.3090490797546,
+    "grouped_cv_cer": 6.328269944341373,
+    "beam_wer": 18.61579754601227,
+    "beam_cer": 6.113752319109462,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "448a58db0087374dcb23c938521665df8cd0e0111c24f8a15c07214b41bd2808",
+    "beam": 12,
+    "k": 12,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 12,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-char40-1x12",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "99c6d42e474226e06931dbe344667d22cc74eb358e63ab88c34bc6719d1e256e",
+      "predictions_sha256": "df2747add17b1a2d212105b52f715d8af9f68a9e4dde0de1fdaf05e2a00855ba",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "99c6d42e474226e06931dbe344667d22cc74eb358e63ab88c34bc6719d1e256e",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-char40-1x12-tf-full": {
+    "source_sha256": "8d95d0d7cb63ed6e317a28fe76c53de3821cbfb92195d39ce1b0b0c6d0e60032",
+    "scale": 0.2,
+    "bonus": 3.0,
+    "dev_wer": 18.136503067484664,
+    "dev_cer": 6.052875695732839,
+    "grouped_cv_wer": 18.67331288343558,
+    "grouped_cv_cer": 6.322472170686456,
+    "beam_wer": 18.61579754601227,
+    "beam_cer": 6.113752319109462,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "448a58db0087374dcb23c938521665df8cd0e0111c24f8a15c07214b41bd2808",
+    "beam": 12,
+    "k": 12,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 12,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-char40-1x12",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "99c6d42e474226e06931dbe344667d22cc74eb358e63ab88c34bc6719d1e256e",
+      "predictions_sha256": "17ac8a632a109b12de9a176129112178641201831170ff2190471013b17f69a8",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "99c6d42e474226e06931dbe344667d22cc74eb358e63ab88c34bc6719d1e256e",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native20-3x8-tf-small-full": {
+    "source_sha256": "ef5ebc3954eef7c76ab8f6c0e7e563579d8e2e384046185ac55b972153fc1071",
+    "scale": 0.5,
+    "bonus": 2.0,
+    "dev_wer": 17.77223926380368,
+    "dev_cer": 5.855751391465677,
+    "grouped_cv_wer": 17.887269938650306,
+    "grouped_cv_cer": 5.870245825602969,
+    "beam_wer": 19.746932515337424,
+    "beam_cer": 6.284786641929499,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "85b8352f90a0ae9bf0d09f850344d3b15ee366c74b0b9f4e5d3a3feb79fddd4e",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native20-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "b934bfb86ee02625f53af02a56991d70a92fe9ff4f0aa6123d498b49ffd172f1",
+      "predictions_sha256": "102f245bbd50ef60727753ae8530e489b518e392b2c58aab3db8284816457039",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "b934bfb86ee02625f53af02a56991d70a92fe9ff4f0aa6123d498b49ffd172f1",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native20-3x8-tf-full": {
+    "source_sha256": "dc14dfb724a4e08ce1202ce7b3926204834060a3fdd63b03c9110cd3563b405b",
+    "scale": 0.8,
+    "bonus": 1.0,
+    "dev_wer": 17.523006134969325,
+    "dev_cer": 5.8354591836734695,
+    "grouped_cv_wer": 17.523006134969325,
+    "grouped_cv_cer": 5.8354591836734695,
+    "beam_wer": 19.746932515337424,
+    "beam_cer": 6.284786641929499,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "85b8352f90a0ae9bf0d09f850344d3b15ee366c74b0b9f4e5d3a3feb79fddd4e",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native20-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "b934bfb86ee02625f53af02a56991d70a92fe9ff4f0aa6123d498b49ffd172f1",
+      "predictions_sha256": "ea5d21c6f610eb77f06e754eb3ac83f6ffe16a2abd4f4875d232c8ee87609567",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "b934bfb86ee02625f53af02a56991d70a92fe9ff4f0aa6123d498b49ffd172f1",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool20-3x8-tf-small-full": {
+    "source_sha256": "498a134cdedc4b5b870be213a5a413c1b2f5a21ee5ad70be44a5bcc6daa4918b",
+    "scale": 0.3,
+    "bonus": 2.0,
+    "dev_wer": 17.484662576687118,
+    "dev_cer": 5.783279220779221,
+    "grouped_cv_wer": 17.81058282208589,
+    "grouped_cv_cer": 5.8644480519480515,
+    "beam_wer": 19.095092024539877,
+    "beam_cer": 6.128246753246753,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "0e0e5328f474f3726039cca5ee949e348184d9ad52773c871d7355c3a995ef71",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-pool20-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "22edc113f4e8ff23243043420d5b994fbc2f981ab7b3257480292435c1777069",
+      "predictions_sha256": "b9670287339cddad5e2e11fe885ec44720179cfed550978457f3f413a9fc9209",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "22edc113f4e8ff23243043420d5b994fbc2f981ab7b3257480292435c1777069",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool20-3x8-tf-full": {
+    "source_sha256": "86b3a14c8bffc2948602663055528db7e640712a67096f0df94d1796798b896e",
+    "scale": 0.6,
+    "bonus": 1.0,
+    "dev_wer": 17.427147239263803,
+    "dev_cer": 5.8354591836734695,
+    "grouped_cv_wer": 17.791411042944784,
+    "grouped_cv_cer": 5.878942486085343,
+    "beam_wer": 19.095092024539877,
+    "beam_cer": 6.128246753246753,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "0e0e5328f474f3726039cca5ee949e348184d9ad52773c871d7355c3a995ef71",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-pool20-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "22edc113f4e8ff23243043420d5b994fbc2f981ab7b3257480292435c1777069",
+      "predictions_sha256": "33ba8b05228cc692bdba0d47679ad1b11d45529a5c4abbe348780630c35d46c0",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "22edc113f4e8ff23243043420d5b994fbc2f981ab7b3257480292435c1777069",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-char40-1x24-tf-small-full": {
+    "source_sha256": "80356899a3f930a125101f3d14855ab937ec6d7ddc88efc41025c4d785b4c332",
+    "scale": 0.6,
+    "bonus": 1.0,
+    "dev_wer": 19.823619631901842,
+    "dev_cer": 8.84160482374768,
+    "grouped_cv_wer": 20.16871165644172,
+    "grouped_cv_cer": 9.180774582560296,
+    "beam_wer": 21.050613496932517,
+    "beam_cer": 9.15758348794063,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "138709a984bbc7d51e993b4f94fc623c69c948ed07832168cef6aefddf20ff39",
+    "beam": 24,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 24,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-char40-1x24",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "3e7b9a5a2f72fb1ec503ec61738993475dff12214a83a1c8c851281e526b92ef",
+      "predictions_sha256": "ee91cc0fc4cc5ba267b9e87dcff3257ce28235b37590bce462dc26cfaa86b775",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "3e7b9a5a2f72fb1ec503ec61738993475dff12214a83a1c8c851281e526b92ef",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-char40-1x24-tf-full": {
+    "source_sha256": "a12a705db5b5eb3389fe11071adda7f24c3a2f0f00dbb911f4293b9c73e94315",
+    "scale": 0.6,
+    "bonus": 1.0,
+    "dev_wer": 19.842791411042946,
+    "dev_cer": 8.873492578849723,
+    "grouped_cv_wer": 20.283742331288344,
+    "grouped_cv_cer": 8.998144712430427,
+    "beam_wer": 21.050613496932517,
+    "beam_cer": 9.15758348794063,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "138709a984bbc7d51e993b4f94fc623c69c948ed07832168cef6aefddf20ff39",
+    "beam": 24,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 24,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 1,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-char40-1x24",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "3e7b9a5a2f72fb1ec503ec61738993475dff12214a83a1c8c851281e526b92ef",
+      "predictions_sha256": "635e3d6f0a512ecd861db7be3f1f4bc1fd5b2a31e8438aad8fb51c6fe821dd64",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "3e7b9a5a2f72fb1ec503ec61738993475dff12214a83a1c8c851281e526b92ef",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool0-3x8-tf-small-full": {
+    "source_sha256": "89d95f163a1fa3d1e86d74338786ba72ec77569a378fb41ba574763475b38489",
+    "scale": 0.8,
+    "bonus": 1.0,
+    "dev_wer": 18.098159509202453,
+    "dev_cer": 5.9311224489795915,
+    "grouped_cv_wer": 18.21319018404908,
+    "grouped_cv_cer": 5.951414656771799,
+    "beam_wer": 20.70552147239264,
+    "beam_cer": 6.441326530612245,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "cbb8ad6663702ec5e1388c1780bbec156b647da7e94f5aaa63464b3b83e50c4c",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1"
+    },
+    "calibration": {
+      "name": "omni-pool0-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "577cc841cff459675b74e79455cc9fdf6fc148e09f59d98e29875fe9dce53263",
+      "predictions_sha256": "a1232fe9a69851cf473c90e5ecdc86a7cf1e1ae1d27c88d9511e4c72da58ee43",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "577cc841cff459675b74e79455cc9fdf6fc148e09f59d98e29875fe9dce53263",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool0-3x8-tf-full": {
+    "source_sha256": "4feb9258a664d6b45aa08b63f8279641ee9e092488663f43ea861025966f5d0a",
+    "scale": 1.0,
+    "bonus": 1.0,
+    "dev_wer": 17.925613496932517,
+    "dev_cer": 5.910830241187384,
+    "grouped_cv_wer": 17.925613496932517,
+    "grouped_cv_cer": 5.910830241187384,
+    "beam_wer": 20.70552147239264,
+    "beam_cer": 6.441326530612245,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "cbb8ad6663702ec5e1388c1780bbec156b647da7e94f5aaa63464b3b83e50c4c",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1"
+    },
+    "calibration": {
+      "name": "omni-pool0-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "577cc841cff459675b74e79455cc9fdf6fc148e09f59d98e29875fe9dce53263",
+      "predictions_sha256": "3c268cb2b9f02e91a057076b5ac4eb4355d8ec0971f9e03a3988ce63261310a3",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "577cc841cff459675b74e79455cc9fdf6fc148e09f59d98e29875fe9dce53263",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool40-3x8-tf-small-full": {
+    "source_sha256": "0013392ca92debef8704e4bf0c857c5e1122a40aa8de5f6f6d4c9cf6185865a4",
+    "scale": 0.2,
+    "bonus": 4.0,
+    "dev_wer": 17.561349693251532,
+    "dev_cer": 5.887639146567718,
+    "grouped_cv_wer": 17.963957055214724,
+    "grouped_cv_cer": 6.023886827458256,
+    "beam_wer": 18.558282208588956,
+    "beam_cer": 6.186224489795919,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "aaeb2937b8e0c162dbbab1264c8836ee567ea63f73c09592ddc61be61828a123",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-pool40-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "f4280a8756a441aa636c627b90b570f89402064a0e2648269bbc202343ff4e8f",
+      "predictions_sha256": "0c28a8029c13b27e860f353fcaaf521134719e2bab665331ff27bb82c046bf08",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "f4280a8756a441aa636c627b90b570f89402064a0e2648269bbc202343ff4e8f",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-pool40-3x8-tf-full": {
+    "source_sha256": "bef072fc675c9921b3f9b6fe9a8c7bd57f9dc34ef6e0dcdd0f53de1029f11a14",
+    "scale": 0.6,
+    "bonus": 1.0,
+    "dev_wer": 17.350460122699385,
+    "dev_cer": 5.994897959183674,
+    "grouped_cv_wer": 17.618865030674847,
+    "grouped_cv_cer": 6.06737012987013,
+    "beam_wer": 18.558282208588956,
+    "beam_cer": 6.186224489795919,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "aaeb2937b8e0c162dbbab1264c8836ee567ea63f73c09592ddc61be61828a123",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-pool40-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "f4280a8756a441aa636c627b90b570f89402064a0e2648269bbc202343ff4e8f",
+      "predictions_sha256": "16214344c49d8a299dad83f2e70d88a4dd8823bb5bb4a6ba529ac6f0687a40cd",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "f4280a8756a441aa636c627b90b570f89402064a0e2648269bbc202343ff4e8f",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native40-3x8-tf-small-full": {
+    "source_sha256": "556e9e1ba5048787f45d4cefac50d9b055d306b5b34befd97a1d52d24f0294b2",
+    "scale": 0.8,
+    "bonus": 2.0,
+    "dev_wer": 17.484662576687118,
+    "dev_cer": 5.873144712430427,
+    "grouped_cv_wer": 17.484662576687118,
+    "grouped_cv_cer": 5.873144712430427,
+    "beam_wer": 19.382668711656443,
+    "beam_cer": 6.247101113172541,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "7fa7da3b3e89161c7d90d4423608762e3e4fd28619f3f0cac98a484497fb04cf",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native40-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+      "predictions_sha256": "c2dea5b2d4aa2801273c49ffb9dcffd35c9cd3779655ae49d7d87d8be691765f",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native40-3x8-tf-full": {
+    "source_sha256": "6f2e2bc2f82fa03c374558e204d1f69984203ab39a0acbc60745cd20b4dcdb31",
+    "scale": 0.5,
+    "bonus": 1.0,
+    "dev_wer": 17.46549079754601,
+    "dev_cer": 5.8644480519480515,
+    "grouped_cv_wer": 17.561349693251532,
+    "grouped_cv_cer": 5.905032467532467,
+    "beam_wer": 19.382668711656443,
+    "beam_cer": 6.247101113172541,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "7fa7da3b3e89161c7d90d4423608762e3e4fd28619f3f0cac98a484497fb04cf",
+    "beam": 8,
+    "k": 24,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.4,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native40-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+      "predictions_sha256": "6f093b987239c8675fe54b06ed7cc07ecbe0a53bee71ace09b250d0ede245dc2",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native20-3x6-tf-small-full": {
+    "source_sha256": "9b2232993b943010bf418d0ab14050a3141b21c2354051c574074b68089048a6",
+    "scale": 0.6,
+    "bonus": 2.0,
+    "dev_wer": 17.791411042944784,
+    "dev_cer": 5.832560296846011,
+    "grouped_cv_wer": 18.021472392638035,
+    "grouped_cv_cer": 5.8644480519480515,
+    "beam_wer": 19.766104294478527,
+    "beam_cer": 6.215213358070501,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "a215e52332a5ddd2893c3b3f978802666f3ffbc81a1210c7b1fc51dcfe1c06ad",
+    "beam": 6,
+    "k": 18,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 6,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native20-3x6",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "ff89428bf813f80208dd8f0d794efbc1bdd681914ae4386a9cf735ba24f0f5e2",
+      "predictions_sha256": "f3812f9473ae06a42d3101942ba90f5a96d2490a8e79765b6ba98c47ef540119",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "ff89428bf813f80208dd8f0d794efbc1bdd681914ae4386a9cf735ba24f0f5e2",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-native20-3x6-tf-full": {
+    "source_sha256": "4d9ac6f735e81fdb493b497aa34e1a08c27cbce291b93bad3de6d0d66cd5d80b",
+    "scale": 0.8,
+    "bonus": 1.0,
+    "dev_wer": 17.695552147239265,
+    "dev_cer": 5.789076994434137,
+    "grouped_cv_wer": 17.791411042944784,
+    "grouped_cv_cer": 5.820964749536178,
+    "beam_wer": 19.766104294478527,
+    "beam_cer": 6.215213358070501,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "a215e52332a5ddd2893c3b3f978802666f3ffbc81a1210c7b1fc51dcfe1c06ad",
+    "beam": 6,
+    "k": 18,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 6,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "pool": "mean-posterior-v1",
+      "character_lm": {
+        "scale": 0.2,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1",
+        "original_only": true
+      }
+    },
+    "calibration": {
+      "name": "omni-native20-3x6",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "ff89428bf813f80208dd8f0d794efbc1bdd681914ae4386a9cf735ba24f0f5e2",
+      "predictions_sha256": "9395af6f656ae34a35dd4c1f2fb258f949e853fb32fd4f9bad401e835368b33b",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "ff89428bf813f80208dd8f0d794efbc1bdd681914ae4386a9cf735ba24f0f5e2",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-sync30-3x8-tf-small-full": {
+    "source_sha256": "7a20fb2aaf174d782a69948d0ba6339fde72f5cb614be5ebcca59616f3cf84fc",
+    "scale": 0.3,
+    "bonus": 3.0,
+    "dev_wer": 17.71472392638037,
+    "dev_cer": 5.884740259740259,
+    "grouped_cv_wer": 18.059815950920246,
+    "grouped_cv_cer": 5.939819109461967,
+    "beam_wer": 18.769171779141104,
+    "beam_cer": 6.044179035250464,
+    "model_step": 157123,
+    "weights_sha256": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+    "asr_sha256": "1aa635d769df758668083570026faef5f8eb7b145c74290d1f97cb8288db98d0",
+    "beam": 8,
+    "k": 8,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.3,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-sync30-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "2516fb638d40fe4e46d3dacd8dbd1c646da304da465020fc7b4811e65228925e",
+      "predictions_sha256": "e9b4d2c2335b0712f78907702088762a973c333beb2d9376095ba2e0be47f338",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "2516fb638d40fe4e46d3dacd8dbd1c646da304da465020fc7b4811e65228925e",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  },
+  "omni-sync30-3x8-tf-full": {
+    "source_sha256": "79caefbbfef86244ffe8e9aa6c3fbeb3382bcff8026565d4f9cbff25d7d9696f",
+    "scale": 0.6,
+    "bonus": 0.0,
+    "dev_wer": 17.54217791411043,
+    "dev_cer": 5.881841372912802,
+    "grouped_cv_wer": 17.81058282208589,
+    "grouped_cv_cer": 5.899234693877551,
+    "beam_wer": 18.769171779141104,
+    "beam_cer": 6.044179035250464,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "1aa635d769df758668083570026faef5f8eb7b145c74290d1f97cb8288db98d0",
+    "beam": 8,
+    "k": 8,
+    "recognizer": {
+      "base": "hf-audio/omniasr-llm-7b-v2",
+      "revision": "fb443900ac5b6eb2596459d3499657eb28690801",
+      "base_inventory_sha256": "1f6df88e5e0d47a530fb7f37e6720a9f6a5a2e40a620568a413f474475fdf501",
+      "beams": 8,
+      "batch": 1,
+      "length_penalty": 1.0,
+      "views": 3,
+      "share_prefix": true,
+      "character_lm": {
+        "scale": 0.3,
+        "bonus": 1.0,
+        "algorithm": "add-logp-v1",
+        "bpe.model": "c93fdce168114a11481333399426032999a7009deccf381a613c92de824dbfbb",
+        "best.pt": "fb749fc6a0887bf42f6acd199cb466f1b4a279f114fb88d50d1c6ae4704401f1"
+      }
+    },
+    "calibration": {
+      "name": "omni-sync30-3x8",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "2516fb638d40fe4e46d3dacd8dbd1c646da304da465020fc7b4811e65228925e",
+      "predictions_sha256": "b78a6c52e4ebca8ddb83e829225871c83990ee3b557b59c4a46f0827800abe58",
+      "device": "cpu"
+    },
+    "generation": {
+      "nbest_sha256": "2516fb638d40fe4e46d3dacd8dbd1c646da304da465020fc7b4811e65228925e",
+      "top_truncated": 0,
+      "all_truncated": 0,
+      "failed_views": 0
+    }
+  }
+}

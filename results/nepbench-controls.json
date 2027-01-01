@@ -1,0 +1,65 @@
+{
+  "set_sha256": "3a6a7f986803cab870ad3aaed01de0674e09191f961d2ec5bdfb4f00451b6241",
+  "inputs_sha256": "5bd3566a7fbf9e2af9e054c833bbdc27cc2d5a3be0000ebb0c92bbb6d2ef3ef6",
+  "results": {
+    "neptrans-v4.1": {
+      "predictions_sha256": "673c1adee0163b4a38fe3284db4d57374edff6b19decaa76705d3b5944013f88",
+      "wer": 0.29498706737282915,
+      "cer": 0.14357076780758557,
+      "wer_ci95": [
+        0.27341331437339533,
+        0.31954907522044634
+      ],
+      "empty_rate": 0.0,
+      "en_token_recall": 0.7560253699788584,
+      "en_tokens": 2365,
+      "en_tokens_matched": 1788,
+      "covered": 300
+    },
+    "neptrans-v4": {
+      "predictions_sha256": "17c0b80ef52d01f170af888ab6a9fca96ccd85efb8adab0a771f0412bfd2649c",
+      "wer": 0.30434782608695654,
+      "cer": 0.14551341350601296,
+      "wer_ci95": [
+        0.28352849337571656,
+        0.3282454082436845
+      ],
+      "empty_rate": 0.0,
+      "en_token_recall": 0.7560253699788584,
+      "en_tokens": 2365,
+      "en_tokens_matched": 1788,
+      "covered": 300
+    },
+    "kiranpantha-whisper-large-v3-nepali": {
+      "predictions_sha256": "a2c63dabc5e01d414dcc8c25c36b5a4807a3d13d6fe3d52df0775d691e987fb6",
+      "wer": 0.739992609927331,
+      "cer": 0.5550647548566142,
+      "wer_ci95": [
+        0.7224897326241185,
+        0.7587958802692955
+      ],
+      "empty_rate": 0.0,
+      "en_token_recall": 0.0,
+      "en_tokens": 2365,
+      "en_tokens_matched": 0,
+      "covered": 300
+    },
+    "whisper-large-v3": {
+      "predictions_sha256": "541d7afdccab002260640334173640b68c22f1c261e7dbc081a99fe6d5ed704b",
+      "wer": 0.8632836556226137,
+      "cer": 0.5578168362627197,
+      "wer_ci95": [
+        0.8403706838649043,
+        0.8876953936697682
+      ],
+      "empty_rate": 0.0,
+      "en_token_recall": 0.21775898520084566,
+      "en_tokens": 2365,
+      "en_tokens_matched": 515,
+      "covered": 300
+    }
+  },
+  "unique_audio": 300,
+  "channels": 3,
+  "manifest_sha256": "c07d978bfd9f50963997594fa482211a4549492a7e9f6148e4ec85f5c342af36"
+}

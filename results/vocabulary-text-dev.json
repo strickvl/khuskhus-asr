@@ -1,0 +1,143 @@
+{
+  "manifest": "dev_fleurs",
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "first": "large3k-act-f15-32-tf-small-full-adapt",
+  "results": {
+    "large3k-act-f15-32-tf-small-full-adapt": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 21.453220858895705,
+      "cer": 8.56041280148423,
+      "word_errors": 1119,
+      "words": 5216,
+      "character_errors": 2953,
+      "characters": 34496,
+      "raw": {
+        "wer": 24.64720664991301,
+        "cer": 9.472314587248807,
+        "word_errors": 1275,
+        "words": 5173,
+        "character_errors": 3276,
+        "characters": 34585
+      },
+      "predictions_sha256": "1befda95cc75ee377271338d6380e51aaea6763f3302a622af3eaf0a230dc121"
+    },
+    "large3k-act-f15-32-tf-full": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 21.261503067484664,
+      "cer": 8.282119666048237,
+      "word_errors": 1109,
+      "words": 5216,
+      "character_errors": 2857,
+      "characters": 34496,
+      "raw": {
+        "wer": 24.37657065532573,
+        "cer": 9.186063322249531,
+        "word_errors": 1261,
+        "words": 5173,
+        "character_errors": 3177,
+        "characters": 34585
+      },
+      "predictions_sha256": "e26b960824004d9d6fcff52361e92c4774aacfdaafd1e0f0dbaeb19c814ac36b",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.19171779141104295,
+        "ci95_pp": [
+          -0.24427108047484228,
+          0.637189043347839
+        ]
+      }
+    },
+    "bnlarge-act-f15-32-tf-small-full-adapt": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 21.395705521472394,
+      "cer": 8.183557513914657,
+      "word_errors": 1116,
+      "words": 5216,
+      "character_errors": 2823,
+      "characters": 34496,
+      "raw": {
+        "wer": 24.45389522520781,
+        "cer": 9.096429087754807,
+        "word_errors": 1265,
+        "words": 5173,
+        "character_errors": 3146,
+        "characters": 34585
+      },
+      "predictions_sha256": "90d8c40f8e6760979f651a76f50a5c58f9f3b26c926361caeaa243962b53599c",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.057515337423312884,
+        "ci95_pp": [
+          -0.8666599747655163,
+          0.9974711246390456
+        ]
+      }
+    },
+    "bnlarge-act-f15-32-tf-full": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 21.223159509202453,
+      "cer": 8.056006493506494,
+      "word_errors": 1107,
+      "words": 5216,
+      "character_errors": 2779,
+      "characters": 34496,
+      "raw": {
+        "wer": 24.29924608544365,
+        "cer": 8.954749168714761,
+        "word_errors": 1257,
+        "words": 5173,
+        "character_errors": 3097,
+        "characters": 34585
+      },
+      "predictions_sha256": "eedfed1bb37a79edf854e75a39c91fe51af8f36fa0313dc1e4df89603345d1c9",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.23006134969325154,
+        "ci95_pp": [
+          -0.7039568266068842,
+          1.1694972606480276
+        ]
+      }
+    },
+    "ref-act-f15-32-tf-small-full-adapt": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 20.686349693251532,
+      "cer": 8.073399814471243,
+      "word_errors": 1079,
+      "words": 5216,
+      "character_errors": 2785,
+      "characters": 34496,
+      "raw": {
+        "wer": 23.64198724144597,
+        "cer": 8.983663437906607,
+        "word_errors": 1223,
+        "words": 5173,
+        "character_errors": 3107,
+        "characters": 34585
+      },
+      "predictions_sha256": "d0cd9bec898db77cae02b789256748d83c9abacc5d88a6f980fff6435bb27bb4",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 0.7668711656441718,
+        "ci95_pp": [
+          -0.24562952650809688,
+          1.7972315897488251
+        ]
+      }
+    }
+  }
+}

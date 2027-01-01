@@ -1,0 +1,43 @@
+{
+  "split": "dev_fleurs",
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+  "predictions_sha256": "c2dea5b2d4aa2801273c49ffb9dcffd35c9cd3779655ae49d7d87d8be691765f",
+  "candidate_limit": 24,
+  "all": {
+    "clips": 305,
+    "words": 5216,
+    "selected_errors": 912,
+    "selected_wer": 17.484662576687118,
+    "oracle_errors": 691,
+    "oracle_wer": 13.247699386503067,
+    "avoidable_errors": 221,
+    "clips_with_better_choice": 143,
+    "clips_with_exact_option": 83,
+    "clips_with_exact_output": 53
+  },
+  "digits_or_latin": {
+    "clips": 67,
+    "words": 1356,
+    "selected_errors": 331,
+    "selected_wer": 24.410029498525073,
+    "oracle_errors": 271,
+    "oracle_wer": 19.985250737463126,
+    "avoidable_errors": 60,
+    "clips_with_better_choice": 37,
+    "clips_with_exact_option": 13,
+    "clips_with_exact_output": 7
+  },
+  "other": {
+    "clips": 238,
+    "words": 3860,
+    "selected_errors": 581,
+    "selected_wer": 15.05181347150259,
+    "oracle_errors": 420,
+    "oracle_wer": 10.880829015544041,
+    "avoidable_errors": 161,
+    "clips_with_better_choice": 106,
+    "clips_with_exact_option": 70,
+    "clips_with_exact_output": 46
+  }
+}

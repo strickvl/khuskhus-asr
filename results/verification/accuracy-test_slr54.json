@@ -1,0 +1,14 @@
+{
+  "mode": "accuracy",
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "predictions_sha256": {
+    "khuskhus-accuracy": "7ea5a1296e646e8bf5d98cc53131d0edb74701938d0be04a4ca3f131398f3467",
+    "khuskhus-accuracy-beam": "94aa99c8225f9996566574a8d76e51aa0f1e6d20f50a4e33322c5a5ce172676e"
+  },
+  "generation": {
+    "nbest_sha256": "7a63c01d8358a99851f687eff4aedcf215ee6b62257a7a3e3f098b469dce8055",
+    "top_truncated": 0,
+    "all_truncated": 0,
+    "failed_views": 0
+  }
+}

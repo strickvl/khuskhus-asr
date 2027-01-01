@@ -1,0 +1,64 @@
+{
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "n": 305,
+  "runs": {
+    "mwer-ref-act": {
+      "records": [
+        {
+          "binary_sha256": "60c48bbbd43f06ffab26801d1e3468bfc0a9baeede8fe46ddd63e7b0a320164a",
+          "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+          "beam": 4,
+          "mode": "file",
+          "threads": 3,
+          "warmup": false,
+          "predictions_sha256": "cfea7418138c43a58f680da0bc2ad72aca59829df02f054edcc9fb2d990dd95d",
+          "wer": 23.638803680981596,
+          "cer": 8.46185064935065
+        },
+        {
+          "binary_sha256": "60c48bbbd43f06ffab26801d1e3468bfc0a9baeede8fe46ddd63e7b0a320164a",
+          "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+          "beam": 4,
+          "mode": "file",
+          "threads": 4,
+          "warmup": true,
+          "predictions_sha256": "c6243ce080ab5b124922ee60763380365eda713e957ce9a3a0c5edbbc7c26e42",
+          "wer": 23.638803680981596,
+          "cer": 8.46185064935065
+        }
+      ],
+      "changed": 0
+    },
+    "bn-large": {
+      "records": [
+        {
+          "binary_sha256": "60c48bbbd43f06ffab26801d1e3468bfc0a9baeede8fe46ddd63e7b0a320164a",
+          "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "sha256": "b08cc44104b9bbcbcfef914f6520e00226b7cd424c1be6e8bcf92ca410bc00d1",
+          "beam": 4,
+          "mode": "file",
+          "threads": 3,
+          "warmup": true,
+          "predictions_sha256": "6ad468f6813cd1588fc88be52f8a90539172e796710e3f275e970e8ac605b500",
+          "wer": 25.26840490797546,
+          "cer": 9.032931354359926
+        },
+        {
+          "binary_sha256": "60c48bbbd43f06ffab26801d1e3468bfc0a9baeede8fe46ddd63e7b0a320164a",
+          "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "sha256": "b08cc44104b9bbcbcfef914f6520e00226b7cd424c1be6e8bcf92ca410bc00d1",
+          "beam": 4,
+          "mode": "file",
+          "threads": 4,
+          "warmup": true,
+          "predictions_sha256": "9c055cb0a9537be6b6bff7bd82d75b2309676949f5fb836b366756e322852abc",
+          "wer": 25.26840490797546,
+          "cer": 9.032931354359926
+        }
+      ],
+      "changed": 0
+    }
+  }
+}

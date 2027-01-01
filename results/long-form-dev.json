@@ -1,0 +1,119 @@
+{
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "model_sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+  "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3",
+  "nbest_sha256": "efec72e87277efd315a162fb0fc6947edc06bb8a375b43c9d5dd5e93989a0787",
+  "vad_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+  "offline_files": {
+    "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+    "config.json": "5d68b5e7116c8ba6c1af4e51b45cd2047f5f2775b8b5e8dfbc7e55f08393ac00",
+    "lm.onnx": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+    "trigram.bin": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef"
+  },
+  "ordered_ids_sha256": "7941ce0a83c910c73afdfffe367b32ee6360f1afe2f543617aa3a52da0398700",
+  "threads": 4,
+  "distinct_prompts": 49,
+  "gap_s": 1,
+  "sample_rate": 16000,
+  "pcm_f32le_sha256": "716fb1504693901cb708de1f27146530d1c29713dcd06d9324c31ef6cffe5f94",
+  "speech_files_s": 565.56,
+  "joined_s": 613.56,
+  "results": {
+    "file": {
+      "individually": {
+        "wer": 25.255972696245735,
+        "cer": 12.410744644678681,
+        "word_errors": 222,
+        "words": 879,
+        "character_errors": 730,
+        "characters": 5882
+      },
+      "joined_reference_to_separate_outputs": {
+        "wer": 25.255972696245735,
+        "cer": 12.310286677908937,
+        "word_errors": 222,
+        "words": 879,
+        "character_errors": 730,
+        "characters": 5930
+      },
+      "one_file": {
+        "wer": 29.01023890784983,
+        "cer": 13.979763912310286,
+        "word_errors": 255,
+        "words": 879,
+        "character_errors": 829,
+        "characters": 5930
+      },
+      "words_separate": 899,
+      "words_one_file": 889,
+      "separate_vs_one_word_edits": 88,
+      "separate_sha256": "a612dcaa5e81da71b8f578be185df7fb53bb4ba71e10dd1b02ad00db500d9965",
+      "one_file_sha256": "e9182ca218a09fa2890d4ad60ee2ed4c042e62686901f0bd6866b1998a19d56b"
+    },
+    "offline": {
+      "individually": {
+        "wer": 22.41183162684869,
+        "cer": 11.98571914314859,
+        "word_errors": 197,
+        "words": 879,
+        "character_errors": 705,
+        "characters": 5882
+      },
+      "joined_reference_to_separate_outputs": {
+        "wer": 22.41183162684869,
+        "cer": 11.888701517706577,
+        "word_errors": 197,
+        "words": 879,
+        "character_errors": 705,
+        "characters": 5930
+      },
+      "one_file": {
+        "wer": 28.21387940841866,
+        "cer": 13.827993254637438,
+        "word_errors": 248,
+        "words": 879,
+        "character_errors": 820,
+        "characters": 5930
+      },
+      "words_separate": 894,
+      "words_one_file": 890,
+      "separate_vs_one_word_edits": 91,
+      "separate_sha256": "610cee131dd40b6767d8b9081f5b84372f8e471796b9a86a20f21eaf77f603f1",
+      "one_file_sha256": "2e7d319d7263b0c1107162af9c5ba15fbb3d38c33df9eed475e42cc8d6bf7dd4"
+    },
+    "stream": {
+      "individually": {
+        "wer": 26.052332195676904,
+        "cer": 13.090785447126828,
+        "word_errors": 229,
+        "words": 879,
+        "character_errors": 770,
+        "characters": 5882
+      },
+      "joined_reference_to_separate_outputs": {
+        "wer": 26.052332195676904,
+        "cer": 12.984822934232715,
+        "word_errors": 229,
+        "words": 879,
+        "character_errors": 770,
+        "characters": 5930
+      },
+      "one_file": {
+        "wer": 26.16609783845279,
+        "cer": 12.344013490725127,
+        "word_errors": 230,
+        "words": 879,
+        "character_errors": 732,
+        "characters": 5930
+      },
+      "words_separate": 905,
+      "words_one_file": 902,
+      "separate_vs_one_word_edits": 67,
+      "separate_sha256": "31b4e6151d4b8cd1a4c6944608898a013ec7ac97d090c7125edd7b238947fd6f",
+      "one_file_sha256": "b79cbb4e9130b5fbf6a6616e0dc4992e5b60986e49c7c0448a292a5ef3bfe040",
+      "partial_count": 1354,
+      "chunks": 1918,
+      "first_partial_audio_s": 1.28
+    }
+  }
+}

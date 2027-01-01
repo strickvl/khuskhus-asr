@@ -1,0 +1,85 @@
+{
+  "manifest": "dev_fleurs",
+  "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+  "first": "shruti",
+  "results": {
+    "shruti": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 44.36349693251534,
+      "cer": 19.454429499072358,
+      "word_errors": 2314,
+      "words": 5216,
+      "character_errors": 6711,
+      "characters": 34496,
+      "raw": {
+        "wer": 45.56350280301566,
+        "cer": 19.725314442677462,
+        "word_errors": 2357,
+        "words": 5173,
+        "character_errors": 6822,
+        "characters": 34585
+      },
+      "predictions_sha256": "1d301413446dda2344f7407d14f260a3c0987d6d12510acfa84a6fca18a6cd50"
+    },
+    "tiny-ne": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 34.52837423312884,
+      "cer": 13.459531539888683,
+      "word_errors": 1801,
+      "words": 5216,
+      "character_errors": 4643,
+      "characters": 34496,
+      "raw": {
+        "wer": 36.94181326116374,
+        "cer": 14.023420558045395,
+        "word_errors": 1911,
+        "words": 5173,
+        "character_errors": 4850,
+        "characters": 34585
+      },
+      "predictions_sha256": "cccd64f785808d83e2cc2bf0e9e2a5b5db3497ce77680760c668c6859b8c0ca1",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 9.835122699386503,
+        "ci95_pp": [
+          7.976940409471387,
+          11.672859411465984
+        ]
+      }
+    },
+    "shrota-web-beam": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 32.53450920245399,
+      "cer": 12.598562152133582,
+      "word_errors": 1697,
+      "words": 5216,
+      "character_errors": 4346,
+      "characters": 34496,
+      "raw": {
+        "wer": 34.892712159288614,
+        "cer": 13.384415208905596,
+        "word_errors": 1805,
+        "words": 5173,
+        "character_errors": 4629,
+        "characters": 34585
+      },
+      "predictions_sha256": "2e970dd146fb7838bab78910b737b10c6117e6b6f3c9d8068cbd8f979f5af767",
+      "first_minus_this": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 11.82898773006135,
+        "ci95_pp": [
+          9.541957147819582,
+          14.022836147075555
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "selection_sha256": "bdd90ce850b067b6011fcd5c8a4c94497ec6d87f5a24dd7ec5d3e0af165783e9",
+  "rule": "Count overlapping, consecutive sequences of four normalized words within a clip. Flag if any sequence occurs at least five times. Descriptive only.",
+  "results": {
+    "test_fleurs": {
+      "clips": 726,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      }
+    },
+    "test_pvspeech": {
+      "clips": 50,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      }
+    },
+    "test_slr43": {
+      "clips": 2064,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 16,
+        "word_errors_on_flagged_clips": 44
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      }
+    },
+    "test_slr54": {
+      "clips": 1105,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 1,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 13,
+        "max_occurrences": 28,
+        "word_errors_on_flagged_clips": 545
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 42,
+        "word_errors_on_flagged_clips": 45
+      }
+    },
+    "test_iv": {
+      "clips": 4560,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 5,
+        "word_errors_on_flagged_clips": 5
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 5,
+        "word_errors_on_flagged_clips": 5
+      },
+      "parent": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 5,
+        "word_errors_on_flagged_clips": 5
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 9,
+        "max_occurrences": 102,
+        "word_errors_on_flagged_clips": 681
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 119,
+        "max_occurrences": 136,
+        "word_errors_on_flagged_clips": 5607
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 485,
+        "max_occurrences": 168,
+        "word_errors_on_flagged_clips": 23550
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 159,
+        "max_occurrences": 72,
+        "word_errors_on_flagged_clips": 7265
+      }
+    },
+    "test_neptel": {
+      "clips": 78,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 2,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 1,
+        "max_occurrences": 5,
+        "word_errors_on_flagged_clips": 36
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 9,
+        "max_occurrences": 78,
+        "word_errors_on_flagged_clips": 870
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 34,
+        "max_occurrences": 86,
+        "word_errors_on_flagged_clips": 2236
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 27,
+        "max_occurrences": 86,
+        "word_errors_on_flagged_clips": 1479
+      }
+    },
+    "test_nepbench": {
+      "clips": 300,
+      "reference": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3
+      },
+      "khuskhus": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-lm": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "parent": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "omni-hf-base": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "control-accuracy-beam": {
+        "clips_with_five_or_more": 0,
+        "max_occurrences": 3,
+        "word_errors_on_flagged_clips": 0
+      },
+      "khuskhus-accuracy-beam": {
+        "clips_with_five_or_more": 9,
+        "max_occurrences": 76,
+        "word_errors_on_flagged_clips": 437
+      },
+      "khuskhus-accuracy": {
+        "clips_with_five_or_more": 7,
+        "max_occurrences": 76,
+        "word_errors_on_flagged_clips": 266
+      }
+    }
+  }
+}

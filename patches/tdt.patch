@@ -1,0 +1,247 @@
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -1313,6 +1313,74 @@
+     ctx: u16,      // Aho-Corasick context biasing state (0 when unused)
+ }
+ 
++// The offline decoder can consider thousands of token/duration pairs per frame.
++// Share a prefix's decoder buffers until a candidate survives pruning.
++struct TdtPath {
++    parent: alloc::rc::Rc<Hyp>,
++    token: Option<Token>,
++    logp: f32,
++    forced: bool,
++}
++
++impl TdtPath {
++    fn into_hyp(self, model: &Model, ctx: Option<&crate::context::ContextGraph>) -> Hyp {
++        let mut h = alloc::rc::Rc::unwrap_or_clone(self.parent);
++        h.logp = self.logp;
++        if let Some(token) = self.token {
++            if let Some(cg) = ctx {
++                h.ctx = cg.step(h.ctx, token.id).0;
++            }
++            h.toks.push(token);
++            h.pending = true;
++        }
++        // At the round limit the upstream decoder makes a scalar transition,
++        // which need not round the same way as the batched transition.
++        if self.forced && h.pending {
++            model.advance(&mut h.dec, h.toks.last().unwrap().id);
++            h.pending = false;
++        }
++        h
++    }
++}
++
++#[derive(Default)]
++struct TdtBucket {
++    rows: Vec<TdtPath>,
++    // Use full token IDs for equality. Never use hash iteration order for ties.
++    #[cfg(feature = "std")]
++    index: std::collections::HashMap<Vec<u32>, usize>,
++    #[cfg(not(feature = "std"))]
++    index: BTreeMap<Vec<u32>, usize>,
++}
++
++impl TdtBucket {
++    fn push(&mut self, ids: &[u32], path: TdtPath) {
++        if let Some(&j) = self.index.get(ids) {
++            let prev = &mut self.rows[j].logp;
++            let (a, b) = (prev.max(path.logp), prev.min(path.logp));
++            *prev = a + (1.0 + exp(b - a)).ln();
++        } else {
++            self.index.insert(ids.to_vec(), self.rows.len());
++            self.rows.push(path);
++        }
++    }
++
++    fn survivors(mut self, beam: usize, model: &Model, ctx: Option<&crate::context::ContextGraph>) -> Vec<Hyp> {
++        // Preserve the original sequence of swaps, including equal scores.
++        let keep = beam.min(self.rows.len());
++        for j in 0..keep {
++            let mut best = j;
++            for m in j + 1..self.rows.len() {
++                if self.rows[m].logp.total_cmp(&self.rows[best].logp).is_gt() {
++                    best = m;
++                }
++            }
++            self.rows.swap(j, best);
++        }
++        self.rows.into_iter().take(keep).map(|p| p.into_hyp(model, ctx)).collect()
++    }
++}
++
+ struct DecConv2 {
+     k2: usize,
+     dw_w: Vec<f32>, // dec_dim x k2
+@@ -2221,7 +2289,7 @@
+         lang: usize,
+         beam: usize,
+         ctx: Option<&crate::context::ContextGraph>,
+-    ) -> Vec<Hyp> {
++    ) -> Vec<(Vec<Token>, f32)> {
+         let ep = self.joiner.enc.apply(enc, t);
+         let mut ihc = IhCache::default();
+         let (out, ids) = &self.joiner.out[lang];
+@@ -2231,18 +2299,8 @@
+             dst.clear();
+             dst.extend(v.iter().map(|x| x - lse));
+         };
+-        let same = |a: &Hyp, b: &Hyp| a.toks.len() == b.toks.len() && a.toks.iter().zip(&b.toks).all(|(x, y)| x.id == y.id);
+-        // merge `hy` into `list` (log-add on equal text)
+-        let push = |list: &mut Vec<Hyp>, hy: Hyp| {
+-            if let Some(o) = list.iter_mut().find(|o| same(o, &hy)) {
+-                let (a, b) = (o.logp.max(hy.logp), o.logp.min(hy.logp));
+-                o.logp = a + (1.0 + exp(b - a)).ln();
+-            } else {
+-                list.push(hy);
+-            }
+-        };
+-        let mut buckets: Vec<Vec<Hyp>> = (0..t).map(|_| Vec::new()).collect();
+-        let mut done: Vec<Hyp> = Vec::new();
++        let mut buckets: Vec<TdtBucket> = (0..t).map(|_| TdtBucket::default()).collect();
++        let mut done = TdtBucket::default();
+         if t == 0 {
+             return Vec::new();
+         }
+@@ -2251,37 +2309,32 @@
+         let mut pend: Vec<u32> = Vec::with_capacity(beam);
+         let mut top: Vec<(f32, usize)> = Vec::with_capacity(beam + 1);
+         let mut cand: Vec<(f32, usize, usize)> = Vec::with_capacity(beam + 1);
+-        buckets[0] = self.start_beam(lang);
++        for h in self.start_beam(lang) {
++            buckets[0].push(&[], TdtPath { logp: h.logp, parent: h.into(), token: None, forced: false });
++        }
+         for i in 0..t {
+-            let mut cur = core::mem::take(&mut buckets[i]);
++            let mut queue = core::mem::take(&mut buckets[i]);
+             for _round in 0..=TDT_MAX_SYM {
+-                if cur.is_empty() {
++                if queue.rows.is_empty() {
+                     break;
+                 }
+-                let keep = beam.min(cur.len());
+-                for j in 0..keep {
+-                    let mut best = j;
+-                    for m in j + 1..cur.len() {
+-                        if cur[m].logp.total_cmp(&cur[best].logp).is_gt() {
+-                            best = m;
+-                        }
+-                    }
+-                    cur.swap(j, best);
+-                }
+-                cur.truncate(keep);
++                let mut cur = queue.survivors(beam, self, ctx);
+                 {  // decoder step for the survivors only, as one batch
+                     pend.clear();
+                     pend.extend(cur.iter().filter(|h| h.pending).map(|h| h.toks.last().unwrap().id));
+                     let mut decs: Vec<&mut Decoding> = cur.iter_mut().filter(|h| h.pending).map(|h| { h.pending = false; &mut h.dec }).collect();
+                     self.advance_batch(&mut decs, &pend, &mut ihc);
+                 }
+-                let mut stay: Vec<Hyp> = Vec::new(); // zero-duration tokens: same frame, next round
++                let mut stay = TdtBucket::default(); // zero-duration tokens: same frame, next round
+                 let nh = cur.len();
+                 let hrows = self.joint_rows(&ep, i, &cur.iter().map(|h| &h.dec).collect::<Vec<_>>());
+                 let lgall = out.apply(&hrows, nh);
+                 let ldall = dur.apply(&hrows, nh);
+                 let (vn, dn) = (lgall.len() / nh, ldall.len() / nh);
+-                for (hi, hy) in cur.iter().enumerate() {
++                for (hi, h) in cur.into_iter().enumerate() {
++                    let hy = alloc::rc::Rc::new(h);
++                    let mut key = Vec::with_capacity(hy.toks.len() + 1);
++                    key.extend(hy.toks.iter().map(|t| t.id));
+                     lsm_into(&lgall[hi * vn..(hi + 1) * vn], &mut lt);
+                     lsm_into(&ldall[hi * dn..(hi + 1) * dn], &mut ld);
+                     // this hypothesis' best `beam` (token, duration) pairs
+@@ -2328,41 +2381,42 @@
+                     }
+                     for &(score, k, d) in &cand {
+                         let id = ids[k];
+-                        let mut nh = hy.clone();
+-                        nh.logp = score;
+-                        if id != 0 {
+-                            if let Some(cg) = ctx {
+-                                nh.ctx = cg.step(nh.ctx, id).0;
+-                            }
+-                            nh.toks.push(Token { id, frame: i as u32, logp: lt[k] });
+-                            nh.pending = true;
+-                        }
+-                        if d == 0 {
+-                            push(&mut stay, nh);
+-                        } else if i + d >= t {
+-                            push(&mut done, nh);
++                        let token = if id != 0 {
++                            key.push(id);
++                            Some(Token { id, frame: i as u32, logp: lt[k] })
+                         } else {
+-                            push(&mut buckets[i + d], nh);
++                            None
++                        };
++                        let path = TdtPath { parent: hy.clone(), token, logp: score, forced: false };
++                        let target = if d == 0 { &mut stay } else if i + d >= t { &mut done } else { &mut buckets[i + d] };
++                        target.push(&key, path);
++                        if token.is_some() {
++                            key.pop();
+                         }
+                     }
+                 }
+-                cur = stay;
++                queue = stay;
+             }
+-            for mut hy in cur {  // still on this frame after TDT_MAX_SYM zero-duration rounds: forced on by one frame
+-                if hy.pending {
+-                    let id = hy.toks.last().map(|x| x.id).unwrap_or(0);
+-                    self.advance(&mut hy.dec, id);
+-                    hy.pending = false;
+-                }
+-                if i + 1 >= t { push(&mut done, hy) } else { push(&mut buckets[i + 1], hy) }
+-            }
+-        }
+-        if let Some(cg) = ctx {
+-            for h in &mut done {
+-                h.logp += cg.finalize(h.ctx);
++            // Merge the already combined zero-duration paths in insertion order.
++            for mut path in queue.rows {
++                path.forced = true;
++                let key: Vec<u32> = path.parent.toks.iter().chain(path.token.iter()).map(|x| x.id).collect();
++                let target = if i + 1 >= t { &mut done } else { &mut buckets[i + 1] };
++                target.push(&key, path);
++            }
++        }
++        done.rows.into_iter().map(|path| {
++            // The decoder state on a finished path is never used again.
++            let mut toks = path.parent.toks.clone();
++            toks.extend(path.token);
++            let mut score = path.logp;
++            if let Some(cg) = ctx {
++                let state = path.parent.ctx;
++                let state = path.token.map_or(state, |tok| cg.step(state, tok.id).0);
++                score += cg.finalize(state);
+             }
+-        }
+-        done
++            (toks, score)
++        }).collect()
+     }
+ 
+     pub(crate) fn has_tdt(&self) -> bool {
+@@ -2375,7 +2429,7 @@
+         let dur = self.dur.as_ref().expect("checked by tdt_nbest");
+         let done = self.beam_tdt(dur, enc, te, lang, beam, None);
+         // Model::best uses max_by, which takes the last equal maximum.
+-        let mut rows: Vec<_> = done.into_iter().rev().map(|h| (h.toks, h.logp)).collect();
++        let mut rows: Vec<_> = done.into_iter().rev().collect();
+         rows.sort_by(|a, b| b.1.total_cmp(&a.1));
+         rows
+     }
+@@ -2456,7 +2510,8 @@
+         let search = || {
+             if beam > 1 {
+                 if let Some(dur) = &self.dur {
+-                    return Model::best(&self.beam_tdt(dur, enc, te, lang, beam, ctx));
++                    return self.beam_tdt(dur, enc, te, lang, beam, ctx).into_iter()
++                        .max_by(|a, b| a.1.total_cmp(&b.1)).map(|h| h.0).unwrap_or_default();
+                 }
+                 let mut hyps = self.start_beam(lang);
+                 self.beam_rnnt(enc, te, lang, &mut hyps, 0, beam, ctx);

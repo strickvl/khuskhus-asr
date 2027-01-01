@@ -1,0 +1,33 @@
+{
+  "split": "dev_fleurs",
+  "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+  "baseline": 912,
+  "expected_edits": {
+    "word_errors": 918,
+    "wer": 17.599693251533743,
+    "changed": 13,
+    "change_from_baseline": {
+      "groups": 146,
+      "draws": 10000,
+      "delta_wer_pp": 0.11503067484662577,
+      "ci95_pp": [
+        -0.05540294212523233,
+        0.29975461294874284
+      ]
+    }
+  },
+  "compact_agreement": {
+    "word_errors": 917,
+    "wer": 17.58052147239264,
+    "changed": 47,
+    "change_from_baseline": {
+      "groups": 146,
+      "draws": 10000,
+      "delta_wer_pp": 0.09585889570552147,
+      "ci95_pp": [
+        -0.3351796472467315,
+        0.5111377839940439
+      ]
+    }
+  }
+}

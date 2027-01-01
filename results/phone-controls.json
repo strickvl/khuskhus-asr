@@ -1,0 +1,87 @@
+{
+  "manifest": "test_neptel",
+  "manifest_sha256": "11e6c5da9d938a237aaeb058c39a35578421acd72f79a6bdbf397bdaac7d045f",
+  "first": null,
+  "results": {
+    "kriti-v2": {
+      "n": 78,
+      "empty": 0,
+      "audio_s": 1891.981125,
+      "wer": 32.540581351453376,
+      "cer": 14.720211581291759,
+      "word_errors": 862,
+      "words": 2649,
+      "character_errors": 2115,
+      "characters": 14368,
+      "raw": {
+        "wer": 32.489610880241784,
+        "cer": 15.130846325167038,
+        "word_errors": 860,
+        "words": 2647,
+        "character_errors": 2174,
+        "characters": 14368
+      },
+      "predictions_sha256": "c713627716d5c1ac352ecc5c1bf5d620f5449d86dbf4980f5b8daeca9e2c0335"
+    },
+    "ngo-v3": {
+      "n": 78,
+      "empty": 0,
+      "audio_s": 1891.981125,
+      "wer": 37.334843337108346,
+      "cer": 17.817371937639198,
+      "word_errors": 989,
+      "words": 2649,
+      "character_errors": 2560,
+      "characters": 14368,
+      "raw": {
+        "wer": 37.28749527767284,
+        "cer": 17.824331848552337,
+        "word_errors": 987,
+        "words": 2647,
+        "character_errors": 2561,
+        "characters": 14368
+      },
+      "predictions_sha256": "cc2516ef0bf5a8d51ba8e5f676e4d42f8c2a6c640e02a1ed103d822067cbfdd7"
+    },
+    "canary-int8": {
+      "n": 78,
+      "empty": 0,
+      "audio_s": 1891.981125,
+      "wer": 46.01736504341261,
+      "cer": 26.55902004454343,
+      "word_errors": 1219,
+      "words": 2649,
+      "character_errors": 3816,
+      "characters": 14368,
+      "raw": {
+        "wer": 45.97657725727238,
+        "cer": 26.55902004454343,
+        "word_errors": 1217,
+        "words": 2647,
+        "character_errors": 3816,
+        "characters": 14368
+      },
+      "predictions_sha256": "a05915885d917e1c91537c384f8d8181e2bf4f432d0f4aaaa816b58a47f8cd7c"
+    },
+    "tiny-ne": {
+      "n": 78,
+      "empty": 0,
+      "audio_s": 1891.981125,
+      "wer": 50.056625141562854,
+      "cer": 26.419821826280625,
+      "word_errors": 1326,
+      "words": 2649,
+      "character_errors": 3796,
+      "characters": 14368,
+      "raw": {
+        "wer": 52.13449187759728,
+        "cer": 27.032293986636972,
+        "word_errors": 1380,
+        "words": 2647,
+        "character_errors": 3884,
+        "characters": 14368
+      },
+      "predictions_sha256": "6bbfeaf61ba7efc419b4692e9d662efcc6ffcf7097e8518778689f32b1bb6f21"
+    }
+  }
+}

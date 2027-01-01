@@ -1,0 +1,38 @@
+{
+  "test": {
+    "clips": 4560,
+    "hours": 8.102360677083324,
+    "speakers": 19,
+    "groups": 863,
+    "scenario_hours": {
+      "Conversation": 1.6073611111111128,
+      "Read": 0.7088993402777773,
+      "Extempore": 5.786100225694434
+    },
+    "sha256": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5"
+  },
+  "dev": {
+    "clips": 3853,
+    "hours": 8.064164427083343,
+    "speakers": 21,
+    "groups": 802,
+    "scenario_hours": {
+      "Conversation": 1.4004961111111127,
+      "Read": 0.6080922222222226,
+      "Extempore": 6.055576093750007
+    },
+    "sha256": "778134b11a208418fda475f021084c72f5922940cd299c4b95d5845d60185add"
+  },
+  "train": {
+    "clips": 207274,
+    "hours": 395.7967025347257,
+    "speakers": 945,
+    "groups": 39327,
+    "scenario_hours": {
+      "Conversation": 76.36890805555787,
+      "Extempore": 290.3478780729176,
+      "Read": 29.079916406250245
+    },
+    "sha256": "039ac05d1652bc4543f379d9f04af54e6babcdd72880e03778613c5461f7e392"
+  }
+}

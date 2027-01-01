@@ -1,0 +1,56 @@
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -1322,7 +1322,10 @@
+     gate: f32,
+ }
+ 
++pub(crate) type TokenBonus = alloc::boxed::Box<dyn Fn(u32, u32, u32) -> f32 + Send + Sync>;
++
+ pub struct Model {
++    pub(crate) token_bonus: Option<TokenBonus>,
+     head: Option<Head>,
+     embed: Option<Embed>,
+     stacks: Vec<Stack>,
+@@ -1766,6 +1769,7 @@
+         let head = Head::load(&mut w, enc_dim, dec_dim)?;
+         let (vad_on, vad_off) = vad_thresholds(&w.text)?;
+         Ok(Model {
++            token_bonus: None,
+             head,
+             embed,
+             stacks,
+@@ -2299,7 +2303,15 @@
+                         }
+                     }
+                     cand.clear();
+-                    for &(biased, k) in &top {
++                    for &(mut biased, k) in &top {
++                        if ids[k] != 0 {
++                            if let Some(bonus) = &self.token_bonus {
++                                let mut prev = hy.toks.iter().rev().map(|t| t.id);
++                                let b = prev.next().unwrap_or(1);
++                                let a = prev.next().unwrap_or(1);
++                                biased += bonus(a, b, ids[k]);
++                            }
++                        }
+                         for (d, &l) in ld.iter().enumerate() {
+                             if ids[k] == 0 && d == 0 {
+                                 continue;
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -154,6 +154,15 @@
+ }
+ 
+ impl Models {
++    /// Add a text-only score once per nonblank transition after the acoustic shortlist.
++    pub fn set_token_bonus(&mut self, vocab: usize, score: impl Fn(u32, u32, u32) -> f32 + Send + Sync + 'static) -> Result<(), String> {
++        if self.asr.pieces.len() != vocab {
++            return Err("Language-model vocabulary mismatch".into());
++        }
++        self.asr.token_bonus = Some(alloc::boxed::Box::new(score));
++        Ok(())
++    }
++
+     pub fn load(f: Files) -> Result<Models, &'static str> {
+         Ok(Models {
+             asr: crate::model::Model::from_bytes(f.asr)?,

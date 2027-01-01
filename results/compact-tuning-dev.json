@@ -1,0 +1,394 @@
+{
+  "bnlarge-act-f15-32-tf-small-full-adapt": {
+    "source_sha256": "b249e3f4bf1cd23aaf50982a23416caf05cfc75a0b73c04280805257026022b1",
+    "scale": 0.4,
+    "bonus": 2.0,
+    "dev_wer": 21.395705521472394,
+    "dev_cer": 8.183557513914657,
+    "grouped_cv_wer": 21.79831288343558,
+    "grouped_cv_cer": 8.386479591836734,
+    "beam_wer": 23.466257668711656,
+    "beam_cer": 8.534322820037106,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "bnlarge-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "aa6598ed4457e85410de2bb529a37d0b6d63b8c854db86f0c11aaa9ae3696554",
+      "predictions_sha256": "90d8c40f8e6760979f651a76f50a5c58f9f3b26c926361caeaa243962b53599c",
+      "device": "cpu"
+    }
+  },
+  "bnlarge-act-f15-32-tf-full": {
+    "source_sha256": "b3bcd575056b6a8073d132756418d8c5e65aba0b0570e21d4d60cd204b53c2a3",
+    "scale": 0.5,
+    "bonus": 2.0,
+    "dev_wer": 21.223159509202453,
+    "dev_cer": 8.056006493506494,
+    "grouped_cv_wer": 21.64493865030675,
+    "grouped_cv_cer": 8.166164192949907,
+    "beam_wer": 23.466257668711656,
+    "beam_cer": 8.534322820037106,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "77025c7243e6b986ee2d35690f5ff0dec3a9feb0b2c864ab5df40a0aa076474e",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "bnlarge-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "aa6598ed4457e85410de2bb529a37d0b6d63b8c854db86f0c11aaa9ae3696554",
+      "predictions_sha256": "eedfed1bb37a79edf854e75a39c91fe51af8f36fa0313dc1e4df89603345d1c9",
+      "device": "cpu"
+    }
+  },
+  "extend14400-f15-32-tf-small-full-adapt": {
+    "source_sha256": "abe9ea81164a9ab2af7fc57967188ab717cb9d267a9b7a34ef82d622bacc05d4",
+    "scale": 0.8,
+    "bonus": 2.0,
+    "dev_wer": 21.088957055214724,
+    "dev_cer": 8.415468460111317,
+    "grouped_cv_wer": 21.529907975460123,
+    "grouped_cv_cer": 8.415468460111317,
+    "beam_wer": 22.929447852760735,
+    "beam_cer": 8.514030612244898,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "d4f233c334667370d57d9fa139bc834eb3dc73a0af17c469fd5918076651dffc",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "extend14400-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "5cbfac8352d8da04b22f558df7a44e0ce0f97128f427d09c9fc20f6d1c585f9a",
+      "predictions_sha256": "2f024fcd292a4d7d404d0645767de5c57c3cb301d9320508fcea7f3ebd32fb14",
+      "device": "cpu"
+    }
+  },
+  "extend14400-f15-32-tf-full": {
+    "source_sha256": "43625bc3c0be1a66575d3fa5dcf9c723ab905e6bee02a467a6bb4a9d6a7e96f8",
+    "scale": 0.5,
+    "bonus": 3.0,
+    "dev_wer": 20.954754601226995,
+    "dev_cer": 8.12847866419295,
+    "grouped_cv_wer": 21.088957055214724,
+    "grouped_cv_cer": 8.169063079777365,
+    "beam_wer": 22.929447852760735,
+    "beam_cer": 8.514030612244898,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "d4f233c334667370d57d9fa139bc834eb3dc73a0af17c469fd5918076651dffc",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "extend14400-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "5cbfac8352d8da04b22f558df7a44e0ce0f97128f427d09c9fc20f6d1c585f9a",
+      "predictions_sha256": "176741ef50749b90e518e967ef90f7995429cc2aa0f5726c8f749233c87c27aa",
+      "device": "cpu"
+    }
+  },
+  "extend19200-f15-32-tf-small-full-adapt": {
+    "source_sha256": "67b7187070b7b36379cdc8c112b6602f2848f1dd91f0a8da966ff2ce14261b6f",
+    "scale": 0.4,
+    "bonus": 2.0,
+    "dev_wer": 21.12730061349693,
+    "dev_cer": 8.31110853432282,
+    "grouped_cv_wer": 21.664110429447852,
+    "grouped_cv_cer": 8.412569573283859,
+    "beam_wer": 23.04447852760736,
+    "beam_cer": 8.45895176252319,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "82aa15d36c4c2186a208dc1cf2b862abcfa1f924ba520dd97f66e3212a4be906",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "extend19200-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "c6c978a27f533396ba95e7cfea84f215f147d2ffab855c9f4239867c2eb85cd0",
+      "predictions_sha256": "fbfd9ea50f1b805b8e6ada40fd53b9554f8588ed1bc22a241cf71945c9e893c5",
+      "device": "cpu"
+    }
+  },
+  "extend19200-f15-32-tf-full": {
+    "source_sha256": "e8e8f31ce15ad950b3e119cd87bb4f9734405367a186174a8ef5795cf591fbae",
+    "scale": 0.5,
+    "bonus": 2.0,
+    "dev_wer": 20.9739263803681,
+    "dev_cer": 8.145871985157699,
+    "grouped_cv_wer": 21.395705521472394,
+    "grouped_cv_cer": 8.351692949907235,
+    "beam_wer": 23.04447852760736,
+    "beam_cer": 8.45895176252319,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "82aa15d36c4c2186a208dc1cf2b862abcfa1f924ba520dd97f66e3212a4be906",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "extend19200-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "c6c978a27f533396ba95e7cfea84f215f147d2ffab855c9f4239867c2eb85cd0",
+      "predictions_sha256": "619b19b0aac029afbb7df33c81d66668f81605eb67176508c4dac1d8d9c93438",
+      "device": "cpu"
+    }
+  },
+  "ext-fit-f15-32-tf-small-full-adapt": {
+    "source_sha256": "dadc63aaaeb47f111bc32f4389e4e9a6b1713f4cf9fa74e65f133bbf23fe55f0",
+    "scale": 0.4,
+    "bonus": 1.0,
+    "dev_wer": 20.820552147239265,
+    "dev_cer": 8.206748608534323,
+    "grouped_cv_wer": 21.261503067484664,
+    "grouped_cv_cer": 8.282119666048237,
+    "beam_wer": 22.85276073619632,
+    "beam_cer": 8.334299628942485,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "506dabf603ea35116e1802922fd2dd0ee9fbcc48643d9faaee7ff2919a26b74b",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ext-fit-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "0f9dd4a2ae82002daa1fd7b6af4f5d26cd891960b711052e70ea783cbcfd13b4",
+      "predictions_sha256": "7e84c496f7fa303f47f39c6066ef9cef825bf1eac688a1e0ca94b7f0b25b5ac3",
+      "device": "cpu"
+    }
+  },
+  "ext-fit-f15-32-tf-full": {
+    "source_sha256": "7492562c42d149f22a85569f0c1ab221d8496266736810730c4020041b9d2f54",
+    "scale": 0.4,
+    "bonus": 1.0,
+    "dev_wer": 20.686349693251532,
+    "dev_cer": 8.024118738404452,
+    "grouped_cv_wer": 21.012269938650306,
+    "grouped_cv_cer": 8.082096474953618,
+    "beam_wer": 22.85276073619632,
+    "beam_cer": 8.334299628942485,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "506dabf603ea35116e1802922fd2dd0ee9fbcc48643d9faaee7ff2919a26b74b",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ext-fit-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "0f9dd4a2ae82002daa1fd7b6af4f5d26cd891960b711052e70ea783cbcfd13b4",
+      "predictions_sha256": "d5e55b5581bd728ca454cdb32675c4edd7e8e4cb105224807d4e333f3ad92e0f",
+      "device": "cpu"
+    }
+  },
+  "ext-act-f15-32-tf-small-full-adapt": {
+    "source_sha256": "01bccea931599639a98a5c4e42c6864cc44870e0c8e070081f6dd1a32968b4ec",
+    "scale": 0.6,
+    "bonus": 2.0,
+    "dev_wer": 20.76303680981595,
+    "dev_cer": 8.084995361781075,
+    "grouped_cv_wer": 20.878067484662576,
+    "grouped_cv_cer": 8.113984230055658,
+    "beam_wer": 22.795245398773005,
+    "beam_cer": 8.24443413729128,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "bea36880d54889800b4dbcc971587f84b11a4fb9d694915f7a1c2a11d5dcad64",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ext-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "fea08e5527c28e4c2f3c91bcef27c02dd13a8a64c451a0596ec04938d8847616",
+      "predictions_sha256": "647ff77325147f253bb2135c0a4626f1d7b8cfa49259d4e202f3a61123f43152",
+      "device": "cpu"
+    }
+  },
+  "ext-act-f15-32-tf-full": {
+    "source_sha256": "219dd172d446a2bf988509f80e29ef74638e373702f89a08906ce589eca3bbae",
+    "scale": 0.4,
+    "bonus": 2.0,
+    "dev_wer": 20.609662576687118,
+    "dev_cer": 7.818297773654916,
+    "grouped_cv_wer": 20.858895705521473,
+    "grouped_cv_cer": 7.983534322820037,
+    "beam_wer": 22.795245398773005,
+    "beam_cer": 8.24443413729128,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "bea36880d54889800b4dbcc971587f84b11a4fb9d694915f7a1c2a11d5dcad64",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ext-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "fea08e5527c28e4c2f3c91bcef27c02dd13a8a64c451a0596ec04938d8847616",
+      "predictions_sha256": "89fe58f4ac7d78d852e9c24784276f33256ad97318045ebfd3575022cd269b2a",
+      "device": "cpu"
+    }
+  },
+  "ref-act-f15-32-tf-small-full-adapt": {
+    "source_sha256": "5cfee44720fc8ea229e495a3afc9d595363cebd2069864ecbdd895d7d1107373",
+    "scale": 0.5,
+    "bonus": 2.0,
+    "dev_wer": 20.686349693251532,
+    "dev_cer": 8.073399814471243,
+    "grouped_cv_wer": 20.76303680981595,
+    "grouped_cv_cer": 8.04730983302412,
+    "beam_wer": 22.737730061349694,
+    "beam_cer": 8.282119666048237,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ref-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "9998672f9ce52cf17daf994ffb9e2f657aa9b158578c34fc3d039fae87226226",
+      "predictions_sha256": "d0cd9bec898db77cae02b789256748d83c9abacc5d88a6f980fff6435bb27bb4",
+      "device": "cpu"
+    }
+  },
+  "ref-act-f15-32-tf-full": {
+    "source_sha256": "65e8b341473a9e42047b15f2a425d3fb2e74d43a373e554cf5f76204f3b9d252",
+    "scale": 0.4,
+    "bonus": 1.0,
+    "dev_wer": 20.45628834355828,
+    "dev_cer": 7.925556586270872,
+    "grouped_cv_wer": 20.820552147239265,
+    "grouped_cv_cer": 7.942949907235621,
+    "beam_wer": 22.737730061349694,
+    "beam_cer": 8.282119666048237,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "ref-act-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "9998672f9ce52cf17daf994ffb9e2f657aa9b158578c34fc3d039fae87226226",
+      "predictions_sha256": "33e2500af42280c2473adcc91309af3b8b6dce62111cfd51f119277937fd6526",
+      "device": "cpu"
+    }
+  },
+  "parent-ft-f15-32-tf-small-full-adapt": {
+    "source_sha256": "797792db4f21f7c7120cf72df4af50f5c0cb40754781da5efc968d8d98ee6d50",
+    "scale": 1.0,
+    "bonus": 1.0,
+    "dev_wer": 28.335889570552148,
+    "dev_cer": 11.928919294990724,
+    "grouped_cv_wer": 28.48926380368098,
+    "grouped_cv_cer": 11.972402597402597,
+    "beam_wer": 31.307515337423315,
+    "beam_cer": 12.386943413729128,
+    "model_step": 157231,
+    "weights_sha256": "647e72099704df8ab53529aa9fcfa494f89dc8cc8688ff097aadd535bd39a05a",
+    "asr_sha256": "fc395db25f492385739826d0a018418535eaf18aa17d8deab9b9c9da274b0f31",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "46f53d2b5aba2fb47e3d623dec10246b5f4dab85190cb0cc08a7d995ca3f52da",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "parent-ft-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "63c6b5613efa71979791539d1cea95969605ba02593854716310bc4cfd79d9c9",
+      "predictions_sha256": "e01098c940d37404a4eca9f07698719c7bdcbc2686b1c3132299675fb544906d",
+      "device": "cpu"
+    }
+  },
+  "parent-ft-f15-32-tf-full": {
+    "source_sha256": "b0055f5c3a78c60ae82da3c3ad8cdbf3f134855843f5ff70172c928a6f5a0a17",
+    "scale": 0.8,
+    "bonus": 0.0,
+    "dev_wer": 28.316717791411044,
+    "dev_cer": 11.870941558441558,
+    "grouped_cv_wer": 28.316717791411044,
+    "grouped_cv_cer": 11.870941558441558,
+    "beam_wer": 31.307515337423315,
+    "beam_cer": 12.386943413729128,
+    "model_step": 157123,
+    "weights_sha256": "1b2be341128823f5ff5caa656f1a6f8b5a9fe88f9edba5809d080e3330c882a5",
+    "asr_sha256": "fc395db25f492385739826d0a018418535eaf18aa17d8deab9b9c9da274b0f31",
+    "beam": 32,
+    "k": 64,
+    "fusion": {
+      "sha256": "46f53d2b5aba2fb47e3d623dec10246b5f4dab85190cb0cc08a7d995ca3f52da",
+      "scale": 0.15,
+      "bonus": 5.0
+    },
+    "calibration": {
+      "name": "parent-ft-f15-32",
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "nbest_sha256": "63c6b5613efa71979791539d1cea95969605ba02593854716310bc4cfd79d9c9",
+      "predictions_sha256": "4fe23bf228f0a13c1be2b03bf24632db7e8aa0241afc3e885cdef9e61ad4fb79",
+      "device": "cpu"
+    }
+  }
+}

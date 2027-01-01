@@ -1,0 +1,63 @@
+{
+  "protocol": "cap60min_clipcap_nogloss",
+  "ltdi_revision": "ca96f0c835c61dd04a67e273108ac48b8217d1d9",
+  "fleurs_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "test_tsv_sha256": "49c316f56b01887cd581f701b913545a42dcf22ca00af8cb306b9e25066cebbf",
+  "fleurs_locale": "ne_np",
+  "n_utterances": 334,
+  "duration_sec": 3608.1,
+  "n_glossed_clips": 7,
+  "n_digit_free": 262,
+  "results": {
+    "tiny-ne": {
+      "wer": 32.84,
+      "cer": 13.6,
+      "ci95": 2.02,
+      "empty": 0,
+      "error_rate_uncapped": 32.99,
+      "n_capped_clips": 2,
+      "error_rate_digit_free": 29.63,
+      "predictions_sha256": "ae5b4afc14af29d9eaf63c804ccc170c4fa6aebd1ebda94426f6665fa1accbb9"
+    },
+    "shrota-web-beam": {
+      "wer": 32.62,
+      "cer": 12.68,
+      "ci95": 1.89,
+      "empty": 0,
+      "error_rate_uncapped": 32.65,
+      "n_capped_clips": 1,
+      "error_rate_digit_free": 30.94,
+      "predictions_sha256": "c56154b00c6660e3e6106e00fe8a1cb5bfc482234e50243edfbb92b3dd5e5d04"
+    },
+    "seamless-v2": {
+      "wer": 23.1,
+      "cer": 8.52,
+      "ci95": 1.43,
+      "empty": 0,
+      "error_rate_uncapped": 23.1,
+      "n_capped_clips": 0,
+      "error_rate_digit_free": 20.98,
+      "predictions_sha256": "c79b5e6cca2de7c295274df04bf72ae78888b10817d90cb4a016f56f93c00fce"
+    },
+    "omni-7b-v2": {
+      "wer": 19.67,
+      "cer": 5.79,
+      "ci95": 1.44,
+      "empty": 0,
+      "error_rate_uncapped": 19.67,
+      "n_capped_clips": 0,
+      "error_rate_digit_free": 18.96,
+      "predictions_sha256": "398ed29d32af2ea4cfcf75229c5524bb8e37654096231b3442fa3dd7155feafa"
+    },
+    "omni-hf-base": {
+      "wer": 19.49,
+      "cer": 5.81,
+      "ci95": 1.44,
+      "empty": 0,
+      "error_rate_uncapped": 19.49,
+      "n_capped_clips": 0,
+      "error_rate_digit_free": 18.93,
+      "predictions_sha256": "18be848f13ddbe2f16d82314b896d757192ab2d4395a79755cb6cfc57bc0cd3d"
+    }
+  }
+}

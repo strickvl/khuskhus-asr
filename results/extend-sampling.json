@@ -1,0 +1,46 @@
+{
+  "method": "CPU sampler replay before augmentation",
+  "ranks": 2,
+  "steps": 24000,
+  "duration": 142.0,
+  "seed": 44,
+  "mix_sha256": "dd862a2b00a18ed68d0b1dd170bc4a2c9f95f8c7001549b2584257eb7483ffa6",
+  "batch_ids_sha256": [
+    "feae4a0ffe1ffa750a7ea8007679c6229abe96165a29b1625238e37c60aed5db",
+    "b916fd30e9d7dfff301a149e70c527d431cc887cfe8bbd9c7ca1b0cc272f99d4"
+  ],
+  "sources": {
+    "fleurs": {
+      "pool": 3319,
+      "seen": 3319,
+      "draws": 30267,
+      "hours": 97.86098333333332,
+      "unique_hours": 11.14475,
+      "seen_ids_sha256": "573d01892beaaef786872b959388ab4fcea4b135ecc9ca91c1c12837b1bb5b5e"
+    },
+    "slr54": {
+      "pool": 151900,
+      "seen": 151900,
+      "draws": 416255,
+      "hours": 401.0009166666667,
+      "unique_hours": 146.49425000000002,
+      "seen_ids_sha256": "91c2a4dd35b32e0a9145ac6634cba81c09fac755db425ae4790df70f4d424734"
+    },
+    "parliament": {
+      "pool": 25552,
+      "seen": 25552,
+      "draws": 150428,
+      "hours": 177.07039972222222,
+      "unique_hours": 30.22742,
+      "seen_ids_sha256": "afeed20878cd05615199ebff4d1c713c5f8c193712f4a0f4e94e5bdb52d5ad2d"
+    },
+    "iv": {
+      "pool": 180162,
+      "seen": 178624,
+      "draws": 341224,
+      "hours": 691.4073097048611,
+      "unique_hours": 382.0825417881945,
+      "seen_ids_sha256": "9dec563c7bc4ceed620d23dfd1789d6f6936cc424ffbbde3d69b908211f1d43b"
+    }
+  }
+}

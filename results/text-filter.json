@@ -1,0 +1,30 @@
+{
+  "blank_lines": 25263288,
+  "candidate_sentences": 57714800,
+  "character_overlap_lines": 577,
+  "character_span": 40,
+  "contact_or_markup_lines": 45487,
+  "duplicate_sentences": 9299633,
+  "exact_prompt_lines": 17234,
+  "held_prompts": 11196,
+  "length_sentences": 2080497,
+  "lines": 50526576,
+  "manifest_sha256": {
+    "data/manifests/dev_fleurs.jsonl": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+    "data/manifests/dev_iv.jsonl": "778134b11a208418fda475f021084c72f5922940cd299c4b95d5845d60185add",
+    "data/manifests/test_fleurs.jsonl": "a2f47419d9fbf1f5ffaf984b0c2324467b4879f1459b838898ac5de0534640b6",
+    "data/manifests/test_iv.jsonl": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5",
+    "data/manifests/test_neptel.jsonl": "11e6c5da9d938a237aaeb058c39a35578421acd72f79a6bdbf397bdaac7d045f",
+    "data/manifests/test_pvspeech.jsonl": "c58684118a35c411be27a46b6b459c4a4dfc1f3024fbfd3989a776c17dea22f4",
+    "data/manifests/test_slr43.jsonl": "c131a961e50e4045b54d9582e68aba842d41b8b14959275c017833d93e4f6acb",
+    "data/manifests/test_slr54.jsonl": "bf6033cdfe4da9629300b6ecf4f741c89b4d38480f280ad3ed17de6c4c84d4ad"
+  },
+  "min_embedded_prompt_words": 3,
+  "noise_sentences": 133540,
+  "output_sha256": "7924cc443c5af187c6b890468c4a3e3ec2e4bda8aeb7c2bd13682be9bcdc5b0c",
+  "sentences": 46201130,
+  "source_sha256": "620c57b23214ab72a8c659579f6d78dde1fbd24ffef78bf98aa833e85b354452",
+  "word_overlap_lines": 80635,
+  "word_span": 6,
+  "words": 672892336
+}

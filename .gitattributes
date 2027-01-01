@@ -1,0 +1,5 @@
+# The recorded file hashes and the decoder patches depend on LF line endings.
+* text=auto eol=lf
+*.png binary
+# An unchanged blank line in a unified diff starts with one space.
+patches/*.patch whitespace=-blank-at-eol

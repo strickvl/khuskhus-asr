@@ -1,0 +1,196 @@
+diff --git a/src/file.rs b/src/file.rs
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -259,8 +259,28 @@
+     }
+ }
+
++impl Models {
++    /// Up to k distinct rendered strings and TDT log scores per file-mode piece.
++    /// All alternatives use the original best path's segmentation and left context.
++    pub fn tdt_nbest(&self, audio: &[f32], lang: &str, beam: usize, k: usize) -> Result<Vec<Vec<(String, f32)>>, String> {
++        if beam < 2 || k == 0 || !self.asr.has_tdt() || self.para.is_some() {
++            return Err("n-best needs TDT, beam >= 2, k >= 1 and no paragraph model".into());
++        }
++        let mut tr = Transcription::new(self, lang, beam)?;
++        tr.push(audio);
++        tr.finish();
++        let mut pieces = Vec::new();
++        while self.with_threads(|| tr.decode_piece(Some(&mut pieces), k)).is_some() {}
++        Ok(pieces)
++    }
++}
++
+ impl Transcription<'_> {
+     fn next_here(&mut self) -> Option<Vec<Word>> {
++        self.decode_piece(None, 0)
++    }
++
++    fn decode_piece(&mut self, mut pieces: Option<&mut Vec<Vec<(String, f32)>>>, k: usize) -> Option<Vec<Word>> {
+         let n = self.total_frames();
+         let tail_pad = (SR / FR) as usize;
+         // when the end-of-turn head ends the sentence, the piece is decoded from the encoder output the
+@@ -331,44 +351,54 @@
+             let full = !end && b >= cap_end && (b < n || !self.audio_eof); // cut short: more speech may follow
+             let last = !end && self.audio_eof && b >= n; // the audio ends inside the sentence
+             let a = self.open0.saturating_sub(self.ctx).max(self.base_frame);
+-            let cg = self.ctx_graph.as_ref();
+-            let (tk, map) = match pre {
+-                Some((map, (enc, te))) => (self.m.asr.search(&enc, te, self.lang, self.beam, false, cg), map),
++            let (encoded, map) = match pre {
++                Some((map, enc)) => (Some(enc), map),
+                 None => {
+                     let (x, map) = compress(self.audio_slice(a, b), self.vf_slice(a, b), a as i64);
+-                    (self.m.asr.full(&x, self.lang, self.beam, false, cg), map)
++                    (self.m.asr.encode_audio(&x, self.lang), map)
+                 }
+             };
+-            let tk: Vec<Token> = if map.is_empty() {
+-                Vec::new()
+-            } else {
+-                tk.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect()
++            let mut candidates = Vec::new();
++            let tk = match encoded {
++                Some((enc, te)) if pieces.is_some() => {
++                    candidates = self.m.asr.tdt_candidates(&enc, te, self.lang, self.beam);
++                    candidates.first().map(|h| h.0.clone()).unwrap_or_default()
++                }
++                Some((enc, te)) => self.m.asr.search(&enc, te, self.lang, self.beam, false, self.ctx_graph.as_ref()),
++                None => Vec::new(),
+             };
+-            // the left context's own words are dropped
++            let lang = &self.m.asr.langs[self.lang];
+             let o0 = (self.open0 as i64 * FR) as f64 / SR as f64 - 0.02;
+-            let mut ws: Vec<W> = words(&self.m.asr.pieces, &tk, 0.0).into_iter().filter(|w| w.t >= o0).collect();
+-            if let (Some(t), Some(w)) = (heard, ws.last_mut()) {
+-                heard_until(w, t);
+-            }
++            let mut final_mark = None;
++            let mut render = |tokens: &[Token]| -> Vec<W> {
++                if map.is_empty() {
++                    return Vec::new();
++                }
++                let mapped: Vec<Token> = tokens.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
++                let mut ws: Vec<W> = words(&self.m.asr.pieces, &mapped, 0.0).into_iter().filter(|w| w.t >= o0).collect();
++                if let (Some(t), Some(w)) = (heard, ws.last_mut()) {
++                    heard_until(w, t);
++                }
++                if let Some(w) = ws.last_mut() {
++                    if end && !is_end(&w.w, lang) {
++                        w.w = crate::compat::cat_char(trim_trail(&w.w, lang), end_mark(lang));
++                    } else if last && open_end(&w.w, lang) {
++                        // Only the audio controls this decision. Reuse it across alternatives.
++                        let mark = final_mark.get_or_insert_with(|| {
++                            let from = self.open0.max(b.saturating_sub(750));
++                            let mut turn = self.audio_slice(from, b).to_vec();
++                            turn.resize(turn.len() + (PAD as usize - quiet.min(PAD as usize)) * FR as usize, 0.0);
++                            self.m.eou(&turn, self.lang)
++                        });
++                        if let Some(p) = *mark {
++                            w.w = close(&w.w, p > 0.5, lang);
++                        }
++                    }
++                }
++                ws
++            };
++            let mut ws = render(&tk);
+             let (keep, next, ctx) = if !full || ws.len() < 2 {
+-                // a sentence end or the end of the audio
+-                if end {
+-                    if let Some(last) = ws.last_mut() {
+-                        if !is_end(&last.w, &self.m.asr.langs[self.lang]) {
+-                            last.w = crate::compat::cat_char(trim_trail(&last.w, &self.m.asr.langs[self.lang]), end_mark(&self.m.asr.langs[self.lang]));
+-                        }
+-                    }
+-                } else if last && ws.last().is_some_and(|w| open_end(&w.w, &self.m.asr.langs[self.lang])) {
+-                    // the audio ends inside the sentence, with no mark or a plain full stop: the end-of-turn head (as
+-                    // live, on the turn with at least 0.24 s of silence after it) gives a full stop if the speaker had
+-                    // finished, "..." if not
+-                    let from = self.open0.max(b.saturating_sub(750));
+-                    let mut turn = self.audio_slice(from, b).to_vec();
+-                    turn.resize(turn.len() + (PAD as usize - quiet.min(PAD as usize)) * FR as usize, 0.0);
+-                    if let (Some(p), Some(w)) = (self.m.eou(&turn, self.lang), ws.last_mut()) {
+-                        w.w = close(&w.w, p > 0.5, &self.m.asr.langs[self.lang]);
+-                    }
+-                }
+                 (ws.len(), b, 0)
+             } else if let Some(j) = (0..ws.len() - 1).rev().find(|&j| is_end(&ws[j].w, &self.m.asr.langs[self.lang])) {
+                 (j + 1, cut(&ws, j), (SR / FR) as usize)
+@@ -378,6 +408,32 @@
+             };
+             let next = next.max(self.open0 + 1);
+             ws.truncate(keep);
++            if let Some(pieces) = pieces.as_deref_mut() {
++                let mut ranked = Vec::new();
++                for (rank, (tokens, score)) in candidates.into_iter().enumerate() {
++                    let mut alt = if rank == 0 { ws.clone() } else { render(&tokens) };
++                    if rank != 0 && ctx != 0 {
++                        // The next forced-cut window will decode its own right side.
++                        alt.retain(|w| w.t < next as f64 * FR as f64 / SR as f64 - 0.02);
++                    }
++                    if self.ended && !alt.is_empty() {
++                        alt[0].w = cap(&alt[0].w);
++                    }
++                    let mut text = String::new();
++                    for word in units(balance_quotes(alt), lang.units) {
++                        let shown = show_quotes(word.w, lang);
++                        let t = shown.trim();
++                        if t.is_empty() { continue; }
++                        if !text.is_empty() && !word.join { text.push(' '); }
++                        text.push_str(t);
++                    }
++                    if !ranked.iter().any(|(s, _)| *s == text) {
++                        ranked.push((text, score));
++                        if ranked.len() == k { break; }
++                    }
++                }
++                if !ranked.is_empty() { pieces.push(ranked); }
++            }
+             if ws.is_empty() {
+                 self.open0 = next;
+                 self.ctx = ctx;
+diff --git a/src/model.rs b/src/model.rs
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -2217,7 +2217,7 @@
+         lang: usize,
+         beam: usize,
+         ctx: Option<&crate::context::ContextGraph>,
+-    ) -> Vec<Token> {
++    ) -> Vec<Hyp> {
+         let ep = self.joiner.enc.apply(enc, t);
+         let mut ihc = IhCache::default();
+         let (out, ids) = &self.joiner.out[lang];
+@@ -2350,7 +2350,22 @@
+                 h.logp += cg.finalize(h.ctx);
+             }
+         }
+-        Model::best(&done)
++        done
++    }
++
++    pub(crate) fn has_tdt(&self) -> bool {
++        self.dur.is_some()
++    }
++
++    /// The same completed paths as search(), including duration probabilities and
++    /// the log-add of paths merged in beam_tdt. No external context bias here.
++    pub(crate) fn tdt_candidates(&self, enc: &[f32], te: usize, lang: usize, beam: usize) -> Vec<(Vec<Token>, f32)> {
++        let dur = self.dur.as_ref().expect("checked by tdt_nbest");
++        let done = self.beam_tdt(dur, enc, te, lang, beam, None);
++        // Model::best uses max_by, which takes the last equal maximum.
++        let mut rows: Vec<_> = done.into_iter().rev().map(|h| (h.toks, h.logp)).collect();
++        rows.sort_by(|a, b| b.1.total_cmp(&a.1));
++        rows
+     }
+
+     fn start_beam(&self, lang: usize) -> Vec<Hyp> {
+@@ -2429,7 +2444,7 @@
+         let search = || {
+             if beam > 1 {
+                 if let Some(dur) = &self.dur {
+-                    return self.beam_tdt(dur, enc, te, lang, beam, ctx);
++                    return Model::best(&self.beam_tdt(dur, enc, te, lang, beam, ctx));
+                 }
+                 let mut hyps = self.start_beam(lang);
+                 self.beam_rnnt(enc, te, lang, &mut hyps, 0, beam, ctx);

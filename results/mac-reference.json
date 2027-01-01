@@ -1,0 +1,96 @@
+{
+  "host": "arm64",
+  "system": "Darwin",
+  "node": "v26.15.0",
+  "numpy": "2.5.5",
+  "onnxruntime-web": "1.22.0",
+  "checks": {
+    "test_fleurs": {
+      "n": 726,
+      "manifest_sha256": "a2f47419d9fbf1f5ffaf984b0c2324467b4879f1459b838898ac5de0534640b6",
+      "audio_sha256": "f85d4fb0e3eba01eed2803b49d8fbe6b9c1b61bb12d6e38ca7e9d51672e4e978",
+      "results": {
+        "shrota-web-beam": {
+          "predictions_sha256": "c56154b00c6660e3e6106e00fe8a1cb5bfc482234e50243edfbb92b3dd5e5d04",
+          "linux_sha256": "c56154b00c6660e3e6106e00fe8a1cb5bfc482234e50243edfbb92b3dd5e5d04",
+          "same_bytes": true,
+          "wer": 31.288756070227866,
+          "linux_wer": 31.288756070227866,
+          "cer": 11.516203703703704,
+          "linux_cer": 11.516203703703704
+        },
+        "kriti-v2": {
+          "predictions_sha256": "5885aa2b671ccc534adcbf770e8044e1898a0adb52335bf5bc0115c277696cd7",
+          "linux_sha256": "5885aa2b671ccc534adcbf770e8044e1898a0adb52335bf5bc0115c277696cd7",
+          "same_bytes": true,
+          "wer": 24.2659693686963,
+          "linux_wer": 24.2659693686963,
+          "cer": 8.422975671750182,
+          "linux_cer": 8.422975671750182
+        },
+        "tiny-ne": {
+          "predictions_sha256": "fd8db70c38cad312520e07c8fe699cde0dc53db4b9d14dbb2b79b6cab2c0483b",
+          "linux_sha256": "ae5b4afc14af29d9eaf63c804ccc170c4fa6aebd1ebda94426f6665fa1accbb9",
+          "same_bytes": false,
+          "wer": 32.551363466567054,
+          "linux_wer": 32.66342921180426,
+          "cer": 12.682688816267248,
+          "linux_cer": 12.749636891793754,
+          "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3"
+        },
+        "tiny-ne-stream": {
+          "predictions_sha256": "5d1f6dc6bf5db2b2064584b4ccdc57cd57c58837df5cf6d1940e4b7be5e00257",
+          "linux_sha256": "289a4356684d95f8f54770af85325b9def6a5d62aa547f8d14a9a63647b19c33",
+          "same_bytes": false,
+          "wer": 32.58871871497946,
+          "linux_wer": 32.6858423608517,
+          "cer": 12.659994553376906,
+          "linux_cer": 12.726942628903414,
+          "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3"
+        }
+      }
+    },
+    "dev_fleurs": {
+      "n": 305,
+      "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+      "audio_sha256": "9c6006b0a6ec18dec65b79ca66ce0d7815ee412b0a0f11a49fdd64773e01fafa",
+      "results": {
+        "shrota-web-beam": {
+          "predictions_sha256": "2e970dd146fb7838bab78910b737b10c6117e6b6f3c9d8068cbd8f979f5af767",
+          "linux_sha256": "2e970dd146fb7838bab78910b737b10c6117e6b6f3c9d8068cbd8f979f5af767",
+          "same_bytes": true,
+          "wer": 32.53450920245399,
+          "linux_wer": 32.53450920245399,
+          "cer": 12.598562152133582,
+          "linux_cer": 12.598562152133582
+        }
+      }
+    },
+    "test_neptel": {
+      "n": 78,
+      "manifest_sha256": "11e6c5da9d938a237aaeb058c39a35578421acd72f79a6bdbf397bdaac7d045f",
+      "audio_sha256": "5615f5d130cace56eaef9d6d642896053ea2271767d1d88320367f4440876397",
+      "results": {
+        "kriti-v2": {
+          "predictions_sha256": "c713627716d5c1ac352ecc5c1bf5d620f5449d86dbf4980f5b8daeca9e2c0335",
+          "linux_sha256": "c713627716d5c1ac352ecc5c1bf5d620f5449d86dbf4980f5b8daeca9e2c0335",
+          "same_bytes": true,
+          "wer": 32.540581351453376,
+          "linux_wer": 32.540581351453376,
+          "cer": 14.720211581291759,
+          "linux_cer": 14.720211581291759
+        },
+        "tiny-ne": {
+          "predictions_sha256": "c3257f5126abedfea59fde42a30827d7cfbbab835d6f9bb2a7213359558df33c",
+          "linux_sha256": "6bbfeaf61ba7efc419b4692e9d662efcc6ffcf7097e8518778689f32b1bb6f21",
+          "same_bytes": false,
+          "wer": 50.320875802189505,
+          "linux_wer": 50.056625141562854,
+          "cer": 26.461581291759465,
+          "linux_cer": 26.419821826280625,
+          "binary_sha256": "1ec9980665cee1c8637cc91b053c8b0fe85f04dc9cf1b9e1efaa7567c45d79f3"
+        }
+      }
+    }
+  }
+}
