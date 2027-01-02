@@ -1,0 +1,23 @@
+diff --git a/src/file.rs b/src/file.rs
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -331,3 +331,5 @@
+             let full = !end && b >= cap_end && (b < n || !self.audio_eof); // cut short: more speech may follow
+-            let last = !end && self.audio_eof && b >= n; // the audio ends inside the sentence
++            // At EOF only the end-of-turn head can revise the final mark.
++            // Skip copying the turn and re-encoding it if no such head exists.
++            let last = !end && self.audio_eof && b >= n && self.m.asr.has_head();
+             let a = self.open0.saturating_sub(self.ctx).max(self.base_frame);
+diff --git a/src/session.rs b/src/session.rs
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -500,6 +500,9 @@
+     /// a full stop (kept, or added); they were cut off mid-thought, "..." (the model writes a full stop on cut-off
+     /// speech too: the audio it decodes ends in silence). ? ! and "..." stay. Without the head the text stays.
+     fn close_last(&mut self) {
++        if !self.m.asr.has_head() {
++            return;
++        }
+         let lang = &self.m.asr.langs[self.lang];
+         if self.open.last().is_none_or(|w| !open_end(&w.w, lang)) {
+             return;

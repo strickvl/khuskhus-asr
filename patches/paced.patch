@@ -1,0 +1,32 @@
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -442,6 +442,12 @@
+     /// Consume mono 16 kHz audio and return just the new provisional text.
+     /// Final words accumulate until finish. Audio is drained as pieces close.
+     pub fn push(&mut self, pcm: &[f32]) -> String {
++        self.push_with_preview(pcm, |delta| delta)
++    }
++
++    /// Deliver the preview before decoding any complete file segments.
++    /// The callback can flush the text to a recorder while it captures more audio.
++    pub fn push_with_preview<R>(&mut self, pcm: &[f32], report: impl FnOnce(String) -> R) -> R {
+         let m = self.file.m;
+         let tokens = m.with_threads(|| self.stream.draft_tokens(pcm));
+         let mut delta = String::new();
+@@ -450,6 +456,7 @@
+                 self.text.append(token.id, piece, &mut delta);
+             }
+         }
++        let sent = report(delta);
+         // Pull complete pieces as audio arrives. The file decoder postpones
+         // open pieces until a boundary and lookahead, or the end of input.
+         let before = self.file.total_samples;
+@@ -457,7 +464,7 @@
+         if before / SR as usize != self.file.total_samples / SR as usize {
+             self.words.extend(self.file.by_ref().flatten());
+         }
+-        delta
++        sent
+     }
+ 
+     /// Return all final words and file-mode timestamps, discarding the draft.

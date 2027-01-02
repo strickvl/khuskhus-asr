@@ -1,0 +1,844 @@
+{
+  "method": "docs/interviews.md",
+  "role": "Longer intervals of the same IndicVoices development recordings. Principal voice labels only.",
+  "plans": {
+    "segmentation": "4782e29786e485811305697fc8b8d904b1c75d9f70581b4a1332295ec1e6404d",
+    "extra_policy": "0a422f01f61d598d4fa3e0ba074f6fe71ae0f54a57ca8b6d8cb719d74a95f897",
+    "fixed_interview": "51f1d3137f4c63cc4a9dec399d02193df482f7380c0f508c186703b08ae5ce07"
+  },
+  "development_manifest_sha256": "778134b11a208418fda475f021084c72f5922940cd299c4b95d5845d60185add",
+  "data_program": "64e4685f66ba03c96c24f7b45198146b02bc3d049ca1c0d0f5106b8bac0fa0e2",
+  "interview_program": "57abbec990bae475d6efce0fdcd12eef7ffc16abec2742b5137bc227f7fbe042",
+  "selection_sha256": "ea2751ce4ea0ee767aec738745322b83d49d1f545ed0ef69e3bba10b81b0d0dc",
+  "evaluation_with_section_replay": "eb2fe6f5409e64944b56c1e6591f5ba2bdfad4e2984e7f62d4cedd817faae9c3",
+  "versions": [
+    {
+      "totals": {
+        "checked_clips": 563,
+        "channels": 41,
+        "check": 26,
+        "fit": 9
+      },
+      "windows": "5cdfa3e887236a7d23bfa4f058bd8edc97fc7d7577e64977ed7b754e5949e5c9",
+      "version": 1,
+      "audio_s": 3345.248,
+      "source_labels": 332,
+      "groups": 5
+    },
+    {
+      "totals": {
+        "checked_clips": 1223,
+        "channels": 91,
+        "check": 45,
+        "fit": 34
+      },
+      "windows": "452d42fe61ed9520db7653b6060bdd6a31d195687e09a9f88cc5cfca1169ec13",
+      "version": 2,
+      "audio_s": 8799.7219375,
+      "source_labels": 895,
+      "groups": 7
+    },
+    {
+      "totals": {
+        "checked_clips": 1306,
+        "channels": 101,
+        "check": 30,
+        "fit": 46
+      },
+      "windows": "fc327855c0cb85211a9415cb655a107650ae53424c3d40c165e2e2974b60d85b",
+      "version": 3,
+      "audio_s": 7321.815,
+      "source_labels": 692,
+      "groups": 11
+    }
+  ],
+  "calibration": {
+    "part": "fit",
+    "n": 89,
+    "groups": 7,
+    "source_segments": 928,
+    "systems": {
+      "whole": {
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 13.88019427954668,
+        "cer": 3.9939788357880692,
+        "word_errors": 2572,
+        "words": 18530,
+        "character_errors": 4431,
+        "characters": 110942,
+        "raw": {
+          "wer": 14.237837837837837,
+          "cer": 4.05215448106832,
+          "word_errors": 2634,
+          "words": 18500,
+          "character_errors": 4497,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 13.711478338543992,
+            "cer": 3.9591136952349006,
+            "word_errors": 2456,
+            "words": 17912,
+            "character_errors": 4249,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 18.77022653721683,
+            "cer": 5.027624309392265,
+            "word_errors": 116,
+            "words": 618,
+            "character_errors": 182,
+            "characters": 3620
+          }
+        },
+        "segments": 89,
+        "median_segment_s": 85.888,
+        "max_segment_s": 358.718,
+        "output_sha256": "635958683d22314c01556e41251ed216b130dc873d2147a11b6cd005a64cd34c",
+        "vs_original": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": -0.021586616297895305,
+          "ci95_pp": [
+            -0.32413689130107043,
+            0.14379868184541642
+          ],
+          "wins": 4,
+          "losses": 3,
+          "group_savings": [
+            9,
+            -6,
+            -10,
+            3,
+            -7,
+            4,
+            11
+          ]
+        }
+      },
+      "original": {
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 13.901780895844576,
+        "cer": 4.0165131329884085,
+        "word_errors": 2576,
+        "words": 18530,
+        "character_errors": 4456,
+        "characters": 110942,
+        "raw": {
+          "wer": 14.254054054054054,
+          "cer": 4.073780388905909,
+          "word_errors": 2637,
+          "words": 18500,
+          "character_errors": 4521,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 13.74497543546226,
+            "cer": 3.979612754141742,
+            "word_errors": 2462,
+            "words": 17912,
+            "character_errors": 4271,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 18.446601941747574,
+            "cer": 5.110497237569061,
+            "word_errors": 114,
+            "words": 618,
+            "character_errors": 185,
+            "characters": 3620
+          }
+        },
+        "segments": 338,
+        "median_segment_s": 11.24,
+        "max_segment_s": 253.134,
+        "output_sha256": "16dd4bfecd243944504918bf90ea34e38f2146020d82e9c2b3004b4f98b34e9d",
+        "vs_whole": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": 0.021586616297895305,
+          "ci95_pp": [
+            -0.14379868184541642,
+            0.32413689130107043
+          ],
+          "wins": 3,
+          "losses": 4,
+          "group_savings": [
+            -9,
+            6,
+            10,
+            -3,
+            7,
+            -4,
+            -11
+          ]
+        }
+      },
+      "short": {
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 14.3712898003238,
+        "cer": 4.203097113807215,
+        "word_errors": 2663,
+        "words": 18530,
+        "character_errors": 4663,
+        "characters": 110942,
+        "raw": {
+          "wer": 14.708108108108108,
+          "cer": 4.2594027645118855,
+          "word_errors": 2721,
+          "words": 18500,
+          "character_errors": 4727,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 14.191603394372487,
+            "cer": 4.157581856469316,
+            "word_errors": 2542,
+            "words": 17912,
+            "character_errors": 4462,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 19.57928802588997,
+            "cer": 5.552486187845304,
+            "word_errors": 121,
+            "words": 618,
+            "character_errors": 201,
+            "characters": 3620
+          }
+        },
+        "segments": 1687,
+        "median_segment_s": 2.928,
+        "max_segment_s": 120.464,
+        "output_sha256": "e8dcaceceead6e722ea236a9ced37794cf9e855ca017e757dc75f7b8f2b99388",
+        "vs_whole": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": 0.4910955207771182,
+          "ci95_pp": [
+            0.23435465671382694,
+            0.8807638220709052
+          ],
+          "wins": 0,
+          "losses": 7,
+          "group_savings": [
+            -21,
+            -9,
+            -7,
+            -2,
+            -30,
+            -16,
+            -6
+          ]
+        },
+        "vs_original": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": 0.4695089044792229,
+          "ci95_pp": [
+            0.16318918288844853,
+            0.7736572890025576
+          ],
+          "wins": 2,
+          "losses": 5,
+          "group_savings": [
+            -12,
+            -15,
+            -17,
+            1,
+            -37,
+            -12,
+            5
+          ]
+        }
+      },
+      "adaptive": {
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 14.128440366972477,
+        "cer": 4.107551693677777,
+        "word_errors": 2618,
+        "words": 18530,
+        "character_errors": 4557,
+        "characters": 110942,
+        "raw": {
+          "wer": 14.486486486486486,
+          "cer": 4.165690497215665,
+          "word_errors": 2680,
+          "words": 18500,
+          "character_errors": 4623,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 13.95154086645824,
+            "cer": 4.071858519222527,
+            "word_errors": 2499,
+            "words": 17912,
+            "character_errors": 4370,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 19.25566343042071,
+            "cer": 5.165745856353591,
+            "word_errors": 119,
+            "words": 618,
+            "character_errors": 187,
+            "characters": 3620
+          }
+        },
+        "segments": 830,
+        "median_segment_s": 11.456,
+        "max_segment_s": 79.343,
+        "output_sha256": "425fa2d61f888895f83d72e7f6ffaf72449472a1cce0873550b1c7027f6d17b1",
+        "vs_whole": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": 0.248246087425796,
+          "ci95_pp": [
+            0.03914277326548586,
+            0.502405887347863
+          ],
+          "wins": 2,
+          "losses": 5,
+          "group_savings": [
+            -15,
+            -6,
+            -15,
+            -5,
+            4,
+            3,
+            -12
+          ]
+        },
+        "vs_original": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": 0.2266594711279007,
+          "ci95_pp": [
+            -0.016166841807452915,
+            0.40735041187652754
+          ],
+          "wins": 1,
+          "losses": 6,
+          "group_savings": [
+            -6,
+            -12,
+            -25,
+            -2,
+            -3,
+            7,
+            -1
+          ]
+        }
+      }
+    },
+    "selected": "whole",
+    "source_sha256": "c76ddc708bbe005a84f2f3f274f4a7f36ce2479bb1b83f5416a959fae63ebc70",
+    "matched_release": {
+      "whole": 89,
+      "original": 89
+    }
+  },
+  "check": {
+    "part": "check",
+    "n": 101,
+    "groups": 6,
+    "source_segments": 991,
+    "systems": {
+      "whole": {
+        "n": 101,
+        "empty": 0,
+        "audio_s": 9933.215,
+        "wer": 16.08477526364288,
+        "cer": 4.748962331324569,
+        "word_errors": 3142,
+        "words": 19534,
+        "character_errors": 5469,
+        "characters": 115162,
+        "raw": {
+          "wer": 16.580151102431003,
+          "cer": 4.828993055555555,
+          "word_errors": 3226,
+          "words": 19457,
+          "character_errors": 5563,
+          "characters": 115200
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 92,
+            "wer": 15.607450653322212,
+            "cer": 4.577972571751732,
+            "word_errors": 2807,
+            "words": 17985,
+            "character_errors": 4857,
+            "characters": 106095
+          },
+          "Conversation": {
+            "n": 9,
+            "wer": 21.626856036152358,
+            "cer": 6.749751847358553,
+            "word_errors": 335,
+            "words": 1549,
+            "character_errors": 612,
+            "characters": 9067
+          }
+        },
+        "segments": 101,
+        "median_segment_s": 77.824,
+        "max_segment_s": 351.137,
+        "output_sha256": "6e3f1e7f37120b9d203e477962cc96f7d482be166179195ff328e867adc20898",
+        "vs_original": {
+          "groups": 6,
+          "draws": 10000,
+          "delta_wer_pp": -0.15357837616463602,
+          "ci95_pp": [
+            -0.4088397790055249,
+            0.057160444972079325
+          ],
+          "wins": 4,
+          "losses": 2,
+          "group_savings": [
+            1,
+            25,
+            6,
+            -7,
+            6,
+            -1
+          ]
+        }
+      },
+      "original": {
+        "n": 101,
+        "empty": 0,
+        "audio_s": 9933.215,
+        "wer": 16.238353639807514,
+        "cer": 4.834928188117608,
+        "word_errors": 3172,
+        "words": 19534,
+        "character_errors": 5568,
+        "characters": 115162,
+        "raw": {
+          "wer": 16.739476794983812,
+          "cer": 4.9140625,
+          "word_errors": 3257,
+          "words": 19457,
+          "character_errors": 5661,
+          "characters": 115200
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 92,
+            "wer": 15.713094245204337,
+            "cer": 4.650549036241105,
+            "word_errors": 2826,
+            "words": 17985,
+            "character_errors": 4934,
+            "characters": 106095
+          },
+          "Conversation": {
+            "n": 9,
+            "wer": 22.336991607488702,
+            "cer": 6.9923899856622915,
+            "word_errors": 346,
+            "words": 1549,
+            "character_errors": 634,
+            "characters": 9067
+          }
+        },
+        "segments": 430,
+        "median_segment_s": 8.8955,
+        "max_segment_s": 351.137,
+        "output_sha256": "a31884e823d56471dfcac646595281d2fb27d485a3a4dca7e95b0320d5d5fb4f",
+        "vs_whole": {
+          "groups": 6,
+          "draws": 10000,
+          "delta_wer_pp": 0.15357837616463602,
+          "ci95_pp": [
+            -0.057160444972079325,
+            0.4088397790055249
+          ],
+          "wins": 2,
+          "losses": 4,
+          "group_savings": [
+            -1,
+            -25,
+            -6,
+            7,
+            -6,
+            1
+          ]
+        }
+      }
+    },
+    "selected": "whole",
+    "source_sha256": "aa0d768da827ceb2aa07af4567896d3bf1d10b486940adda4394e876a8fbf1c4",
+    "matched_release": {
+      "whole": 101,
+      "original": 101
+    },
+    "decision_sha256": "ea2751ce4ea0ee767aec738745322b83d49d1f545ed0ef69e3bba10b81b0d0dc",
+    "passed": false
+  },
+  "interview": {
+    "settings_sha256": "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff",
+    "comparison": "Same pause setting. The prefix optimization matched the original ONNX scorer on every result.",
+    "whole_spoken": {
+      "n": 101,
+      "empty": 0,
+      "audio_s": 9933.215,
+      "wer": 16.15644517251971,
+      "cer": 4.841874924020076,
+      "word_errors": 3156,
+      "words": 19534,
+      "character_errors": 5576,
+      "characters": 115162,
+      "raw": {
+        "wer": 16.6366860255949,
+        "cer": 4.921006944444445,
+        "word_errors": 3237,
+        "words": 19457,
+        "character_errors": 5669,
+        "characters": 115200
+      },
+      "by_scenario": {
+        "Extempore": {
+          "n": 92,
+          "wer": 15.690853489018627,
+          "cer": 4.670342617465479,
+          "word_errors": 2822,
+          "words": 17985,
+          "character_errors": 4955,
+          "characters": 106095
+        },
+        "Conversation": {
+          "n": 9,
+          "wer": 21.56229825693996,
+          "cer": 6.849012903937355,
+          "word_errors": 334,
+          "words": 1549,
+          "character_errors": 621,
+          "characters": 9067
+        }
+      },
+      "output_sha256": "6d3be1855972a2da662784a572e38537c926621754a5ee0b492553400a5e5e9c",
+      "vs_file": {
+        "groups": 6,
+        "draws": 10000,
+        "delta_wer_pp": 0.07166990887683014,
+        "ci95_pp": [
+          -0.02959330345818889,
+          0.21056431235711706
+        ]
+      }
+    },
+    "original_spoken": {
+      "n": 101,
+      "empty": 0,
+      "audio_s": 9933.215,
+      "wer": 15.86976553701239,
+      "cer": 4.831454820166375,
+      "word_errors": 3100,
+      "words": 19534,
+      "character_errors": 5564,
+      "characters": 115162,
+      "raw": {
+        "wer": 16.35915094824485,
+        "cer": 4.910590277777778,
+        "word_errors": 3183,
+        "words": 19457,
+        "character_errors": 5657,
+        "characters": 115200
+      },
+      "by_scenario": {
+        "Extempore": {
+          "n": 92,
+          "wer": 15.412844036697248,
+          "cer": 4.662802205570479,
+          "word_errors": 2772,
+          "words": 17985,
+          "character_errors": 4947,
+          "characters": 106095
+        },
+        "Conversation": {
+          "n": 9,
+          "wer": 21.174951581665592,
+          "cer": 6.8048968787912205,
+          "word_errors": 328,
+          "words": 1549,
+          "character_errors": 617,
+          "characters": 9067
+        }
+      },
+      "output_sha256": "8189502e058f3c6cec7986cb3ce4a35c6ed3236d9fe8ab1519abfcceac4e8bae",
+      "vs_file": {
+        "groups": 6,
+        "draws": 10000,
+        "delta_wer_pp": -0.36858810279512644,
+        "ci95_pp": [
+          -0.9828741623231572,
+          0.062068171222946646
+        ]
+      }
+    }
+  },
+  "sections": {
+    "scope": "Development calibration only. No test or reserved intervals.",
+    "diagnostic": "Compare the same interview search on entire recordings with independent choices on each internal segment.",
+    "plan_sha256": "69f8c845af3322415170cf7efe928372aaddc688473bbb4a20890b3b33d09931",
+    "signature": "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff",
+    "runtime": {
+      "scripts/transcribe_pieces.py": "f98c62ae09bc543fd0bb9134e50dd246b32aeec6db267bca7ccab715c53c81a8",
+      "tools/fast/native/pieces": "400591ddab31d6d818b0069798edf9092e8910204665d4eac99fccab7c111c94",
+      "patches/pieces.patch": "4e80955351f9438ae786a90917b5c61b0ea47ff1bc4bd5f1bd4b649003a1e455"
+    },
+    "systems": {
+      "global": {
+        "output_sha256": "1e1efffa0f192f2b471ffddc6f0d5693a874768ed4fc79c5b21a7301a73d7466",
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 13.815434430652996,
+        "cer": 3.988570604459988,
+        "word_errors": 2560,
+        "words": 18530,
+        "character_errors": 4425,
+        "characters": 110942,
+        "raw": {
+          "wer": 14.167567567567568,
+          "cer": 4.044945845122457,
+          "word_errors": 2621,
+          "words": 18500,
+          "character_errors": 4489,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 13.661232693166593,
+            "cer": 3.9516594919960495,
+            "word_errors": 2447,
+            "words": 17912,
+            "character_errors": 4241,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 18.284789644012946,
+            "cer": 5.082872928176796,
+            "word_errors": 113,
+            "words": 618,
+            "character_errors": 184,
+            "characters": 3620
+          }
+        }
+      },
+      "local": {
+        "output_sha256": "f1fb7b275b0d53a7131f3a193d236f12f36ac0ff60b19d459d3ef498c2c018c1",
+        "n": 89,
+        "empty": 0,
+        "audio_s": 9533.5699375,
+        "wer": 13.302752293577981,
+        "cer": 3.972345910475744,
+        "word_errors": 2465,
+        "words": 18530,
+        "character_errors": 4407,
+        "characters": 110942,
+        "raw": {
+          "wer": 13.643243243243242,
+          "cer": 4.030528573230731,
+          "word_errors": 2524,
+          "words": 18500,
+          "character_errors": 4473,
+          "characters": 110978
+        },
+        "by_scenario": {
+          "Extempore": {
+            "n": 84,
+            "wer": 13.09736489504243,
+            "cer": 3.930228657684352,
+            "word_errors": 2346,
+            "words": 17912,
+            "character_errors": 4218,
+            "characters": 107322
+          },
+          "Conversation": {
+            "n": 5,
+            "wer": 19.25566343042071,
+            "cer": 5.220994475138122,
+            "word_errors": 119,
+            "words": 618,
+            "character_errors": 189,
+            "characters": 3620
+          }
+        }
+      }
+    },
+    "paired": {
+      "groups": 7,
+      "draws": 10000,
+      "delta_wer_pp": -0.5126821370750135,
+      "ci95_pp": [
+        -0.810864792587038,
+        -0.18445930366612867
+      ]
+    },
+    "net_word_savings_by_group": [
+      21,
+      8,
+      3,
+      6,
+      -1,
+      43,
+      15
+    ],
+    "verified": {
+      "files": 89,
+      "segments": 846,
+      "changed": 83,
+      "global_candidates": 5696,
+      "local_candidates": 12349,
+      "verified_global": 89,
+      "verified_segments": 846
+    },
+    "cli_replay": "915617a566451dac0643c3381f38f5cc26fe7022a3478c2f754ec9e6854679cc"
+  },
+  "live": {
+    "script_sha256": "0af88cb5d7f0ee5d28d3f4af06c72bbcf55037868744f4f4266a8998eb5f68d0",
+    "note": "Natural intervals, Ryzen 9 7950X, four threads. Full word and timestamp comparison. Concurrent experiments can slow the timings. No timing claims rely on this check.",
+    "pilot_sha256": "b81753e9abbc81a0a03031acfe15a0efb08fe81b89021e543e74bad8a7c44638",
+    "full_sha256": "2bb7a41bf9782cc7c6572024fe70028d3d4b778522e0738629a522bc6c5eecb3",
+    "files": {
+      "model": "f787efb7171e5e9bd922550c91ab99e2b24ec606207212652a9dc3204cb92b2a",
+      "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "release": "a0427c702191ad88d02d6efeca44632935e0244d78da05f010a927387801a425",
+      "live": "cb1e32cb4ef42f5dba7778a71313737e5167d0aabc5255116a5e5f4f167ae7fb",
+      "standalone": "fbf7a7e267fd5a1b7214460096d43cbcf8ce089094f83a380391138e86d5f7b1"
+    },
+    "threads": 4,
+    "beam": 4,
+    "pilot": false,
+    "parts": {
+      "calibration": {
+        "clips": 89,
+        "audio_s": 9533.5699375,
+        "pcm_sha256": "969f1675f8d7b0d222a4c6cf63362daeca09a629b3f6d12ba29ae90366a38385",
+        "release": {
+          "n": 89,
+          "empty": 0,
+          "audio_s": 9533.5699375,
+          "wer": 13.88019427954668,
+          "cer": 3.9939788357880692,
+          "word_errors": 2572,
+          "words": 18530,
+          "character_errors": 4431,
+          "characters": 110942,
+          "raw": {
+            "wer": 14.237837837837837,
+            "cer": 4.05215448106832,
+            "word_errors": 2634,
+            "words": 18500,
+            "character_errors": 4497,
+            "characters": 110978
+          }
+        },
+        "before_finish": {
+          "n": 89,
+          "empty": 0,
+          "audio_s": 9533.5699375,
+          "wer": 17.12358337830545,
+          "cer": 5.470425988354275,
+          "word_errors": 3173,
+          "words": 18530,
+          "character_errors": 6069,
+          "characters": 110942,
+          "raw": {
+            "wer": 17.464864864864865,
+            "cer": 5.5254194525041,
+            "word_errors": 3231,
+            "words": 18500,
+            "character_errors": 6132,
+            "characters": 110978
+          }
+        },
+        "clips_with_draft": 89,
+        "median_first_draft_audio_s": 0.7775,
+        "median_finish_s": 0.2288300000000003,
+        "max_finish_s": 0.7944570000000013,
+        "max_chunk_s": 1.952623,
+        "words_matched": 18554,
+        "word_trace_sha256": "d2e5b79f8c58ea7927480daef2ed8466c25a4e36d8b2e2eeb522b82c1720dae3",
+        "max_duration_s": 358.718
+      },
+      "check": {
+        "clips": 101,
+        "audio_s": 9933.215,
+        "pcm_sha256": "64b35baa682abc5e4fbf0f9e464820cb357e250c442e4c95d0bc5aff10ccf4a0",
+        "release": {
+          "n": 101,
+          "empty": 0,
+          "audio_s": 9933.215,
+          "wer": 16.08477526364288,
+          "cer": 4.748962331324569,
+          "word_errors": 3142,
+          "words": 19534,
+          "character_errors": 5469,
+          "characters": 115162,
+          "raw": {
+            "wer": 16.580151102431003,
+            "cer": 4.828993055555555,
+            "word_errors": 3226,
+            "words": 19457,
+            "character_errors": 5563,
+            "characters": 115200
+          }
+        },
+        "before_finish": {
+          "n": 101,
+          "empty": 0,
+          "audio_s": 9933.215,
+          "wer": 19.37647179277158,
+          "cer": 6.472621177124399,
+          "word_errors": 3785,
+          "words": 19534,
+          "character_errors": 7454,
+          "characters": 115162,
+          "raw": {
+            "wer": 19.802641722773295,
+            "cer": 6.547743055555555,
+            "word_errors": 3853,
+            "words": 19457,
+            "character_errors": 7543,
+            "characters": 115200
+          }
+        },
+        "clips_with_draft": 101,
+        "median_first_draft_audio_s": 0.7775,
+        "median_finish_s": 0.19275699999999985,
+        "max_finish_s": 0.6988229999999982,
+        "max_chunk_s": 0.607681,
+        "words_matched": 19377,
+        "word_trace_sha256": "70bde3e85ddca3b3261ecdea5982451655eaa98efa82ecd0c5167a351684c69e",
+        "max_duration_s": 351.137
+      }
+    }
+  }
+}

@@ -1,0 +1,1589 @@
+{
+  "method": "docs/interviews.md",
+  "model_choice_sha256": "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff",
+  "training": {
+    "text": {
+      "training_prompts": 167118,
+      "validation_prompts": 8795,
+      "training_tokens": 5163904,
+      "validation_tokens": 270395,
+      "max_length": 145,
+      "input_sha256": "204a651a8fa5318ae1dcd3f447635bb437f0508029a647d6d937cb3e7c616b0d",
+      "bpe_sha256": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+      "encoded_sha256": "bdfd1e9af54522745eecaacf2adfbf11b640753fa969ec57291f77fb2b6e78ce",
+      "ordered_prompts_sha256": "c74157d9b6002f40693e9231e8917f91ca24ebd56e6723e8d88f247d23b35adb"
+    },
+    "run": {
+      "history": [
+        {
+          "epoch": 0,
+          "step": 157123,
+          "train_nll": null,
+          "valid_nll": 4.8406216628682115,
+          "elapsed_s": 0.5947318329708651
+        },
+        {
+          "epoch": 1,
+          "step": 158437,
+          "train_nll": 3.6920190625532814,
+          "valid_nll": 3.5015485338867673,
+          "elapsed_s": 20.516405111993663
+        },
+        {
+          "epoch": 2,
+          "step": 159751,
+          "train_nll": 3.430593377677233,
+          "valid_nll": 3.4241797951261117,
+          "elapsed_s": 39.70343698194483
+        },
+        {
+          "epoch": 3,
+          "step": 161065,
+          "train_nll": 3.349722662646286,
+          "valid_nll": 3.3988591487684685,
+          "elapsed_s": 59.09536653896794
+        }
+      ],
+      "parameters": 4623552,
+      "parent": "74d5f90a3ccdfe82b85de08cf70e725c4a2d7b6baa0fb17bf49d9ebce008f50b",
+      "weights": "a4e0421376659f9ca1dafe6d910e9934eff25ee5a6c1cc849d9059bc458ed6ac",
+      "best_epoch": 3,
+      "seed": 1207,
+      "peak_reserved_mib": 772.0
+    },
+    "recipe": "scripts/train_spoken.py",
+    "model_file_bytes": 9523680
+  },
+  "calibration": {
+    "clips": 1748,
+    "groups": 7,
+    "role": "Selected settings on these speakers.",
+    "file": {
+      "wer": 14.265583861756962,
+      "cer": 4.4217407522143475,
+      "word_errors": 3847,
+      "words": 26967,
+      "character_errors": 6994,
+      "characters": 158173
+    },
+    "read_defaults": {
+      "wer": 15.626506470871806,
+      "cer": 5.338458523262504,
+      "word_errors": 4214,
+      "words": 26967,
+      "character_errors": 8444,
+      "characters": 158173
+    },
+    "grid_winners": [
+      {
+        "model": "read",
+        "fusion": false,
+        "graph_hash": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+        "scale": 0.1,
+        "bonus": 1,
+        "winner": {
+          "wer": 14.050506174212927,
+          "cer": 4.441971765092652,
+          "word_errors": 3789,
+          "words": 26967,
+          "character_errors": 7026,
+          "characters": 158173
+        },
+        "predictions": "a74bcded34be03f5de1fa57b9bebcff7f55d95829fd418385ab5ea8df97ff289",
+        "top": {
+          "wer": 14.284125041717655,
+          "cer": 4.414154122384984,
+          "word_errors": 3852,
+          "words": 26967,
+          "character_errors": 6982,
+          "characters": 158173
+        }
+      },
+      {
+        "model": "mixed",
+        "fusion": false,
+        "graph_hash": "e83b45582cf170a20ed67aff17b3d80ec2315f7a426a30cd0712d41824f19695",
+        "scale": 0.2,
+        "bonus": 2,
+        "winner": {
+          "wer": 13.798346126747505,
+          "cer": 4.400245301031149,
+          "word_errors": 3721,
+          "words": 26967,
+          "character_errors": 6960,
+          "characters": 158173
+        },
+        "predictions": "4ffae722a23924a85667617a6d50a9f2f9adac08c8cf940118af17d16abd1f33",
+        "top": {
+          "wer": 14.284125041717655,
+          "cer": 4.414154122384984,
+          "word_errors": 3852,
+          "words": 26967,
+          "character_errors": 6982,
+          "characters": 158173
+        }
+      },
+      {
+        "model": "spoken",
+        "fusion": false,
+        "graph_hash": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf",
+        "scale": 0.2,
+        "bonus": 1,
+        "winner": {
+          "wer": 13.572143731227055,
+          "cer": 4.395819766964021,
+          "word_errors": 3660,
+          "words": 26967,
+          "character_errors": 6953,
+          "characters": 158173
+        },
+        "predictions": "fc734dc8c67741f755950b139cab66066b89d3ee84da4bcb3b785eda28fc2725",
+        "top": {
+          "wer": 14.284125041717655,
+          "cer": 4.414154122384984,
+          "word_errors": 3852,
+          "words": 26967,
+          "character_errors": 6982,
+          "characters": 158173
+        }
+      },
+      {
+        "model": "read",
+        "fusion": true,
+        "graph_hash": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+        "scale": 0.1,
+        "bonus": 4,
+        "winner": {
+          "wer": 14.29895798568621,
+          "cer": 4.502032584575117,
+          "word_errors": 3856,
+          "words": 26967,
+          "character_errors": 7121,
+          "characters": 158173
+        },
+        "predictions": "31bf0a1d529932e63bb76fc33d15746b20f309d0fa8841fe66cf50637c981f67",
+        "top": {
+          "wer": 14.42132977342678,
+          "cer": 4.466628312038085,
+          "word_errors": 3889,
+          "words": 26967,
+          "character_errors": 7065,
+          "characters": 158173
+        }
+      },
+      {
+        "model": "mixed",
+        "fusion": true,
+        "graph_hash": "e83b45582cf170a20ed67aff17b3d80ec2315f7a426a30cd0712d41824f19695",
+        "scale": 0.2,
+        "bonus": 2,
+        "winner": {
+          "wer": 13.972633218378018,
+          "cer": 4.524160254910762,
+          "word_errors": 3768,
+          "words": 26967,
+          "character_errors": 7156,
+          "characters": 158173
+        },
+        "predictions": "e26db5fcbd2f6ea576f45a9bd1ae11ee3a1ae146b5d9f927c08313f965c85d69",
+        "top": {
+          "wer": 14.42132977342678,
+          "cer": 4.466628312038085,
+          "word_errors": 3889,
+          "words": 26967,
+          "character_errors": 7065,
+          "characters": 158173
+        }
+      },
+      {
+        "model": "spoken",
+        "fusion": true,
+        "graph_hash": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf",
+        "scale": 0.2,
+        "bonus": 2,
+        "winner": {
+          "wer": 13.790929654763229,
+          "cer": 4.439442888482864,
+          "word_errors": 3719,
+          "words": 26967,
+          "character_errors": 7022,
+          "characters": 158173
+        },
+        "predictions": "8ff05f377f4f0bc7d5c8d3470992e1b2374f677b6c2ccd1d966024399f311ee2",
+        "top": {
+          "wer": 14.42132977342678,
+          "cer": 4.466628312038085,
+          "word_errors": 3889,
+          "words": 26967,
+          "character_errors": 7065,
+          "characters": 158173
+        }
+      }
+    ]
+  },
+  "reserved_development": {
+    "file": {
+      "n": 2105,
+      "empty": 13,
+      "audio_s": 15840.907,
+      "wer": 16.798046307459273,
+      "cer": 5.355562824768473,
+      "word_errors": 5434,
+      "words": 32349,
+      "character_errors": 9987,
+      "characters": 186479,
+      "raw": {
+        "wer": 17.385231399571655,
+        "cer": 5.447606387255506,
+        "word_errors": 5601,
+        "words": 32217,
+        "character_errors": 10163,
+        "characters": 186559
+      },
+      "scenario": {
+        "Conversation": {
+          "n": 519,
+          "wer": 20.76223887737203,
+          "cer": 8.108510955433001,
+          "word_errors": 1302,
+          "words": 6271,
+          "character_errors": 2720,
+          "characters": 33545
+        },
+        "Read": {
+          "n": 244,
+          "wer": 11.151570323167956,
+          "cer": 3.22062423500612,
+          "word_errors": 245,
+          "words": 2197,
+          "character_errors": 421,
+          "characters": 13072
+        },
+        "Extempore": {
+          "n": 1342,
+          "wer": 16.27653783342406,
+          "cer": 4.894824898828846,
+          "word_errors": 3887,
+          "words": 23881,
+          "character_errors": 6846,
+          "characters": 139862
+        }
+      }
+    },
+    "release": {
+      "n": 2105,
+      "empty": 31,
+      "audio_s": 15840.907,
+      "wer": 18.257133141673624,
+      "cer": 6.541219118506642,
+      "word_errors": 5906,
+      "words": 32349,
+      "character_errors": 12198,
+      "characters": 186479,
+      "raw": {
+        "wer": 18.813049011391502,
+        "cer": 6.627394014762086,
+        "word_errors": 6061,
+        "words": 32217,
+        "character_errors": 12364,
+        "characters": 186559
+      },
+      "before_rescoring": {
+        "wer": 16.78568116479644,
+        "cer": 5.416159460314566,
+        "word_errors": 5430,
+        "words": 32349,
+        "character_errors": 10100,
+        "characters": 186479
+      },
+      "scenario": {
+        "Conversation": {
+          "n": 519,
+          "wer": 23.345558922022008,
+          "cer": 10.087941571023997,
+          "word_errors": 1464,
+          "words": 6271,
+          "character_errors": 3384,
+          "characters": 33545
+        },
+        "Read": {
+          "n": 244,
+          "wer": 11.92535275375512,
+          "cer": 3.809669522643819,
+          "word_errors": 262,
+          "words": 2197,
+          "character_errors": 498,
+          "characters": 13072
+        },
+        "Extempore": {
+          "n": 1342,
+          "wer": 17.503454629203134,
+          "cer": 5.945860920049763,
+          "word_errors": 4180,
+          "words": 23881,
+          "character_errors": 8316,
+          "characters": 139862
+        }
+      }
+    },
+    "chosen": {
+      "n": 2105,
+      "empty": 13,
+      "audio_s": 15840.907,
+      "wer": 15.997403320040805,
+      "cer": 5.2917486687509045,
+      "word_errors": 5175,
+      "words": 32349,
+      "character_errors": 9868,
+      "characters": 186479,
+      "raw": {
+        "wer": 16.59061985908061,
+        "cer": 5.384355619401905,
+        "word_errors": 5345,
+        "words": 32217,
+        "character_errors": 10045,
+        "characters": 186559
+      },
+      "scenario": {
+        "Conversation": {
+          "n": 519,
+          "wer": 20.331685536597035,
+          "cer": 8.174094499925474,
+          "word_errors": 1275,
+          "words": 6271,
+          "character_errors": 2742,
+          "characters": 33545
+        },
+        "Read": {
+          "n": 244,
+          "wer": 10.013654984069186,
+          "cer": 2.929926560587515,
+          "word_errors": 220,
+          "words": 2197,
+          "character_errors": 383,
+          "characters": 13072
+        },
+        "Extempore": {
+          "n": 1342,
+          "wer": 15.409739960638165,
+          "cer": 4.821180878294319,
+          "word_errors": 3680,
+          "words": 23881,
+          "character_errors": 6743,
+          "characters": 139862
+        }
+      }
+    },
+    "vs_file": {
+      "groups": 7,
+      "draws": 10000,
+      "delta_wer_pp": -0.8006429874184673,
+      "ci95_pp": [
+        -1.207211074149587,
+        -0.5107437858761257
+      ]
+    },
+    "vs_release": {
+      "groups": 7,
+      "draws": 10000,
+      "delta_wer_pp": -2.259729821632817,
+      "ci95_pp": [
+        -2.579083109637349,
+        -1.9531597111721686
+      ]
+    },
+    "groups_better": 7,
+    "groups_worse": 0,
+    "choice": "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff",
+    "normalized_changes_vs_file": 737,
+    "group_savings": [
+      107,
+      27,
+      31,
+      24,
+      6,
+      42,
+      22
+    ],
+    "passes": true,
+    "predictions_sha256": "7f77b9731b9b123c114c04732c8ef137998d52c00fc4f2e29f139737b9f33a9c"
+  },
+  "dev_fleurs": {
+    "file": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 23.638803680981596,
+      "cer": 8.46185064935065,
+      "word_errors": 1233,
+      "words": 5216,
+      "character_errors": 2919,
+      "characters": 34496,
+      "raw": {
+        "wer": 26.42567175720085,
+        "cer": 9.310394679774468,
+        "word_errors": 1367,
+        "words": 5173,
+        "character_errors": 3220,
+        "characters": 34585
+      }
+    },
+    "release": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 20.686349693251532,
+      "cer": 8.073399814471243,
+      "word_errors": 1079,
+      "words": 5216,
+      "character_errors": 2785,
+      "characters": 34496,
+      "raw": {
+        "wer": 23.64198724144597,
+        "cer": 8.983663437906607,
+        "word_errors": 1223,
+        "words": 5173,
+        "character_errors": 3107,
+        "characters": 34585
+      },
+      "before_rescoring": {
+        "wer": 22.737730061349694,
+        "cer": 8.282119666048237,
+        "word_errors": 1186,
+        "words": 5216,
+        "character_errors": 2857,
+        "characters": 34496
+      }
+    },
+    "chosen": {
+      "n": 305,
+      "empty": 0,
+      "audio_s": 3264.72,
+      "wer": 22.699386503067483,
+      "cer": 8.615491651205938,
+      "word_errors": 1184,
+      "words": 5216,
+      "character_errors": 2972,
+      "characters": 34496,
+      "raw": {
+        "wer": 25.36245892132225,
+        "cer": 9.397137487350006,
+        "word_errors": 1312,
+        "words": 5173,
+        "character_errors": 3250,
+        "characters": 34585
+      }
+    },
+    "vs_file": {
+      "groups": 146,
+      "draws": 10000,
+      "delta_wer_pp": -0.9394171779141104,
+      "ci95_pp": [
+        -1.5142594817257515,
+        -0.3811701924909472
+      ]
+    },
+    "vs_release": {
+      "groups": 146,
+      "draws": 10000,
+      "delta_wer_pp": 2.013036809815951,
+      "ci95_pp": [
+        1.3117423039273197,
+        2.7148459594174206
+      ]
+    },
+    "groups_better": 46,
+    "groups_worse": 23,
+    "choice": "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff",
+    "normalized_changes_vs_file": 165,
+    "predictions_sha256": "76995068cf77fd8f9f831bb82ff782570774c1a38e08ab98d3025c5670fdc223"
+  },
+  "verification": {
+    "mac_dev_fleurs": {
+      "clips": 305,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "fd0a722baea1801c831b8cb956102643e27407884b969cdec53fe216c661dfd3",
+      "prefix_counts": {
+        "tree": 294,
+        "stock_size": 7,
+        "stock_margin": 4
+      },
+      "reference_decoder": "5fbdc1baa94bdf62c6d182efac3d8f7ac4b011a2e78f4742ffb8217d76b186e1",
+      "fast_decoder": "38e958ab4c3991d7616e50800fc10df0e54f3b0d887c7372d68430d66506f2cb"
+    },
+    "linux_dev_iv": {
+      "clips": 3853,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "755de02d309dc3b001a509aa73b1ff16136d7742cd3ed10cff560465fe74a550",
+      "prefix_counts": {
+        "tree": 3724,
+        "stock_margin": 50,
+        "stock_size": 79
+      },
+      "reference_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_fleurs": {
+      "clips": 726,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "03784a309575c44a5bf58c011ad9d04a5e750a6dd2bed5bf0affa9709d8699d6",
+      "prefix_counts": {
+        "tree": 699,
+        "stock_size": 17,
+        "stock_margin": 10
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_neptel": {
+      "clips": 78,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "6eee6c7f4e916ae9af09b68d9adf7377d759715d7a614b765f09731aa2ddc365",
+      "prefix_counts": {
+        "stock_margin": 1,
+        "stock_size": 23,
+        "tree": 54
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_pvspeech": {
+      "clips": 50,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "68189c60f9de00a2fcba78eb1365ac2d7b324eeab5784fb955d98247ac007690",
+      "prefix_counts": {
+        "tree": 50
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_slr43": {
+      "clips": 2064,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "7ad422af2e7f5e93353ca01be4ad783af71819cb0069981ac38518f0e784b526",
+      "prefix_counts": {
+        "tree": 2052,
+        "stock_margin": 12
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_slr54": {
+      "clips": 1105,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "3f540cfe8756dd6d985e71f152eb1f5e5270fa2c8004892849f4035c2eee8643",
+      "prefix_counts": {
+        "tree": 1100,
+        "stock_margin": 5
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_iv": {
+      "clips": 4560,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "ea4dd65fd49408c67721b17e137e4a12721d31d6bcc44177e79eb15a1a32be2a",
+      "prefix_counts": {
+        "tree": 4426,
+        "stock_margin": 54,
+        "stock_size": 80
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    },
+    "linux_test_nepbench": {
+      "clips": 300,
+      "jobs": 2,
+      "changed_first_pass": 0,
+      "changed": 0,
+      "output_sha256": "1f2e0dff3a406d99d18a14e9ae3cf5e4560e26f617fe0d3f1a1e022265f2b406",
+      "prefix_counts": {
+        "tree": 290,
+        "stock_margin": 5,
+        "stock_size": 5
+      },
+      "reference_decoder": "80f8272c4dd39c30f1f441d8e6cca15acce1e9749a9b6a107b4743d44f50971d",
+      "fast_decoder": "f39b65ac57933f481208c0123e6184c92754a65e1ec9607f3ec168972586ca55"
+    }
+  },
+  "tests": {
+    "test_fleurs": {
+      "manifest": "test_fleurs",
+      "manifest_sha256": "a2f47419d9fbf1f5ffaf984b0c2324467b4879f1459b838898ac5de0534640b6",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 726,
+          "empty": 0,
+          "audio_s": 8224.14,
+          "wer": 22.607396339185655,
+          "cer": 7.862427378358751,
+          "word_errors": 3026,
+          "words": 13385,
+          "character_errors": 6929,
+          "characters": 88128,
+          "raw": {
+            "wer": 24.840237576122096,
+            "cer": 8.6464888848644,
+            "word_errors": 3304,
+            "words": 13301,
+            "character_errors": 7639,
+            "characters": 88348
+          },
+          "before_rescoring": {
+            "wer": 23.713111692192754,
+            "cer": 7.898738198983297,
+            "word_errors": 3174,
+            "words": 13385,
+            "character_errors": 6961,
+            "characters": 88128
+          },
+          "predictions_sha256": "c088b6b7e9236e061155bb1d907198bb71a2e4c3eb71c16018f551b0c2e38879"
+        },
+        "khuskhus": {
+          "n": 726,
+          "empty": 0,
+          "audio_s": 8224.14,
+          "wer": 23.795293238700037,
+          "cer": 7.921432461873638,
+          "word_errors": 3185,
+          "words": 13385,
+          "character_errors": 6981,
+          "characters": 88128,
+          "raw": {
+            "wer": 26.058191113450118,
+            "cer": 8.733644225109794,
+            "word_errors": 3466,
+            "words": 13301,
+            "character_errors": 7716,
+            "characters": 88348
+          },
+          "predictions_sha256": "dd39bf0c85169629975f7ad01d356a3632608b3824fb24b88cfcc6ea72dc2157",
+          "first_minus_this": {
+            "groups": 343,
+            "draws": 10000,
+            "delta_wer_pp": -1.1878968995143817,
+            "ci95_pp": [
+              -1.538579700303204,
+              -0.8420557540709368
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 726,
+          "empty": 0,
+          "audio_s": 8224.14,
+          "wer": 20.851699663802766,
+          "cer": 7.347267610748003,
+          "word_errors": 2791,
+          "words": 13385,
+          "character_errors": 6475,
+          "characters": 88128,
+          "raw": {
+            "wer": 23.299000075182317,
+            "cer": 8.22995427174356,
+            "word_errors": 3099,
+            "words": 13301,
+            "character_errors": 7271,
+            "characters": 88348
+          },
+          "before_rescoring": {
+            "wer": 22.48038849458349,
+            "cer": 7.535629992737836,
+            "word_errors": 3009,
+            "words": 13385,
+            "character_errors": 6641,
+            "characters": 88128
+          },
+          "predictions_sha256": "fbfacafd724b9790ba7e965c7b0cfac849cbb0c0b9a574920c69d1a0b3b8cede",
+          "first_minus_this": {
+            "groups": 343,
+            "draws": 10000,
+            "delta_wer_pp": 1.7556966753828913,
+            "ci95_pp": [
+              1.2760420970597226,
+              2.239328061538162
+            ]
+          }
+        }
+      }
+    },
+    "test_neptel": {
+      "manifest": "test_neptel",
+      "manifest_sha256": "11e6c5da9d938a237aaeb058c39a35578421acd72f79a6bdbf397bdaac7d045f",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 78,
+          "empty": 0,
+          "audio_s": 1891.981125,
+          "wer": 42.39335598338996,
+          "cer": 22.062917594654788,
+          "word_errors": 1123,
+          "words": 2649,
+          "character_errors": 3170,
+          "characters": 14368,
+          "raw": {
+            "wer": 44.918775972799395,
+            "cer": 22.584910913140313,
+            "word_errors": 1189,
+            "words": 2647,
+            "character_errors": 3245,
+            "characters": 14368
+          },
+          "before_rescoring": {
+            "wer": 42.846357115892786,
+            "cer": 21.88195991091314,
+            "word_errors": 1135,
+            "words": 2649,
+            "character_errors": 3144,
+            "characters": 14368
+          },
+          "predictions_sha256": "8e7104707e105c4dd18b9505de774f8e9a209de5c98886417fdd27e741ef1fe9"
+        },
+        "khuskhus": {
+          "n": 78,
+          "empty": 0,
+          "audio_s": 1891.981125,
+          "wer": 43.110607776519444,
+          "cer": 21.721881959910913,
+          "word_errors": 1142,
+          "words": 2649,
+          "character_errors": 3121,
+          "characters": 14368,
+          "raw": {
+            "wer": 45.5232338496411,
+            "cer": 22.285634743875278,
+            "word_errors": 1205,
+            "words": 2647,
+            "character_errors": 3202,
+            "characters": 14368
+          },
+          "predictions_sha256": "cc98b114b0564196331acd120669b8aec2c5b88c9970e802b23a65217dbbb2c9",
+          "first_minus_this": {
+            "groups": 31,
+            "draws": 10000,
+            "delta_wer_pp": -0.7172517931294828,
+            "ci95_pp": [
+              -1.598078304070306,
+              0.0
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 78,
+          "empty": 0,
+          "audio_s": 1891.981125,
+          "wer": 43.56360890902227,
+          "cer": 22.98858574610245,
+          "word_errors": 1154,
+          "words": 2649,
+          "character_errors": 3303,
+          "characters": 14368,
+          "raw": {
+            "wer": 45.86324140536456,
+            "cer": 23.47577951002227,
+            "word_errors": 1214,
+            "words": 2647,
+            "character_errors": 3373,
+            "characters": 14368
+          },
+          "before_rescoring": {
+            "wer": 42.846357115892786,
+            "cer": 21.485244988864142,
+            "word_errors": 1135,
+            "words": 2649,
+            "character_errors": 3087,
+            "characters": 14368
+          },
+          "predictions_sha256": "51d7511be9924c7d42fbdf3dff99e69c6083316a96d77de07c4e101562afa7fa",
+          "first_minus_this": {
+            "groups": 31,
+            "draws": 10000,
+            "delta_wer_pp": -1.170252925632314,
+            "ci95_pp": [
+              -1.9825600806753838,
+              -0.4287014841968493
+            ]
+          }
+        }
+      }
+    },
+    "test_pvspeech": {
+      "manifest": "test_pvspeech",
+      "manifest_sha256": "c58684118a35c411be27a46b6b459c4a4dfc1f3024fbfd3989a776c17dea22f4",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 50,
+          "empty": 0,
+          "audio_s": 254.04,
+          "wer": 14.893617021276595,
+          "cer": 3.9440203562340965,
+          "word_errors": 56,
+          "words": 376,
+          "character_errors": 93,
+          "characters": 2358,
+          "raw": {
+            "wer": 23.138297872340427,
+            "cer": 5.427974947807933,
+            "word_errors": 87,
+            "words": 376,
+            "character_errors": 130,
+            "characters": 2395
+          },
+          "before_rescoring": {
+            "wer": 14.361702127659575,
+            "cer": 3.7319762510602206,
+            "word_errors": 54,
+            "words": 376,
+            "character_errors": 88,
+            "characters": 2358
+          },
+          "predictions_sha256": "c1ecf70b57b986053ddeac855d1dcf5ae873b3e863a784d96cbdb44745fb9797"
+        },
+        "khuskhus": {
+          "n": 50,
+          "empty": 0,
+          "audio_s": 254.04,
+          "wer": 14.893617021276595,
+          "cer": 3.8592027141645464,
+          "word_errors": 56,
+          "words": 376,
+          "character_errors": 91,
+          "characters": 2358,
+          "raw": {
+            "wer": 23.404255319148938,
+            "cer": 5.34446764091858,
+            "word_errors": 88,
+            "words": 376,
+            "character_errors": 128,
+            "characters": 2395
+          },
+          "predictions_sha256": "e0521c83fbc88eaf9599bea8c25f08b183b22f5c78cb61eb0dd89b436e693297",
+          "first_minus_this": {
+            "groups": 2,
+            "draws": 10000,
+            "delta_wer_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 50,
+          "empty": 0,
+          "audio_s": 254.04,
+          "wer": 11.170212765957446,
+          "cer": 3.0110262934690417,
+          "word_errors": 42,
+          "words": 376,
+          "character_errors": 71,
+          "characters": 2358,
+          "raw": {
+            "wer": 20.21276595744681,
+            "cer": 4.509394572025053,
+            "word_errors": 76,
+            "words": 376,
+            "character_errors": 108,
+            "characters": 2395
+          },
+          "before_rescoring": {
+            "wer": 14.361702127659575,
+            "cer": 3.7319762510602206,
+            "word_errors": 54,
+            "words": 376,
+            "character_errors": 88,
+            "characters": 2358
+          },
+          "predictions_sha256": "111f5d1411eeb098801f5169264d953c8f7346747228f5c66762d13c30998c08",
+          "first_minus_this": {
+            "groups": 2,
+            "draws": 10000,
+            "delta_wer_pp": 3.723404255319149,
+            "ci95_pp": [
+              3.076923076923077,
+              5.172413793103448
+            ]
+          }
+        }
+      }
+    },
+    "test_slr43": {
+      "manifest": "test_slr43",
+      "manifest_sha256": "c131a961e50e4045b54d9582e68aba842d41b8b14959275c017833d93e4f6acb",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 2064,
+          "empty": 0,
+          "audio_s": 10065.691125,
+          "wer": 19.432719905453318,
+          "cer": 5.471823387833015,
+          "word_errors": 3453,
+          "words": 17769,
+          "character_errors": 6593,
+          "characters": 120490,
+          "raw": {
+            "wer": 19.62969216050425,
+            "cer": 5.505546198966258,
+            "word_errors": 3488,
+            "words": 17769,
+            "character_errors": 6636,
+            "characters": 120533
+          },
+          "before_rescoring": {
+            "wer": 21.65006471945523,
+            "cer": 6.193045065980579,
+            "word_errors": 3847,
+            "words": 17769,
+            "character_errors": 7462,
+            "characters": 120490
+          },
+          "predictions_sha256": "c567ba9332004601af96d3d5a3ce8610a2b68c6f59801208f283a530c1d77e9f"
+        },
+        "khuskhus": {
+          "n": 2064,
+          "empty": 0,
+          "audio_s": 10065.691125,
+          "wer": 21.68945917046542,
+          "cer": 6.178936011287243,
+          "word_errors": 3854,
+          "words": 17769,
+          "character_errors": 7445,
+          "characters": 120490,
+          "raw": {
+            "wer": 21.88643142551635,
+            "cer": 6.212406560858852,
+            "word_errors": 3889,
+            "words": 17769,
+            "character_errors": 7488,
+            "characters": 120533
+          },
+          "predictions_sha256": "218a5debac938a147b9a2ed2836362048626ae5985e7101d7b04d689930e72a1",
+          "first_minus_this": {
+            "groups": 18,
+            "draws": 10000,
+            "delta_wer_pp": -2.2567392650121,
+            "ci95_pp": [
+              -2.6069387138492113,
+              -1.9522651898287064
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 2064,
+          "empty": 0,
+          "audio_s": 10065.691125,
+          "wer": 19.787269964544993,
+          "cer": 6.110880571001743,
+          "word_errors": 3516,
+          "words": 17769,
+          "character_errors": 7363,
+          "characters": 120490,
+          "raw": {
+            "wer": 19.978614440880186,
+            "cer": 6.144375399268251,
+            "word_errors": 3550,
+            "words": 17769,
+            "character_errors": 7406,
+            "characters": 120533
+          },
+          "before_rescoring": {
+            "wer": 20.547020091170015,
+            "cer": 5.992198522698979,
+            "word_errors": 3651,
+            "words": 17769,
+            "character_errors": 7220,
+            "characters": 120490
+          },
+          "predictions_sha256": "046174402a923aae1d34ce0da77e7216939e6e5e817f796b244efb0b25dada36",
+          "first_minus_this": {
+            "groups": 18,
+            "draws": 10000,
+            "delta_wer_pp": -0.35455005909167653,
+            "ci95_pp": [
+              -0.8113039459839205,
+              0.16472769892924155
+            ]
+          }
+        }
+      }
+    },
+    "test_slr54": {
+      "manifest": "test_slr54",
+      "manifest_sha256": "bf6033cdfe4da9629300b6ecf4f741c89b4d38480f280ad3ed17de6c4c84d4ad",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 1105,
+          "empty": 0,
+          "audio_s": 3809.7,
+          "wer": 14.372531145548466,
+          "cer": 3.148157117256744,
+          "word_errors": 473,
+          "words": 3291,
+          "character_errors": 650,
+          "characters": 20647,
+          "raw": {
+            "wer": 15.25372227286539,
+            "cer": 3.288678241524399,
+            "word_errors": 502,
+            "words": 3291,
+            "character_errors": 680,
+            "characters": 20677
+          },
+          "before_rescoring": {
+            "wer": 15.34487997569128,
+            "cer": 3.443599554414685,
+            "word_errors": 505,
+            "words": 3291,
+            "character_errors": 711,
+            "characters": 20647
+          },
+          "predictions_sha256": "07f4ec306d4508e80a3f77c1aa1efe5e8e1f694ab60d9fadaa3726d92d4c1622"
+        },
+        "khuskhus": {
+          "n": 1105,
+          "empty": 0,
+          "audio_s": 3809.7,
+          "wer": 15.405651777575205,
+          "cer": 3.4096963239211506,
+          "word_errors": 507,
+          "words": 3291,
+          "character_errors": 704,
+          "characters": 20647,
+          "raw": {
+            "wer": 16.28684290489213,
+            "cer": 3.54983798423369,
+            "word_errors": 536,
+            "words": 3291,
+            "character_errors": 734,
+            "characters": 20677
+          },
+          "predictions_sha256": "6a6cbe0dfdea7686a810af8121de81931e94bb8f15a731722daee34b9790cbfa",
+          "first_minus_this": {
+            "groups": 4,
+            "draws": 10000,
+            "delta_wer_pp": -1.0331206320267396,
+            "ci95_pp": [
+              -2.2614840989399294,
+              0.27948574622694244
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 1105,
+          "empty": 0,
+          "audio_s": 3809.7,
+          "wer": 13.88635673047706,
+          "cer": 3.337046544292149,
+          "word_errors": 457,
+          "words": 3291,
+          "character_errors": 689,
+          "characters": 20647,
+          "raw": {
+            "wer": 14.767547857793984,
+            "cer": 3.4772936112588866,
+            "word_errors": 486,
+            "words": 3291,
+            "character_errors": 719,
+            "characters": 20677
+          },
+          "before_rescoring": {
+            "wer": 14.129443938012763,
+            "cer": 3.157843754540611,
+            "word_errors": 465,
+            "words": 3291,
+            "character_errors": 652,
+            "characters": 20647
+          },
+          "predictions_sha256": "7a05bf808eccc7206ed647f20e8172bd60501908742183c81b84c86be404b898",
+          "first_minus_this": {
+            "groups": 4,
+            "draws": 10000,
+            "delta_wer_pp": 0.48617441507140685,
+            "ci95_pp": [
+              0.0,
+              1.2575021434695628
+            ]
+          }
+        }
+      }
+    },
+    "test_iv": {
+      "manifest": "test_iv",
+      "manifest_sha256": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 4560,
+          "empty": 38,
+          "audio_s": 29168.4984375,
+          "wer": 17.46717122711689,
+          "cer": 6.602795227826126,
+          "word_errors": 10801,
+          "words": 61836,
+          "character_errors": 23239,
+          "characters": 351957,
+          "raw": {
+            "wer": 17.89642492670047,
+            "cer": 6.689532982009813,
+            "word_errors": 11048,
+            "words": 61733,
+            "character_errors": 23560,
+            "characters": 352192
+          },
+          "before_rescoring": {
+            "wer": 18.222394721521443,
+            "cer": 6.686328159405837,
+            "word_errors": 11268,
+            "words": 61836,
+            "character_errors": 23533,
+            "characters": 351957
+          },
+          "scenario": {
+            "Conversation": {
+              "n": 1466,
+              "wer": 21.581847179933305,
+              "cer": 11.049151271388643,
+              "word_errors": 2977,
+              "words": 13794,
+              "character_errors": 8104,
+              "characters": 73345
+            },
+            "Read": {
+              "n": 437,
+              "wer": 11.10531803962461,
+              "cer": 2.841106856943961,
+              "word_errors": 426,
+              "words": 3836,
+              "character_errors": 653,
+              "characters": 22984
+            },
+            "Extempore": {
+              "n": 2657,
+              "wer": 16.73528480296792,
+              "cer": 5.6652635861486225,
+              "word_errors": 7398,
+              "words": 44206,
+              "character_errors": 14482,
+              "characters": 255628
+            }
+          },
+          "predictions_sha256": "8a512b608e28faa5d660d1178a1ac09320a8dce30900ea32ff4bc8b8312f7fa2"
+        },
+        "khuskhus": {
+          "n": 4560,
+          "empty": 35,
+          "audio_s": 29168.4984375,
+          "wer": 18.35015201500744,
+          "cer": 6.731788258224726,
+          "word_errors": 11347,
+          "words": 61836,
+          "character_errors": 23693,
+          "characters": 351957,
+          "raw": {
+            "wer": 18.78573858390164,
+            "cer": 6.81929174995457,
+            "word_errors": 11597,
+            "words": 61733,
+            "character_errors": 24017,
+            "characters": 352192
+          },
+          "scenario": {
+            "Conversation": {
+              "n": 1466,
+              "wer": 22.31404958677686,
+              "cer": 11.04369759356466,
+              "word_errors": 3078,
+              "words": 13794,
+              "character_errors": 8100,
+              "characters": 73345
+            },
+            "Read": {
+              "n": 437,
+              "wer": 13.034410844629823,
+              "cer": 3.315349808562478,
+              "word_errors": 500,
+              "words": 3836,
+              "character_errors": 762,
+              "characters": 22984
+            },
+            "Extempore": {
+              "n": 2657,
+              "wer": 17.574537393114056,
+              "cer": 5.801790101240866,
+              "word_errors": 7769,
+              "words": 44206,
+              "character_errors": 14831,
+              "characters": 255628
+            }
+          },
+          "predictions_sha256": "f02ee62660510d47ed9060f12e2c02c9ebae676980a379ccb19d043a04686510",
+          "first_minus_this": {
+            "groups": 863,
+            "draws": 10000,
+            "delta_wer_pp": -0.8829807878905492,
+            "ci95_pp": [
+              -1.0529982251207595,
+              -0.7141166241904531
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 4560,
+          "empty": 108,
+          "audio_s": 29168.4984375,
+          "wer": 19.970567307070315,
+          "cer": 7.9609156800404595,
+          "word_errors": 12349,
+          "words": 61836,
+          "character_errors": 28019,
+          "characters": 351957,
+          "raw": {
+            "wer": 20.403997861759514,
+            "cer": 8.039364891877158,
+            "word_errors": 12596,
+            "words": 61733,
+            "character_errors": 28314,
+            "characters": 352192
+          },
+          "before_rescoring": {
+            "wer": 18.296785044310756,
+            "cer": 6.762189699309859,
+            "word_errors": 11314,
+            "words": 61836,
+            "character_errors": 23800,
+            "characters": 351957
+          },
+          "scenario": {
+            "Conversation": {
+              "n": 1466,
+              "wer": 25.453095548789328,
+              "cer": 13.301520212693434,
+              "word_errors": 3511,
+              "words": 13794,
+              "character_errors": 9756,
+              "characters": 73345
+            },
+            "Read": {
+              "n": 437,
+              "wer": 13.451511991657977,
+              "cer": 3.8983640793595544,
+              "word_errors": 516,
+              "words": 3836,
+              "character_errors": 896,
+              "characters": 22984
+            },
+            "Extempore": {
+              "n": 2657,
+              "wer": 18.825498801067727,
+              "cer": 6.793856698014302,
+              "word_errors": 8322,
+              "words": 44206,
+              "character_errors": 17367,
+              "characters": 255628
+            }
+          },
+          "predictions_sha256": "27e90d4ab7f291538cada858fecf906ae7403fa29574aa72d3c3bde41345c1b0",
+          "first_minus_this": {
+            "groups": 863,
+            "draws": 10000,
+            "delta_wer_pp": -2.503396079953425,
+            "ci95_pp": [
+              -2.8066097615446624,
+              -2.210644639306293
+            ]
+          }
+        }
+      }
+    },
+    "test_nepbench": {
+      "manifest": "test_nepbench",
+      "manifest_sha256": "c07d978bfd9f50963997594fa482211a4549492a7e9f6148e4ec85f5c342af36",
+      "first": "khuskhus-spoken",
+      "results": {
+        "khuskhus-spoken": {
+          "n": 300,
+          "empty": 0,
+          "audio_s": 3086.554,
+          "wer": 52.08307730121666,
+          "cer": 43.00191601837531,
+          "word_errors": 4238,
+          "words": 8137,
+          "character_errors": 18628,
+          "characters": 43319,
+          "raw": {
+            "wer": 52.95560461123375,
+            "cer": 42.954868922455354,
+            "word_errors": 4318,
+            "words": 8154,
+            "character_errors": 18712,
+            "characters": 43562
+          },
+          "before_rescoring": {
+            "wer": 51.91102371881529,
+            "cer": 43.00884138599691,
+            "word_errors": 4224,
+            "words": 8137,
+            "character_errors": 18631,
+            "characters": 43319
+          },
+          "predictions_sha256": "e0e3491c670b9ae4243068c8c07086db8d471573aab5835ae0b1d17b6bb4b61a"
+        },
+        "khuskhus": {
+          "n": 300,
+          "empty": 0,
+          "audio_s": 3086.554,
+          "wer": 51.96018188521568,
+          "cer": 43.11733881206861,
+          "word_errors": 4228,
+          "words": 8137,
+          "character_errors": 18678,
+          "characters": 43319,
+          "raw": {
+            "wer": 52.79617365710081,
+            "cer": 43.07653459437124,
+            "word_errors": 4305,
+            "words": 8154,
+            "character_errors": 18765,
+            "characters": 43562
+          },
+          "predictions_sha256": "166a959edbd413be03257f2584fddc9c0081949727ea413c64988da30a08f38f",
+          "first_minus_this": {
+            "groups": 3,
+            "draws": 10000,
+            "delta_wer_pp": 0.12289541600098317,
+            "ci95_pp": [
+              0.0,
+              0.390625
+            ]
+          }
+        },
+        "khuskhus-lm": {
+          "n": 300,
+          "empty": 0,
+          "audio_s": 3086.554,
+          "wer": 52.37802629961902,
+          "cer": 43.39897042868026,
+          "word_errors": 4262,
+          "words": 8137,
+          "character_errors": 18800,
+          "characters": 43319,
+          "raw": {
+            "wer": 53.24993868040226,
+            "cer": 43.361186355080115,
+            "word_errors": 4342,
+            "words": 8154,
+            "character_errors": 18889,
+            "characters": 43562
+          },
+          "before_rescoring": {
+            "wer": 52.50092171562001,
+            "cer": 43.28816454673469,
+            "word_errors": 4272,
+            "words": 8137,
+            "character_errors": 18752,
+            "characters": 43319
+          },
+          "predictions_sha256": "aab45d6cc31a4051b540d4c1251efb9b15b248e9b7a1ce20ac02e6b23c88e008",
+          "first_minus_this": {
+            "groups": 3,
+            "draws": 10000,
+            "delta_wer_pp": -0.2949489984023596,
+            "ci95_pp": [
+              -0.7068607068607069,
+              -0.031525851197982346
+            ]
+          }
+        }
+      }
+    }
+  },
+  "test_scope": "Primary comparison on IndicVoices against plain file mode. Other rows describe transfer. All corpora had earlier published scores.",
+  "development_replay": {
+    "speakers": 21,
+    "components": 14,
+    "clips": 3853,
+    "report_sha256": "54473fb9d4bd367c32cc55c8542bf60fdc5f260d6ae6de282133a56dc6dc4414"
+  },
+  "test_speaker_groups": {
+    "manifest_sha256": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5",
+    "report_sha256": "20ea3994850313b0712b27b06facad97a7b075bb4d89958b791dc55623974d5a",
+    "clips": 4560,
+    "recording_groups": 863,
+    "speakers": 19,
+    "components": 7,
+    "first": "khuskhus-spoken",
+    "results": {
+      "khuskhus-spoken": {
+        "predictions_sha256": "8a512b608e28faa5d660d1178a1ac09320a8dce30900ea32ff4bc8b8312f7fa2",
+        "wer": 17.46717122711689,
+        "cer": 6.602795227826126,
+        "word_errors": 10801,
+        "empty": 38,
+        "scenario": {
+          "Conversation": {
+            "n": 1466,
+            "wer": 21.581847179933305,
+            "cer": 11.049151271388643,
+            "word_errors": 2977,
+            "words": 13794,
+            "character_errors": 8104,
+            "characters": 73345
+          },
+          "Read": {
+            "n": 437,
+            "wer": 11.10531803962461,
+            "cer": 2.841106856943961,
+            "word_errors": 426,
+            "words": 3836,
+            "character_errors": 653,
+            "characters": 22984
+          },
+          "Extempore": {
+            "n": 2657,
+            "wer": 16.73528480296792,
+            "cer": 5.6652635861486225,
+            "word_errors": 7398,
+            "words": 44206,
+            "character_errors": 14482,
+            "characters": 255628
+          }
+        }
+      },
+      "khuskhus": {
+        "predictions_sha256": "f02ee62660510d47ed9060f12e2c02c9ebae676980a379ccb19d043a04686510",
+        "wer": 18.35015201500744,
+        "cer": 6.731788258224726,
+        "word_errors": 11347,
+        "empty": 35,
+        "scenario": {
+          "Conversation": {
+            "n": 1466,
+            "wer": 22.31404958677686,
+            "cer": 11.04369759356466,
+            "word_errors": 3078,
+            "words": 13794,
+            "character_errors": 8100,
+            "characters": 73345
+          },
+          "Read": {
+            "n": 437,
+            "wer": 13.034410844629823,
+            "cer": 3.315349808562478,
+            "word_errors": 500,
+            "words": 3836,
+            "character_errors": 762,
+            "characters": 22984
+          },
+          "Extempore": {
+            "n": 2657,
+            "wer": 17.574537393114056,
+            "cer": 5.801790101240866,
+            "word_errors": 7769,
+            "words": 44206,
+            "character_errors": 14831,
+            "characters": 255628
+          }
+        },
+        "first_minus_this": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": -0.8829807878905492,
+          "ci95_pp": [
+            -1.0263807015343451,
+            -0.7277695390626827
+          ],
+          "improved": 7,
+          "worsened": 0,
+          "tied": 0,
+          "net_word_savings_by_component": [
+            7,
+            140,
+            91,
+            52,
+            16,
+            64,
+            176
+          ]
+        }
+      },
+      "khuskhus-lm": {
+        "predictions_sha256": "27e90d4ab7f291538cada858fecf906ae7403fa29574aa72d3c3bde41345c1b0",
+        "wer": 19.970567307070315,
+        "cer": 7.9609156800404595,
+        "word_errors": 12349,
+        "empty": 108,
+        "scenario": {
+          "Conversation": {
+            "n": 1466,
+            "wer": 25.453095548789328,
+            "cer": 13.301520212693434,
+            "word_errors": 3511,
+            "words": 13794,
+            "character_errors": 9756,
+            "characters": 73345
+          },
+          "Read": {
+            "n": 437,
+            "wer": 13.451511991657977,
+            "cer": 3.8983640793595544,
+            "word_errors": 516,
+            "words": 3836,
+            "character_errors": 896,
+            "characters": 22984
+          },
+          "Extempore": {
+            "n": 2657,
+            "wer": 18.825498801067727,
+            "cer": 6.793856698014302,
+            "word_errors": 8322,
+            "words": 44206,
+            "character_errors": 17367,
+            "characters": 255628
+          }
+        },
+        "first_minus_this": {
+          "groups": 7,
+          "draws": 10000,
+          "delta_wer_pp": -2.503396079953425,
+          "ci95_pp": [
+            -2.9765050689472927,
+            -1.8425504916992703
+          ],
+          "improved": 7,
+          "worsened": 0,
+          "tied": 0,
+          "net_word_savings_by_component": [
+            58,
+            385,
+            306,
+            169,
+            47,
+            39,
+            544
+          ]
+        }
+      }
+    }
+  }
+}

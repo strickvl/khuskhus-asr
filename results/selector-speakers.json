@@ -1,0 +1,104 @@
+{
+  "manifest_sha256": "a7273513a7f84f2b515d824328ccc4e0944051c83529e74f97316a285d45e1b5",
+  "report_sha256": "e4f933f52da48dd59422c2930e0751bef88062576e15224ad60df2158a4db413",
+  "clips": 4560,
+  "recording_groups": 863,
+  "speakers": 19,
+  "components": 7,
+  "first": "khuskhus-selector-v1",
+  "results": {
+    "khuskhus-selector-v1": {
+      "predictions_sha256": "e98b535b1f7cf04ed7e0b63a60308c8b66c674a10e149b885152f5b33cd4689e",
+      "wer": 55.47739181059577,
+      "cer": 29.856772276158736,
+      "word_errors": 34305,
+      "empty": 0,
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 95.38205016673916,
+          "cer": 70.64966937078192,
+          "word_errors": 13157,
+          "words": 13794,
+          "character_errors": 51818,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 27.9718456725756,
+          "cer": 10.585624782457362,
+          "word_errors": 1073,
+          "words": 3836,
+          "character_errors": 2433,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 45.41238745871601,
+          "cer": 19.885145602203202,
+          "word_errors": 20075,
+          "words": 44206,
+          "character_errors": 50832,
+          "characters": 255628
+        }
+      }
+    },
+    "khuskhus-accuracy": {
+      "predictions_sha256": "e4cc0fbc9b76ef2c543f69060a2f9525de365402d930b60b45baaa4ab66a47ee",
+      "wer": 59.4896176984281,
+      "cer": 34.07092343666982,
+      "word_errors": 36786,
+      "empty": 0,
+      "scenario": {
+        "Conversation": {
+          "n": 1466,
+          "wer": 100.8916920400174,
+          "cer": 78.61476583270843,
+          "word_errors": 13917,
+          "words": 13794,
+          "character_errors": 57660,
+          "characters": 73345
+        },
+        "Read": {
+          "n": 437,
+          "wer": 33.05526590198123,
+          "cer": 14.318656456665506,
+          "word_errors": 1268,
+          "words": 3836,
+          "character_errors": 3291,
+          "characters": 22984
+        },
+        "Extempore": {
+          "n": 2657,
+          "wer": 48.8644075464869,
+          "cer": 23.06633076188837,
+          "word_errors": 21601,
+          "words": 44206,
+          "character_errors": 58964,
+          "characters": 255628
+        }
+      },
+      "first_minus_this": {
+        "groups": 7,
+        "draws": 10000,
+        "delta_wer_pp": -4.01222588783233,
+        "ci95_pp": [
+          -4.637373021497756,
+          -3.266294893264181
+        ],
+        "improved": 7,
+        "worsened": 0,
+        "tied": 0,
+        "net_word_savings_by_component": [
+          122,
+          392,
+          269,
+          227,
+          150,
+          268,
+          1053
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -142,6 +142,8 @@
+     let mut draft = None;
+     let mut seen = 0usize;
+     let mut active = Duration::ZERO;
++    // Charge work after a flush to the next response, including the final one.
++    let mut carried = Duration::ZERO;
+     while let Some(pcm) = read_pcm(&mut stdin, mode == "draft")? {
+         let mut n = pcm.len();
+         let t0 = Instant::now();
+@@ -157,17 +159,21 @@
+                     Some(session) => session,
+                     None => draft.insert(Draft::new(&models, lang, beam)?),
+                 };
+-                let delta = session.push(&pcm);
+-                let elapsed = t0.elapsed();
+-                active += elapsed;
+-                writeln!(
+-                    stdout,
+-                    r#"{{"delta":"{}","audio_s":{:.4},"elapsed_s":{:.6}}}"#,
+-                    json_escape(&delta),
+-                    seen as f64 / SAMPLE_RATE as f64,
+-                    elapsed.as_secs_f64()
+-                )?;
+-                stdout.flush()?;
++                let sent = session.push_with_preview(&pcm, |delta| -> io::Result<Instant> {
++                    let elapsed = carried + t0.elapsed();
++                    active += elapsed;
++                    writeln!(
++                        stdout,
++                        r#"{{"delta":"{}","audio_s":{:.4},"elapsed_s":{:.6},"previous_file_s":{:.6}}}"#,
++                        json_escape(&delta),
++                        seen as f64 / SAMPLE_RATE as f64,
++                        elapsed.as_secs_f64(),
++                        carried.as_secs_f64(),
++                    )?;
++                    stdout.flush()?;
++                    Ok(Instant::now())
++                })?;
++                carried = sent.elapsed();
+                 continue;
+             }
+             result.words = draft.take().ok_or("empty draft recording")?.finish();
+@@ -228,7 +234,8 @@
+             }
+         }
+         // Exclude the caller's recording time and all waits on the pipes.
+-        let elapsed = (std::mem::take(&mut active) + t0.elapsed()).as_secs_f64();
++        let elapsed = (std::mem::take(&mut active) + std::mem::take(&mut carried) + t0.elapsed())
++            .as_secs_f64();
+         let diagnostics = if mode == "stream" {
+             result.stream_fields(models.chunk_ms())
+         } else {

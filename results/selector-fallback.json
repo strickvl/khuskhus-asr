@@ -1,0 +1,516 @@
+{
+  "method": "docs/selector.md#why-we-kept-the-two-recognizers-separate",
+  "role": "Development-only analysis after the seven tests. No change to either recognizer. These are exploratory recordings, also used in other experiments.",
+  "input": "dev_fleurs in full. dev_iv first 512 ascending by SHA-256 of UTF-8 khuskhus-guard-1/ followed by the clip ID. Inferences use no source identity.",
+  "grouping": "Prompt on FLEURS, primary speaker on IndicVoices. Speakers in the same conversation can still share context.",
+  "gate": "Save at least 5 pp on IndicVoices while losing at most 0.20 pp on FLEURS versus the GPU selector.",
+  "passed": false,
+  "training": {
+    "plan": "3087f4173efec2f15beb809e3d882e39ade0ed2648db7ebca1323b3abd8051a8",
+    "rule": "66034fed11bfe7890686299bd4b804b34e0b1ccd5a9b1b4c3f6c15e9b2a19bb0",
+    "selector": "919499becf52fde032a06f583c5e7990b403b3aa40065cdcb0b1200f09fa4a62",
+    "training": "8240abfcba7eac888e65d626f8669ddceb1262554e35a3122329b800a419311a",
+    "sources": {
+      "train-pilot-0": "67ee1515e87939fb2d99cad6e4a4dda5ca7d4d306591566d60bb4c14578848ee",
+      "train-pilot-1": "a5d94ae4f4d3b308fe316df762577b9180575eacb68b3f865838b173f679f400",
+      "train-challenge-0": "c83df85b1abba0b8c675f94ad558f76da3934dbd2314a8782006a5e3b7272d0a",
+      "train-challenge-1": "66a9c87cb3489efddbb5fe23b499f343955b125a9c69d6e2316693359b81248e",
+      "train-transfer-0": "93cb0cea33b1151eac8b0a2323995315bdc9b2bb538633a22bae8bcb3a3faba5",
+      "train-transfer-1": "d6cbd9b018bf170dee608186782a260b06c52a07ffac47751ae76e1619760785"
+    },
+    "n": 544,
+    "grid": [
+      {
+        "margin": 0,
+        "words": 8278,
+        "errors": 946,
+        "switches": 137
+      },
+      {
+        "margin": 2,
+        "words": 8278,
+        "errors": 954,
+        "switches": 126
+      },
+      {
+        "margin": 5,
+        "words": 8278,
+        "errors": 1033,
+        "switches": 83
+      },
+      {
+        "margin": 10,
+        "words": 8278,
+        "errors": 1107,
+        "switches": 51
+      },
+      {
+        "margin": 15,
+        "words": 8278,
+        "errors": 1175,
+        "switches": 33
+      },
+      {
+        "margin": 25,
+        "words": 8278,
+        "errors": 1269,
+        "switches": 16
+      },
+      {
+        "margin": 40,
+        "words": 8278,
+        "errors": 1331,
+        "switches": 5
+      },
+      {
+        "margin": null,
+        "words": 8278,
+        "errors": 1402,
+        "switches": 0
+      }
+    ],
+    "selection": {
+      "margin": 0,
+      "words": 8278,
+      "errors": 946,
+      "switches": 137
+    }
+  },
+  "development": {
+    "dev_fleurs": {
+      "prediction_sha256": "48021061a6003e1006ec299b7915fe6de7b80b31a05b13e417124d7779c9eb33",
+      "cpu_sha256": "d4cbc6255af7eb12ee01acba5f5e8995785954d7041181f2bc5f5e4dbaa2234f",
+      "ids_sha256": "26f0666dc854b86c8527a32d464c515576adb4cf2b05f132a829623a6bddbadc",
+      "methods": {
+        "gpu": {
+          "n": 305,
+          "empty": 0,
+          "audio_s": 3264.72,
+          "wer": 17.216257668711656,
+          "cer": 5.884740259740259,
+          "word_errors": 898,
+          "words": 5216,
+          "character_errors": 2030,
+          "characters": 34496,
+          "raw": {
+            "wer": 19.253817900637927,
+            "cer": 6.225242157004482,
+            "word_errors": 996,
+            "words": 5173,
+            "character_errors": 2153,
+            "characters": 34585
+          },
+          "looped": 0,
+          "id_text_sha256": "48021061a6003e1006ec299b7915fe6de7b80b31a05b13e417124d7779c9eb33"
+        },
+        "compact": {
+          "n": 305,
+          "empty": 0,
+          "audio_s": 3264.72,
+          "wer": 23.638803680981596,
+          "cer": 8.46185064935065,
+          "word_errors": 1233,
+          "words": 5216,
+          "character_errors": 2919,
+          "characters": 34496,
+          "raw": {
+            "wer": 26.42567175720085,
+            "cer": 9.310394679774468,
+            "word_errors": 1367,
+            "words": 5173,
+            "character_errors": 3220,
+            "characters": 34585
+          },
+          "looped": 0,
+          "id_text_sha256": "16d886dbc003b8c4e86d35c63c35dcd3cb97bb51bd694c279167e51e1c58da65"
+        },
+        "witness": {
+          "n": 305,
+          "empty": 0,
+          "audio_s": 3264.72,
+          "wer": 27.99079754601227,
+          "cer": 9.809833024118738,
+          "word_errors": 1460,
+          "words": 5216,
+          "character_errors": 3384,
+          "characters": 34496,
+          "raw": {
+            "wer": 29.82795283201237,
+            "cer": 10.250108428509469,
+            "word_errors": 1543,
+            "words": 5173,
+            "character_errors": 3545,
+            "characters": 34585
+          },
+          "looped": 0,
+          "id_text_sha256": "2fca555f84dd6188764a43ef09524a1eb24c19f4a15c019442e0535c0e973e0d"
+        },
+        "repetition": {
+          "n": 305,
+          "empty": 0,
+          "audio_s": 3264.72,
+          "wer": 17.216257668711656,
+          "cer": 5.884740259740259,
+          "word_errors": 898,
+          "words": 5216,
+          "character_errors": 2030,
+          "characters": 34496,
+          "raw": {
+            "wer": 19.253817900637927,
+            "cer": 6.225242157004482,
+            "word_errors": 996,
+            "words": 5173,
+            "character_errors": 2153,
+            "characters": 34585
+          },
+          "looped": 0,
+          "id_text_sha256": "48021061a6003e1006ec299b7915fe6de7b80b31a05b13e417124d7779c9eb33"
+        },
+        "guard": {
+          "n": 305,
+          "empty": 0,
+          "audio_s": 3264.72,
+          "wer": 18.51993865030675,
+          "cer": 6.31667439703154,
+          "word_errors": 966,
+          "words": 5216,
+          "character_errors": 2179,
+          "characters": 34496,
+          "raw": {
+            "wer": 20.76164701333849,
+            "cer": 6.786178979326298,
+            "word_errors": 1074,
+            "words": 5173,
+            "character_errors": 2347,
+            "characters": 34585
+          },
+          "looped": 0,
+          "id_text_sha256": "7cb80489a53b7d253ecd2272f4e5b23505fb5e3fe2a709b8a236580a9ab5401b"
+        }
+      },
+      "guard_vs_gpu": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": 1.303680981595092,
+        "ci95_pp": [
+          0.6282847241356709,
+          1.9936654494931851
+        ],
+        "changed": 63,
+        "improved": 12,
+        "worsened": 35,
+        "tied_changes": 16,
+        "errors_removed": 20,
+        "errors_added": 88,
+        "net_saved": -68
+      },
+      "guard_vs_compact": {
+        "groups": 146,
+        "draws": 10000,
+        "delta_wer_pp": -5.118865030674846,
+        "ci95_pp": [
+          -6.710376770279598,
+          -3.7747060760187696
+        ],
+        "changed": 197,
+        "improved": 141,
+        "worsened": 30,
+        "tied_changes": 26,
+        "errors_removed": 308,
+        "errors_added": 41,
+        "net_saved": 267
+      }
+    },
+    "dev_iv": {
+      "prediction_sha256": "a7260161e58985cbcaff07b33deed57cfe80b9a05b61f04f02a11e93ea58a148",
+      "cpu_sha256": "3c0c3d4a3fea682dc2d70ffdd5604db3f627a218ff12daf2f4faffd5a316ea06",
+      "ids_sha256": "a86e22aefc3020b89ee5f6916e7aecf1489ed43022bc4495d977b7ac681ce2ff",
+      "methods": {
+        "gpu": {
+          "n": 512,
+          "empty": 0,
+          "audio_s": 3888.249,
+          "wer": 44.84321873819418,
+          "cer": 20.3441055199361,
+          "word_errors": 3561,
+          "words": 7941,
+          "character_errors": 9424,
+          "characters": 46323,
+          "raw": {
+            "wer": 45.28230390299356,
+            "cer": 20.41516518136504,
+            "word_errors": 3585,
+            "words": 7917,
+            "character_errors": 9461,
+            "characters": 46343
+          },
+          "looped": 8,
+          "id_text_sha256": "20cbb8b1a71831175ead8979d6667da170ac711c564933c3a4dfe7bd58625fdb",
+          "scenario": {
+            "Extempore": {
+              "n": 322,
+              "wer": 38.30583432556557,
+              "cer": 14.506587408190677,
+              "word_errors": 2252,
+              "words": 5879,
+              "character_errors": 5076,
+              "characters": 34991
+            },
+            "Conversation": {
+              "n": 134,
+              "wer": 75.73852922690132,
+              "cer": 48.56843575418994,
+              "word_errors": 1205,
+              "words": 1591,
+              "character_errors": 4173,
+              "characters": 8592
+            },
+            "Read": {
+              "n": 56,
+              "wer": 22.08067940552017,
+              "cer": 6.386861313868613,
+              "word_errors": 104,
+              "words": 471,
+              "character_errors": 175,
+              "characters": 2740
+            }
+          }
+        },
+        "compact": {
+          "n": 512,
+          "empty": 4,
+          "audio_s": 3888.249,
+          "wer": 15.652940435713386,
+          "cer": 4.852880858320921,
+          "word_errors": 1243,
+          "words": 7941,
+          "character_errors": 2248,
+          "characters": 46323,
+          "raw": {
+            "wer": 16.205633447012758,
+            "cer": 4.932783807694798,
+            "word_errors": 1283,
+            "words": 7917,
+            "character_errors": 2286,
+            "characters": 46343
+          },
+          "looped": 0,
+          "id_text_sha256": "d299233daed8e17fa87671da7eafd500065590d2f2ab6e3673d1646db0424864",
+          "scenario": {
+            "Extempore": {
+              "n": 322,
+              "wer": 15.59789079775472,
+              "cer": 4.606898916864337,
+              "word_errors": 917,
+              "words": 5879,
+              "character_errors": 1612,
+              "characters": 34991
+            },
+            "Conversation": {
+              "n": 134,
+              "wer": 17.347580138277813,
+              "cer": 6.482774674115456,
+              "word_errors": 276,
+              "words": 1591,
+              "character_errors": 557,
+              "characters": 8592
+            },
+            "Read": {
+              "n": 56,
+              "wer": 10.615711252653927,
+              "cer": 2.883211678832117,
+              "word_errors": 50,
+              "words": 471,
+              "character_errors": 79,
+              "characters": 2740
+            }
+          }
+        },
+        "witness": {
+          "n": 512,
+          "empty": 0,
+          "audio_s": 3888.249,
+          "wer": 16.45888427150233,
+          "cer": 4.662910433262095,
+          "word_errors": 1307,
+          "words": 7941,
+          "character_errors": 2160,
+          "characters": 46323,
+          "raw": {
+            "wer": 17.102437792092964,
+            "cer": 4.745053190341584,
+            "word_errors": 1354,
+            "words": 7917,
+            "character_errors": 2199,
+            "characters": 46343
+          },
+          "looped": 0,
+          "id_text_sha256": "ca04b67f09950ab0ab18d1e655955e835c4d22f57e309ac17ec8c347a60105a8",
+          "scenario": {
+            "Extempore": {
+              "n": 322,
+              "wer": 16.431365878550775,
+              "cer": 4.509731073704667,
+              "word_errors": 966,
+              "words": 5879,
+              "character_errors": 1578,
+              "characters": 34991
+            },
+            "Conversation": {
+              "n": 134,
+              "wer": 18.730358265241986,
+              "cer": 6.180167597765363,
+              "word_errors": 298,
+              "words": 1591,
+              "character_errors": 531,
+              "characters": 8592
+            },
+            "Read": {
+              "n": 56,
+              "wer": 9.129511677282379,
+              "cer": 1.8613138686131387,
+              "word_errors": 43,
+              "words": 471,
+              "character_errors": 51,
+              "characters": 2740
+            }
+          }
+        },
+        "repetition": {
+          "n": 512,
+          "empty": 0,
+          "audio_s": 3888.249,
+          "wer": 41.41795743609117,
+          "cer": 17.233339809597823,
+          "word_errors": 3289,
+          "words": 7941,
+          "character_errors": 7983,
+          "characters": 46323,
+          "raw": {
+            "wer": 41.87192118226601,
+            "cer": 17.305741967503184,
+            "word_errors": 3315,
+            "words": 7917,
+            "character_errors": 8020,
+            "characters": 46343
+          },
+          "looped": 1,
+          "id_text_sha256": "4dcd9dcdc143739f0ea1b90b8d5ec0638b00c8a6b4b3738c389197ac1c27ded7",
+          "scenario": {
+            "Extempore": {
+              "n": 322,
+              "wer": 37.40432046266372,
+              "cer": 13.792117973193108,
+              "word_errors": 2199,
+              "words": 5879,
+              "character_errors": 4826,
+              "characters": 34991
+            },
+            "Conversation": {
+              "n": 134,
+              "wer": 61.97360150848523,
+              "cer": 34.70670391061452,
+              "word_errors": 986,
+              "words": 1591,
+              "character_errors": 2982,
+              "characters": 8592
+            },
+            "Read": {
+              "n": 56,
+              "wer": 22.08067940552017,
+              "cer": 6.386861313868613,
+              "word_errors": 104,
+              "words": 471,
+              "character_errors": 175,
+              "characters": 2740
+            }
+          }
+        },
+        "guard": {
+          "n": 512,
+          "empty": 0,
+          "audio_s": 3888.249,
+          "wer": 17.176678000251858,
+          "cer": 5.960322086220668,
+          "word_errors": 1364,
+          "words": 7941,
+          "character_errors": 2761,
+          "characters": 46323,
+          "raw": {
+            "wer": 17.77188328912467,
+            "cer": 6.041904926310338,
+            "word_errors": 1407,
+            "words": 7917,
+            "character_errors": 2800,
+            "characters": 46343
+          },
+          "looped": 1,
+          "id_text_sha256": "4c10da01e28fcbaeb54b948d54acb39fca8c735814d939f2edc4a61a128fe16e",
+          "scenario": {
+            "Extempore": {
+              "n": 322,
+              "wer": 16.227249532233373,
+              "cer": 4.764082192563802,
+              "word_errors": 954,
+              "words": 5879,
+              "character_errors": 1667,
+              "characters": 34991
+            },
+            "Conversation": {
+              "n": 134,
+              "wer": 22.564424890006286,
+              "cer": 11.929702048417132,
+              "word_errors": 359,
+              "words": 1591,
+              "character_errors": 1025,
+              "characters": 8592
+            },
+            "Read": {
+              "n": 56,
+              "wer": 10.828025477707007,
+              "cer": 2.5182481751824817,
+              "word_errors": 51,
+              "words": 471,
+              "character_errors": 69,
+              "characters": 2740
+            }
+          }
+        }
+      },
+      "guard_vs_gpu": {
+        "groups": 21,
+        "draws": 10000,
+        "delta_wer_pp": -27.666540737942324,
+        "ci95_pp": [
+          -32.02078100395682,
+          -24.156506007700425
+        ],
+        "changed": 389,
+        "improved": 372,
+        "worsened": 5,
+        "tied_changes": 12,
+        "errors_removed": 2208,
+        "errors_added": 11,
+        "net_saved": 2197
+      },
+      "guard_vs_compact": {
+        "groups": 21,
+        "draws": 10000,
+        "delta_wer_pp": 1.5237375645384712,
+        "ci95_pp": [
+          0.26772987222144146,
+          3.640725738706292
+        ],
+        "changed": 82,
+        "improved": 22,
+        "worsened": 49,
+        "tied_changes": 11,
+        "errors_removed": 31,
+        "errors_added": 152,
+        "net_saved": -121
+      }
+    },
+    "training_sha256": "005162e60877649e34dfad6e13cf3a90e3140102a219ebc87b32775bf2f6a593",
+    "margin": 0
+  }
+}

@@ -1,0 +1,77 @@
+diff --git a/src/kernels.rs b/src/kernels.rs
+--- a/src/kernels.rs
++++ b/src/kernels.rs
+@@ -2067,7 +2067,9 @@
+         let threads = crate::par::threads();
+         if threads > 1 && m.div_ceil(mb) < 2 * threads && np >= 2 * threads && work >= crate::par::MIN_WORK {
+             let (q, sa) = if wide { pack_rows16(a, m / 2, k, g) } else { pack_rows(a, m, k, g) };
+-            let pg = np.div_ceil(4 * threads);
++            // Fewer temporary output buffers for small beam projections.
++            let groups = if cfg!(all(target_os = "macos", target_arch = "aarch64")) { 2 } else { 4 };
++            let pg = np.div_ceil(groups * threads);
+             let parts = crate::par::map(np.div_ceil(pg), work, |grp| {
+                 let (jp0, jp1) = (grp * pg, (grp * pg + pg).min(np));
+                 let w = (jp1 - jp0) * 8;
+diff --git a/src/par.rs b/src/par.rs
+--- a/src/par.rs
++++ b/src/par.rs
+@@ -44,7 +44,7 @@
+     /// 25-60 ms later; waiting in `wfe` instead of spinning made them later too, and used no less battery.
+     /// The first estimate of the wake-up time (ns), before any is measured.
+     const WAKE0: u64 = 20_000;
+-    const SPIN: u32 = 20_000;
++    const SPIN: u32 = if cfg!(all(target_os = "macos", target_arch = "aarch64")) { 5_000 } else { 20_000 };
+ 
+     /// Spins until done() (timed: for about ns, else `SPIN` checks); whether it is done.
+     fn spin_for(ns: u64, timed: bool, mut done: impl FnMut() -> bool) -> bool {
+@@ -237,6 +237,23 @@
+         wake_ns: AtomicU64,
+         // waits spin for wake_ns (`timed_spin`, decided when the workers start)
+         timed: AtomicBool,
++    }
++
++    impl Shared {
++        fn lock(&self) -> std::sync::MutexGuard<'_, State> {
++            // The caller and workers update the same short-lived state at the
++            // end of every projection. Avoid parking a Mac worker when the
++            // mutex is about to be released. Still block on longer waits.
++            #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
++            for _ in 0..96 {
++                match self.st.try_lock() {
++                    Ok(st) => return st,
++                    Err(std::sync::TryLockError::WouldBlock) => core::hint::spin_loop(),
++                    Err(std::sync::TryLockError::Poisoned(err)) => return err.into_inner(),
++                }
++            }
++            self.st.lock().unwrap_or_else(|e| e.into_inner())
++        }
+     }
+ 
+     #[derive(Default)]
+@@ -285,7 +302,7 @@
+         }
+ 
+         fn lock(&self) -> std::sync::MutexGuard<'_, State> {
+-            self.sh.st.lock().unwrap_or_else(|e| e.into_inner())
++            self.sh.lock()
+         }
+ 
+         #[allow(unsafe_code)]
+@@ -374,7 +391,7 @@
+         loop {
+             spin_for(sh.wake_ns.load(Ordering::Relaxed), sh.timed.load(Ordering::Relaxed), || sh.epoch.load(Ordering::Acquire) != seen);
+             let job = {
+-                let mut st = sh.st.lock().unwrap_or_else(|e| e.into_inner());
++                let mut st = sh.lock();
+                 let mut slept = false;
+                 loop {
+                     if st.quit {
+@@ -412,7 +429,7 @@
+             if r.is_err() {
+                 sh.panicked.store(true, Ordering::Release);
+             }
+-            let mut st = sh.st.lock().unwrap_or_else(|e| e.into_inner());
++            let mut st = sh.lock();
+             st.panicked |= r.is_err();
+             st.active -= 1;
+             sh.active.store(st.active, Ordering::Release);

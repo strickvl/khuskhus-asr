@@ -1,0 +1,27 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -217,7 +217,23 @@
+                     pcm.push(sample);
+                 }
+             }
+-            let response = decoder.decode_pcm(&pcm, &Value::Null)?;
++            // Dedicated PCM protocol for independent per-piece scoring. Avoid
++            // materializing the cross-product of whole recording alternatives.
++            let pieces = decoder.models.tdt_nbest(&pcm, &decoder.lang, decoder.beam, decoder.k)?;
++            let mut lists = Vec::with_capacity(pieces.len());
++            for piece in pieces {
++                let mut row = Vec::with_capacity(piece.len());
++                for (text, score) in piece {
++                    if !score.is_finite() {
++                        return Err("non-finite TDT piece score".into());
++                    }
++                    // JSON round-trip should preserve the full binary32 value
++                    // as binary64, just like the normal full-recording merge.
++                    row.push(json!({"text": text, "score": f64::from(score)}));
++                }
++                lists.push(row);
++            }
++            let response = json!({"samples": n, "piece_nbest": lists});
+             writeln!(out, "{response}")?;
+             out.flush()?;
+         }

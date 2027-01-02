@@ -1,0 +1,489 @@
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -2547,6 +2547,7 @@
+     pub keep_enc: bool,
+     pub enc: Vec<f32>,
+     zap_feats: Vec<f32>, // sliding fbank window for Zapformer live streaming
++    draft_state: crate::zapformer::History,
+ }
+ 
+ impl<'m> Stream<'m> {
+@@ -2587,6 +2588,7 @@
+             keep_enc: false,
+             enc: Vec::new(),
+             zap_feats: Vec::new(),
++            draft_state: crate::zapformer::History::default(),
+         }
+     }
+ 
+@@ -2652,7 +2654,16 @@
+         let m = self.m;
+         let win = self.window();
+         if let Some(z) = &m.zap {
+-            // Sliding causal chunked window for Zapformer live streaming (memory-bounded to ~left_context + chunk)
++            if draft && let Some(enc) = z.draft_chunk(
++                feats, &m.lang_vec[self.lang], m.chunk, m.left, &mut self.embed_cache, &mut self.draft_state,
++            ) {
++                let t = enc.len() / z.enc_dim;
++                if self.keep_enc {
++                    self.enc.extend_from_slice(&enc);
++                }
++                return m.greedy(&enc, t, self.lang, &mut self.dec, (self.chunks * t) as u32);
++            }
++            // Sliding window for ordinary streams and incompatible draft geometry.
+             let step = 2 * m.chunk;
+             // Slide by whole chunks so the attention groups stay aligned.
+             // Six prior chunks give KhusKhus 1.92 s of draft history.
+@@ -2786,3 +2797,39 @@
+         assert!(Model::from_bytes(&bad).is_err());
+     }
+ }
++
++/// A full causal pass attends the same completed blocks but recomputes all states.
++/// Use short inputs so the adaptive attention kernels do not switch to INT8.
++/// Float inference should match to roundoff. INT8 activations amplify small
++/// changes in how a masked softmax is summed across differently sized rows.
++#[cfg(all(test, feature = "std"))]
++#[test]
++fn draft_blocks_approximate_causal_pass() {
++    let Some(path) = std::env::var_os("KHUSKHUS_TEST_MODEL") else { return };
++    let m = Model::from_file(std::path::Path::new(&path)).unwrap();
++    let z = m.zap.as_ref().unwrap();
++    let n = 3;
++    let step = 2 * m.chunk;
++    let win = step + 13;
++    // Include a masked future block to align all four stacks to 16-wide softmax.
++    let nf = (n + 1) * step + 7;
++    let mut random = 17u32;
++    let features: Vec<_> = (0..nf * BINS).map(|_| {
++        random = random.wrapping_mul(1664525).wrapping_add(1013904223);
++        ((random >> 16) as f32 * (16.0 / 65536.0)) - 12.0
++    }).collect();
++    let tolerance = 1e-8;
++    for left in [0, m.chunk, m.left] {
++        let (reference, _) = z.encode(&features, nf, &m.lang_vec[0], m.chunk, left);
++        let mut previous = vec![0.0; 3 * FW * C3];
++        let mut state = crate::zapformer::History::default();
++        for i in 0..n {
++            let block = &features[i * step * BINS..(i * step + win) * BINS];
++            let cached = z.draft_chunk(block, &m.lang_vec[0], m.chunk, left, &mut previous, &mut state).unwrap();
++            let target = &reference[i * cached.len()..(i + 1) * cached.len()];
++            let mse = cached.iter().zip(target).map(|(x, y)| (x - y) * (x - y)).sum::<f32>() / cached.len() as f32;
++            let rms2 = crate::kernels::sum_sq(target) / cached.len() as f32;
++            assert!(mse < rms2 * tolerance, "left={left} block={i} relative MSE {}", mse / rms2);
++        }
++    }
++}
+--- a/src/zapformer.rs
++++ b/src/zapformer.rs
+@@ -135,6 +135,23 @@
+     }
+ }
+ 
++/// Each decoder has independent state. Never share accumulated statistics across recordings.
++#[derive(Default)]
++pub(crate) struct History {
++    stacks: Vec<Vec<LayerHistory>>,
++}
++
++#[derive(Default)]
++struct LayerHistory {
++    seen: usize,
++    norm_sum: f32,
++    attn_sum: Vec<f32>,
++    conv_sum: Vec<f32>,
++    keys: Vec<f32>,
++    values: Vec<f32>,
++    tail: Vec<f32>,
++}
++
+ struct CausalSeqNorm {
+     scale: f32,
+     offset: f32,
+@@ -156,18 +173,19 @@
+         Ok(Self { scale, offset, ballast_frames, ballast_sum })
+     }
+ 
+-    fn apply(&self, x: &mut [f32], d: usize) {
++    fn apply(&self, x: &mut [f32], d: usize, state: &mut LayerHistory) {
+         let inv_d = 1.0 / d as f32;
+-        let mut run = self.ballast_sum;
++        let mut run = if state.seen == 0 { self.ballast_sum } else { state.norm_sum };
+         for (t, row) in x.chunks_exact_mut(d).enumerate() {
+             let s = crate::kernels::sum_sq(row);
+             run += s * inv_d;
+-            let len = self.ballast_frames + (t + 1) as f32;
++            let len = self.ballast_frames + (state.seen + t + 1) as f32;
+             let mult = self.scale * (len / run.max(1e-12)).sqrt() + self.offset;
+             for v in row.iter_mut() {
+                 *v *= mult;
+             }
+         }
++        state.norm_sum = run;
+     }
+ }
+ 
+@@ -261,15 +279,24 @@
+     }
+ 
+     /// Features (t x 80) -> (t' x d0), t' = (t - 7) / 2.
+-    fn forward(&self, feats: &[f32], t: usize) -> (Vec<f32>, usize) {
++    fn forward(&self, feats: &[f32], t: usize, previous: Option<&mut [f32]>) -> (Vec<f32>, usize) {
+         let (x0, t0, f0) = conv3_swash::<1>(feats, t, 80, &self.c0, 1, 1, 1, 0);
+         let (x1, t1, f1) = conv3_swash::<16>(&x0, t0, f0, &self.c1, 2, 2, 0, 0);
+         give(x0);
+         // ConvNeXt uses symmetric padding (3, 3) in time and freq.
+-        let (rows, tc, _) = conv3_swash::<64>(&x1, t1, f1, &self.c2, 1, 2, 0, 3);
++        let (mut rows, tc, _) = conv3_swash::<64>(&x1, t1, f1, &self.c2, 1, 2, 0, 3);
+         give(x1);
+ 
+         let row = FW * C3;
++        // A stream supplies exactly three future planes via its 13-frame input overlap.
++        // Consume them only as right context. The next block starts three planes back.
++        let tc = if let Some(previous) = previous {
++            rows[..3 * row].copy_from_slice(previous);
++            previous.copy_from_slice(&rows[(tc - 3) * row..tc * row]);
++            tc - 3
++        } else {
++            tc
++        };
+         let tb = (128 / FW).max(1);
+         let mut z = zeros(tc * row);
+         let work = tc * FW * (2 * C3 * self.pw1.n() + 49 * C3);
+@@ -433,7 +460,7 @@
+         })
+     }
+ 
+-    fn forward(&self, x: &[f32], t: usize) -> Vec<f32> {
++    fn forward(&self, x: &[f32], t: usize, state: &mut LayerHistory, draft: bool) -> Vec<f32> {
+         let d = self.dim;
+         let k = self.kernel;
+         let left_pad = k - 1;
+@@ -446,11 +473,13 @@
+         give(xs);
+ 
+         // Split (x_part, y_gate) and vectorize sigmoid on y_gate
+-        let mut x_part = any(t * d);
++        let prior = state.tail.len() / d;
++        let mut x_part = any((prior + t) * d);
++        x_part[..prior * d].copy_from_slice(&state.tail);
+         let mut y_gate = any(t * d);
+         for i in 0..t {
+             let src = &xy[i * 2 * d..(i + 1) * 2 * d];
+-            x_part[i * d..(i + 1) * d].copy_from_slice(&src[..d]);
++            x_part[(prior + i) * d..(prior + i + 1) * d].copy_from_slice(&src[..d]);
+             y_gate[i * d..(i + 1) * d].copy_from_slice(&src[d..2 * d]);
+         }
+         give(xy);
+@@ -458,21 +487,22 @@
+ 
+         // Causal depthwise conv1d + causal weighted mean, then multiply by y_gate
+         let mut h = any(t * d);
+-        let mut cumsum = vec![0.0f32; d];
++        state.conv_sum.resize(d, 0.0);
++        let cumsum = &mut state.conv_sum;
+         for i in 0..t {
+-            let cur = &x_part[i * d..(i + 1) * d];
++            let pos = prior + i;
++            let cur = &x_part[pos * d..(pos + 1) * d];
+             for c in 0..d {
+                 cumsum[c] += cur[c];
+             }
+-            let inv_n = 1.0 / (i + 1) as f32;
++            let inv_n = 1.0 / (state.seen + i + 1) as f32;
+             let dst = &mut h[i * d..(i + 1) * d];
+-            // tap j in 0..k reads time (i + j - left_pad); valid when i + j >= left_pad
+-            let j0 = left_pad.saturating_sub(i);
++            let j0 = left_pad.saturating_sub(pos);
+             taps(
+                 dst,
+                 None,
+                 (j0..k).map(|j| {
+-                    let ti = i + j - left_pad;
++                    let ti = pos + j - left_pad;
+                     (&self.dw_w[j * d..(j + 1) * d], &x_part[ti * d..(ti + 1) * d])
+                 }),
+             );
+@@ -480,6 +510,10 @@
+             for c in 0..d {
+                 dst[c] = (dst[c] + cumsum[c] * inv_n * self.wm_w[c]) * yg[c];
+             }
++        }
++        if draft {
++            state.tail.clear();
++            state.tail.extend_from_slice(&x_part[(prior + t).saturating_sub(left_pad) * d..]);
+         }
+         give(x_part);
+         give(y_gate);
+@@ -527,15 +561,17 @@
+         x_vg: &[f32],
+         t: usize,
+         dim: usize,
+-        basis_p: &Packed, // packed (2*t - 1) x (2*NUM_FREQS)
++        basis_p: &Packed,
+         chunk_s: usize, // 0 = full context, >0 = chunk size at this stack's rate
+         left_chunks: usize,
++        state: &mut LayerHistory,
++        draft: bool,
+     ) -> Vec<f32> {
+         let (h, qd, pd, vd) = (self.heads, self.qd, self.pd, self.vd);
+         let qdim = h * qd;
+         let vdim = h * vd;
+         let qkp_dim = 2 * qdim + h * pd;
+-        let n_lags = 2 * t - 1;
++        let n_lags = basis_p.n;
+ 
+         let mut xq = copy(x_qkp);
+         self.in_norm.apply(&mut xq, dim);
+@@ -566,23 +602,49 @@
+ 
+         // Causal weighted mean over gated v_all
+         let mut wm = any(t * vdim);
+-        let mut cumsum = vec![0.0f32; vdim];
++        state.attn_sum.resize(vdim, 0.0);
++        let cumsum = &mut state.attn_sum;
+         for i in 0..t {
+             let vrow = &v_all[i * vdim..(i + 1) * vdim];
+             let wrow = &mut wm[i * vdim..(i + 1) * vdim];
+-            let inv_n = 1.0 / (i + 1) as f32;
++            let inv_n = 1.0 / (state.seen + i + 1) as f32;
+             for c in 0..vdim {
+                 cumsum[c] += vrow[c];
+                 wrow[c] = cumsum[c] * inv_n * self.wm_w[c];
+             }
+         }
+ 
++        // One complete group of queries attends the current and previous groups.
++        // Only keys and gated values survive. All means above retain the entire prefix.
++        let (keys, stride, key0, values) = if draft {
++            if state.keys.is_empty() {
++                let rows = t * (left_chunks + 1);
++                state.keys.reserve_exact(rows * qdim);
++                state.values.reserve_exact(rows * vdim);
++            }
++            let trim = (state.keys.len() / qdim).saturating_sub(t * left_chunks);
++            state.keys.drain(..trim * qdim);
++            state.values.drain(..trim * vdim);
++            for row in qkp.chunks_exact(qkp_dim) {
++                state.keys.extend_from_slice(&row[qdim..2 * qdim]);
++            }
++            state.values.extend_from_slice(&v_all);
++            (&state.keys, qdim, 0, &state.values)
++        } else {
++            (&qkp, qkp_dim, qdim, &v_all)
++        };
++        let tk = values.len() / vdim;
++        debug_assert_eq!(n_lags, 2 * tk - 1);
++
+         // Per-head Q, K*scale, P, V -> attention -> out_v (t x vdim)
+         let k_scale = 1.0 / (qd as f32).sqrt();
+         let mut out_v = any(t * vdim);
+ 
++        // A short softmax may use different scalar tails than a full causal pass.
++        // Match the SIMD lanes of each absolute key index even after eviction.
++        let offset = (state.seen + t - tk) % 16;
+         let mut head_outs = any(h * t * vd);
+-        crate::par::chunks_mut(&mut head_outs, t * vd, h * t * t * (qd + vd), |hi, out_h| {
++        crate::par::chunks_mut(&mut head_outs, t * vd, h * t * tk * (qd + vd), |hi, out_h| {
+             let mut qh = any(t * qd);
+             let mut ph = any(t * pd);
+             for i in 0..t {
+@@ -595,39 +657,51 @@
+                 ph[i * pd..(i + 1) * pd].copy_from_slice(&row[2 * qdim + hi * pd..2 * qdim + (hi + 1) * pd]);
+             }
+ 
+-            // scores = (qh * k_scale) @ kh^T: (t x t)
+-            let mut scores = gemm_attn_qk(&qh, t, &qkp, t, qd, qkp_dim, qdim + hi * qd);
++            let mut scores = gemm_attn_qk(&qh, t, keys, tk, qd, stride, key0 + hi * qd);
+ 
+             // pos_all = ph @ rwb_h: ph is (t x pd), rwb_h is (pd x n_lags)
+             let rwb_h = &rwb[hi * pd * n_lags..(hi + 1) * pd * n_lags];
+             let rwb_p = Packed::from_cols(rwb_h, pd, n_lags);
+             let pos_all = gemm(&ph, t, &rwb_p, None);
+ 
++            let mut padded = if draft && (offset != 0 || tk % 16 != 0) {
++                vec![-1000.0; (offset + tk).next_multiple_of(16)]
++            } else {
++                Vec::new()
++            };
+             // Add strided pos_scores, apply chunk mask if streaming, softmax each row
+             for i in 0..t {
+-                let srow = &mut scores[i * t..(i + 1) * t];
+-                let prow = &pos_all[i * n_lags + (t - 1 - i)..i * n_lags + (t - 1 - i) + t];
+-                let (lo_j, hi_j) = if chunk_s > 0 {
++                let srow = &mut scores[i * tk..(i + 1) * tk];
++                // Lag for key zero is -(tk - t + i). The center of the table is tk - 1.
++                let start = i * n_lags + t - 1 - i;
++                let prow = &pos_all[start..start + tk];
++                let (lo_j, hi_j) = if chunk_s > 0 && !draft {
+                     let tc = i / chunk_s;
+                     let lo_c = tc.saturating_sub(left_chunks);
+                     (lo_c * chunk_s, ((tc + 1) * chunk_s).min(t))
+                 } else {
+-                    (0, t)
++                    (0, tk)
+                 };
+-                if lo_j == 0 && hi_j == t {
+-                    for j in 0..t {
++                if lo_j == 0 && hi_j == tk {
++                    for j in 0..tk {
+                         srow[j] += prow[j];
+                     }
+                 } else {
+-                    for j in 0..t {
++                    for j in 0..tk {
+                         srow[j] = if j < lo_j || j >= hi_j { -1000.0 } else { srow[j] + prow[j] };
+                     }
+                 }
+-                crate::kernels::softmax_inplace(srow);
+-            }
+-
+-            // out_h = scores (t x t) @ vh (t x vd)
+-            let oh = gemm_attn_wv(&scores, t, t, &v_all, vd, vdim, hi * vd);
++                if padded.is_empty() {
++                    crate::kernels::softmax_inplace(srow);
++                } else {
++                    padded.fill(-1000.0);
++                    padded[offset..offset + tk].copy_from_slice(srow);
++                    crate::kernels::softmax_inplace(&mut padded);
++                    srow.copy_from_slice(&padded[offset..offset + tk]);
++                }
++            }
++
++            let oh = gemm_attn_wv(&scores, t, tk, values, vd, vdim, hi * vd);
+             out_h.copy_from_slice(&oh);
+             give(oh);
+ 
+@@ -674,7 +748,11 @@
+         basis_p: &Packed,
+         chunk_s: usize,
+         left_chunks: usize,
++        history: Option<&mut LayerHistory>,
+     ) {
++        let draft = history.is_some();
++        let mut temporary = LayerHistory::default();
++        let state = history.unwrap_or(&mut temporary);
+         let src_orig = copy(src);
+ 
+         // ff1
+@@ -683,13 +761,13 @@
+         give(f1);
+ 
+         // self_attn(src_pre_ff1 = src_orig, src)
+-        let sa = self.attn.forward(&src_orig, src, t, dim, basis_p, chunk_s, left_chunks);
++        let sa = self.attn.forward(&src_orig, src, t, dim, basis_p, chunk_s, left_chunks, state, draft);
+         add(src, &sa);
+         give(sa);
+ 
+         // optional conv + ff2
+         if let Some(conv) = &self.conv {
+-            let cv = conv.forward(src, t);
++            let cv = conv.forward(src, t, state, draft);
+             add(src, &cv);
+             give(cv);
+             if let Some(ff2) = &self.ff2 {
+@@ -705,7 +783,8 @@
+         }
+         give(src_orig);
+ 
+-        self.norm.apply(src, dim);
++        self.norm.apply(src, dim, state);
++        state.seen += t;
+         for v in src.iter_mut() {
+             *v = v.clamp(-5.0, 5.0);
+         }
+@@ -723,7 +802,10 @@
+ }
+ 
+ impl ZapStack {
+-    fn forward(&self, x_full: &mut [f32], t_pad: usize, d0: usize, chunk_size: usize, left_chunks: usize) {
++    fn forward(
++        &self, x_full: &mut [f32], t_pad: usize, d0: usize, chunk_size: usize, left_chunks: usize,
++        mut history: Option<&mut [LayerHistory]>,
++    ) {
+         let t = t_pad / self.ds;
+         let full_dim = d0 * self.ds;
+         let dim = self.dim;
+@@ -739,10 +821,12 @@
+             src[i] *= isc;
+         }
+ 
+-        let basis = cached_basis(t);
+-        let basis_p = Packed::from_rows(&basis, 2 * t - 1, 2 * NUM_FREQS);
++        let tk = t + history.as_ref().map_or(0, |layers| layers[0].seen.min(t * left_chunks));
++        let basis = cached_basis(tk);
++        let basis_p = Packed::from_rows(&basis, 2 * tk - 1, 2 * NUM_FREQS);
+         for (l, layer) in self.layers.iter().enumerate() {
+-            layer.forward(&mut src, t, dim, &basis_p, chunk_s, left_chunks);
++            let state = history.as_deref_mut().map(|layers| &mut layers[l]);
++            layer.forward(&mut src, t, dim, &basis_p, chunk_s, left_chunks, state);
+             let rl = self.residual_scales[l + 1];
+             for (b, &s) in bypass.iter_mut().zip(&src) {
+                 *b += rl * s;
+@@ -855,13 +939,37 @@
+         Ok(Self { embed, stacks, out_norm, d0, enc_dim, ds_max, out_ds })
+     }
+ 
++    /// Encode a complete causal group. The next group receives cached K/V, convolution
++    /// context and running statistics. Fall back if a stack crosses a group boundary.
++    pub(crate) fn draft_chunk(
++        &self, feats: &[f32], lang: &[f32], chunk: usize, left: usize,
++        previous: &mut [f32], state: &mut History,
++    ) -> Option<Vec<f32>> {
++        if chunk % self.out_ds != 0 || self.stacks.iter().any(|st| chunk % st.ds != 0) {
++            return None;
++        }
++        if state.stacks.is_empty() {
++            state.stacks = self.stacks.iter().map(|st| {
++                st.layers.iter().map(|_| LayerHistory::default()).collect()
++            }).collect();
++        }
++        let (mut e, tc) = self.embed.forward(feats, 2 * chunk + 13, Some(previous));
++        debug_assert_eq!(tc, chunk);
++        e.chunks_exact_mut(self.d0).for_each(|r| add(r, lang));
++        for (st, layers) in self.stacks.iter().zip(&mut state.stacks) {
++            st.forward(&mut e, chunk, self.d0, chunk, left / chunk, Some(layers));
++        }
++        self.out_norm.apply(&mut e, self.enc_dim);
++        Some(e)
++    }
++
+     /// Encode fbank features `(t x 80)` -> `(t_out x enc_dim)`.
+     /// `chunk_size == 0` runs full-context; `chunk_size > 0` runs causal chunked streaming with `left_frames`.
+     pub fn encode(&self, feats: &[f32], t: usize, lang_vec: &[f32], chunk_size: usize, left_frames: usize) -> (Vec<f32>, usize) {
+         if t < 7 || feats.len() < t * 80 || lang_vec.len() != self.d0 {
+             return (Vec::new(), 0);
+         }
+-        let (mut e, tc) = self.embed.forward(feats, t);
++        let (mut e, tc) = self.embed.forward(feats, t, None);
+         if tc == 0 {
+             return (Vec::new(), 0);
+         }
+@@ -880,7 +988,7 @@
+ 
+         let left_chunks = if chunk_size > 0 { left_frames / chunk_size } else { 0 };
+         for st in &self.stacks {
+-            st.forward(&mut e, t_pad, d0, chunk_size, left_chunks);
++            st.forward(&mut e, t_pad, d0, chunk_size, left_chunks, None);
+         }
+ 
+         // Output downsample_by(out_ds) + truncate to ceil(tc / out_ds) + out_norm
+@@ -891,3 +999,18 @@
+         (e, t_out)
+     }
+ }
++
++#[cfg(test)]
++#[test]
++fn draft_statistics_continue_at_boundaries() {
++    let norm = CausalSeqNorm { scale: 1.2, offset: 0.3, ballast_frames: 8.0, ballast_sum: 5.0 };
++    let mut all: Vec<_> = (1..=64).map(|x| (x % 9) as f32 - 4.0).collect();
++    let mut parts = all.clone();
++    norm.apply(&mut all, 4, &mut LayerHistory::default());
++    let mut state = LayerHistory::default();
++    for part in parts.chunks_mut(12) {
++        norm.apply(part, 4, &mut state);
++        state.seen += part.len() / 4;
++    }
++    assert_eq!(all, parts);
++}

@@ -1,0 +1,90 @@
+{
+  "purpose": "Post-hoc diagnosis of Latin-script errors. No model or parameter change.",
+  "method": "Regenerate up to 64 options with 32 beams for each fixed mode. Verify the first pass and chosen transcript against the original. Options can repeat. The two oracle metrics use references, choose one entire option per clip, and need not choose the same option. They cannot be used at inference.",
+  "plan_sha256": "7e5ab9159abff9fccb9074c7a08e4b4287abaff05c2510637dc732feb3414501",
+  "podcast_results_sha256": "fd8fc64b9c67244f8c95ffd408461b2ff79c143d6216852614aee8480caa251c",
+  "script_sha256": "984d05aefb10c211f2be9d7166ec6253bf983ed731b15b7736701cef0ee028b6",
+  "dataset": {
+    "revision": "740e25277698d71ca5688bd3152910efc712da24",
+    "pilot": false,
+    "files": 10214,
+    "shows": 3,
+    "episodes": 25,
+    "audio_s": 43862.172,
+    "extra_ms": {
+      "100": 10212,
+      "50": 2
+    },
+    "listed_s": 42840.872,
+    "duplicate_pcm_extra": 0,
+    "duplicate_pcm_groups": 0,
+    "validation_episodes_in_test": 13,
+    "manifest_sha256": "f616308ae1fd077c17db453d42d30b33823a7480eae2d24ff0de252dccc40c50",
+    "audio_sha256": "54aedb884253488d0500ea06f5c1c9374b8ae86b60721d133006db04fce77e98",
+    "fingerprints_sha256": "74c3ed6b8fbd9982ba5b46c6729f12f4b41f6052af42522207f18e294bc89384"
+  },
+  "systems": {
+    "interview": {
+      "clips": 10214,
+      "options": 653696,
+      "words": 142127,
+      "latin_words": 46800,
+      "clips_with_latin_option": 21,
+      "selected_matches": 0,
+      "most_matches": 1,
+      "selected_errors": 86553,
+      "fewest_errors": 77523,
+      "best_possible_wer": 54.544878875934906,
+      "best_possible_latin_recall": 2.1367521367521368e-05,
+      "predictions_file_sha256": "43e929a053e6c89157edc69aa16e811f1afafa1491f2f13bfc56695595b524c5",
+      "output_sha256": "3200de1ff911f7e14e9d0b9453937c9c3ab1554df027b94c4e0fc34ad3698752",
+      "artifacts": {
+        "model": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+        "binary": "38e958ab4c3991d7616e50800fc10df0e54f3b0d887c7372d68430d66506f2cb",
+        "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+        "config.json": "0f9443259dffe076d592efcbc17e16bdf43fcaecaaec5bc66182addcf1deb669",
+        "lm.onnx": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf",
+        "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707"
+      },
+      "pilot_sha256": "ce9619c6814c478ae12b76853308aff80a2a55f344097d0d012503f8137e593c",
+      "full_sha256": "77ac9d32b2fea6953d0dba286edaf7210fb74d07781ec0165b7cf97d4c597f4b"
+    },
+    "rescore": {
+      "clips": 10214,
+      "options": 653696,
+      "words": 142127,
+      "latin_words": 46800,
+      "clips_with_latin_option": 29,
+      "selected_matches": 0,
+      "most_matches": 2,
+      "selected_errors": 86314,
+      "fewest_errors": 76655,
+      "best_possible_wer": 53.934157478874525,
+      "best_possible_latin_recall": 4.2735042735042735e-05,
+      "predictions_file_sha256": "98d0a0501e7e0253f1be1dbc6b8037603ea9ff42ee8301f5ecec86f936203ab9",
+      "output_sha256": "81cb255da215550532da47a4c8f02820e120989ee8cd7140dd04512303dde969",
+      "artifacts": {
+        "model": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+        "binary": "38e958ab4c3991d7616e50800fc10df0e54f3b0d887c7372d68430d66506f2cb",
+        "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+        "config.json": "5d68b5e7116c8ba6c1af4e51b45cd2047f5f2775b8b5e8dfbc7e55f08393ac00",
+        "lm.onnx": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+        "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+        "trigram.bin": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef"
+      },
+      "pilot_sha256": "1f58ecaeaa58105a5465267c88a15d2b2ca40295d6d6ec093e3ac37a4423cbb5",
+      "full_sha256": "3452766ffa07feefd9419d107ae628a370983de45c252e7d677beee0136e4807"
+    }
+  },
+  "vocabulary": {
+    "script_sha256": "8bb127a47be88dea6ca4ad873cfb97d1e042665e7709051185ae9df03e2c8555",
+    "model_sha256": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+    "ascii_lowercase_letters": 26,
+    "individual_latin_letters": 28,
+    "longer_pieces_with_latin_letters": 0,
+    "reference_occurrences": 46800,
+    "distinct_spellings": 5438,
+    "ascii_only_alphabetic": 46744,
+    "spellable_letter_by_letter": 46781
+  }
+}

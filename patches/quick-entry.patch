@@ -1,0 +1,102 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -9,7 +9,7 @@
+ use std::time::Instant;
+ use tinyasr::{Models, SAMPLE_RATE, Transcription};
+ 
+-type Result<T> = std::result::Result<T, Box<dyn Error>>;
++pub(crate) type Result<T> = std::result::Result<T, Box<dyn Error>>;
+ 
+ fn check_audio(rate: u32, channels: u32) -> Result<()> {
+     if rate != SAMPLE_RATE || channels != 1 {
+@@ -18,7 +18,7 @@
+     Ok(())
+ }
+ 
+-fn read_audio(path: &Path) -> Result<Vec<f32>> {
++pub(crate) fn read_audio(path: &Path) -> Result<Vec<f32>> {
+     let ext = path
+         .extension()
+         .and_then(|s| s.to_str())
+--- /dev/null
++++ b/src/bin/quick.rs
+@@ -0,0 +1,79 @@
++//! File-only Nepali transcription for prepared local weights and 16 kHz mono audio.
++use nbest::Result;
++use std::env;
++use std::io::{self, Write};
++use std::path::Path;
++use std::time::Instant;
++
++use tinyasr::{Models, SAMPLE_RATE, Transcription};
++
++// Reuse the pinned runner's WAV and FLAC readers in this separate Cargo target.
++#[path = "../main.rs"]
++#[allow(dead_code)]
++mod nbest;
++
++const HELP: &str = "usage: quick [--json] RECORDING.wav [RECORDING.flac ...]\n\
++    Run from the repository root after scripts/prepare_fast.py. Use 16 kHz mono audio.";
++
++fn main() -> Result<()> {
++    let mut files = env::args_os().skip(1).peekable();
++    if files
++        .peek()
++        .is_some_and(|arg| arg == "--help" || arg == "-h")
++    {
++        println!("{HELP}");
++        return Ok(());
++    }
++    let json = files.next_if(|arg| arg == "--json").is_some();
++    if files.peek().is_none() {
++        return Err(HELP.into());
++    }
++    let mut models = Models::load_file(
++        "models/khuskhus-ready/model.tzf",
++        "upstream/tinyasr/models/silero_vad.onnx",
++    )?;
++    models.set_threads(4);
++    let mut out = io::stdout().lock();
++    for file in files {
++        let path = Path::new(&file);
++        let pcm = nbest::read_audio(path).map_err(|e| format!("{}: {e}", path.display()))?;
++        let seconds = pcm.len() as f64 / SAMPLE_RATE as f64;
++        let start = Instant::now();
++        let mut tr = Transcription::new(&models, "ne", 4)?;
++        tr.push(&pcm);
++        drop(pcm);
++        tr.finish();
++        let mut text = String::new();
++        let mut words = Vec::new();
++        for word in tr.flatten() {
++            let t = word.text.trim();
++            if t.is_empty() {
++                continue;
++            }
++            if !text.is_empty() && !word.join {
++                text.push(' ');
++            }
++            text.push_str(t);
++            if json {
++                words.push(format!(
++                    r#"{{"t":{},"s":{:.3},"e":{:.3}}}"#,
++                    serde_json::to_string(t)?,
++                    word.start,
++                    word.end
++                ));
++            }
++        }
++        if json {
++            writeln!(
++                out,
++                r#"{{"text":{},"elapsed_s":{:.6},"audio_s":{seconds:.4},"words":[{}]}}"#,
++                serde_json::to_string(&text)?,
++                start.elapsed().as_secs_f64(),
++                words.join(",")
++            )?;
++        } else {
++            writeln!(out, "{text}")?;
++        }
++    }
++    Ok(())
++}

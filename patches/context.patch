@@ -1,0 +1,37 @@
+--- a/mwer.py
++++ b/mwer.py
+@@ -229,6 +229,7 @@
+     parser.add_argument("--reference-only", action="store_true")
+     parser.add_argument("--frozen-encoder", action="store_true")
+     parser.add_argument("--steps", type=int)
++    parser.add_argument("--context", choices=("stream", "full", "both"), required=True)
+     args = parser.parse_args()
+     if args.prepare:
+         prepare(Path("data/risk"))
+@@ -266,9 +267,15 @@
+     m.load_state_dict(orig["model"])
+     del orig
+     m.eval()
+-    m.encoder.chunk_size = [16]
+-    m.encoder.left_context_frames = [128]
+-    # Keep the inference chunk geometry and disable dropout for competing hypotheses.
++    assert m.encoder.causal
++    setup = {"stream": [(16,128)], "full": [(-1,-1)], "both": [(16,128), (-1,-1)]}[args.context]
++    m.encoder.chunk_size = [c for c, _ in setup]
++    m.encoder.left_context_frames = [l for _, l in setup]
++    m.encoder._sync_chunk_step = 0
++    effective = [m.encoder.get_chunk_info() for _ in range(4)]
++    print("effective chunks and left chunks", effective, flush=True)
++    assert effective == [(c, l//c if c > 0 else -1) for c,l in setup]*(4//len(setup))
++    m.encoder._sync_chunk_step = 0
+     for name, param in m.named_parameters():
+         if name.startswith("simple_") or (args.frozen_encoder and name.startswith(("encoder.", "encoder_embed."))):
+             param.requires_grad_(False)
+@@ -295,6 +302,7 @@
+                   "elapsed", round(time.monotonic() - start, 1), "peak", torch.cuda.max_memory_reserved()/2**30, flush=True)
+         if step != len(dl) and step % 800 == 0:
+             save_clean_state(m, args.out / f"checkpoint-{step}.pt", step, token_hash)
++    assert m.encoder._sync_chunk_step == len(dl)
+     save_clean_state(m, args.out / "final.pt", len(dl), token_hash)
+ 
+ 

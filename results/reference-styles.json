@@ -1,0 +1,553 @@
+{
+  "dataset": "ailabpvtltd/nepali-english-codemix-asr-test-outputs",
+  "revision": "04c18168d1ebd9daabc3af04fe3db091fccf0d6d",
+  "parquet_sha256": "c5be816f24c1abe87dabd9ce977cbb30613b275ec66b00406ebad6b04641e942",
+  "pilot": false,
+  "manifest_sha256": "a2f47419d9fbf1f5ffaf984b0c2324467b4879f1459b838898ac5de0534640b6",
+  "predictions_sha256": {
+    "khuskhus": "dd39bf0c85169629975f7ad01d356a3632608b3824fb24b88cfcc6ea72dc2157",
+    "khuskhus-lm": "fbfacafd724b9790ba7e965c7b0cfac849cbb0c0b9a574920c69d1a0b3b8cede",
+    "khuskhus-accuracy": "6a921f0eb774a7df3e5c99fc9725b85f72cec42629cc7b064ff24b033d096c7d",
+    "khuskhus-selector-v1": "f75595a002e5caf777d7061303b771fb84eecc4ba9cfb1a0bedcfdbbb884b58e",
+    "khuskhus-spoken": "c088b6b7e9236e061155bb1d907198bb71a2e4c3eb71c16018f551b0c2e38879"
+  },
+  "filenames_sha256": "23aba9988f8eefdb631773ed2737928ade067f247a981eabe5d5eb0104d336a1",
+  "audio": "Exact after scaling the public float samples by 32767 and truncating to signed PCM16.",
+  "clips": 586,
+  "prompts": 275,
+  "samples": 103807680,
+  "full_test_without_decimal_digits": 588,
+  "unmatched_digit_free_prompts": 1,
+  "ordinary_different_raw": 96,
+  "ordinary_different_normalized": 3,
+  "ordinary_spacing_only": 3,
+  "changed_by_rewrite": 390,
+  "publisher_control_order": [
+    "ordinary",
+    "rewritten"
+  ],
+  "publisher_controls": {
+    "sravaani_zeroshot": {
+      "published": [
+        22.6,
+        30.0
+      ],
+      "from_supplied_strings": [
+        22.601380092636354,
+        30.010993037742764
+      ]
+    },
+    "sravaani_finetuned_6ep": {
+      "published": [
+        31.1,
+        23.4
+      ],
+      "from_supplied_strings": [
+        31.08989507514888,
+        23.424331256870648
+      ]
+    },
+    "sravaani_finetuned_12ep": {
+      "published": [
+        31.4,
+        24.0
+      ],
+      "from_supplied_strings": [
+        31.43019188959259,
+        24.019787467936972
+      ]
+    },
+    "whisper_zeroshot": {
+      "published": [
+        88.4,
+        87.9
+      ],
+      "from_supplied_strings": [
+        88.36373948388317,
+        87.91681934774643
+      ]
+    },
+    "whisper_finetuned": {
+      "published": [
+        36.9,
+        29.0
+      ],
+      "from_supplied_strings": [
+        36.90329898856225,
+        29.0216196408941
+      ]
+    },
+    "indicconformer_zeroshot": {
+      "published": [
+        22.2,
+        29.1
+      ],
+      "from_supplied_strings": [
+        22.24217789961244,
+        29.140710883107364
+      ]
+    },
+    "indicconformer_finetuned": {
+      "published": [
+        32.2,
+        26.4
+      ],
+      "from_supplied_strings": [
+        32.20531241138104,
+        26.410773176987906
+      ]
+    }
+  },
+  "project_normalization": {
+    "project": {
+      "results": {
+        "khuskhus": {
+          "wer": 23.086373086373086,
+          "cer": 7.351713796664356,
+          "word_errors": 2443,
+          "words": 10582,
+          "character_errors": 5197,
+          "characters": 70691,
+          "empty": 0
+        },
+        "khuskhus-lm": {
+          "wer": 20.175770175770175,
+          "cer": 6.877820373173388,
+          "word_errors": 2135,
+          "words": 10582,
+          "character_errors": 4862,
+          "characters": 70691,
+          "empty": 0
+        },
+        "khuskhus-accuracy": {
+          "wer": 17.274617274617274,
+          "cer": 5.236875981383768,
+          "word_errors": 1828,
+          "words": 10582,
+          "character_errors": 3702,
+          "characters": 70691,
+          "empty": 0
+        },
+        "khuskhus-selector-v1": {
+          "wer": 16.83046683046683,
+          "cer": 5.113805151999547,
+          "word_errors": 1781,
+          "words": 10582,
+          "character_errors": 3615,
+          "characters": 70691,
+          "empty": 0
+        },
+        "khuskhus-spoken": {
+          "wer": 21.933471933471935,
+          "cer": 7.248447468560355,
+          "word_errors": 2321,
+          "words": 10582,
+          "character_errors": 5124,
+          "characters": 70691,
+          "empty": 0
+        },
+        "sravaani_zeroshot": {
+          "wer": 22.623322623322622,
+          "cer": 6.7589933654920715,
+          "word_errors": 2394,
+          "words": 10582,
+          "character_errors": 4778,
+          "characters": 70691,
+          "empty": 0
+        },
+        "sravaani_finetuned_6ep": {
+          "wer": 31.10943110943111,
+          "cer": 15.563508791783962,
+          "word_errors": 3292,
+          "words": 10582,
+          "character_errors": 11002,
+          "characters": 70691,
+          "empty": 0
+        },
+        "sravaani_finetuned_12ep": {
+          "wer": 31.44018144018144,
+          "cer": 15.43053571175963,
+          "word_errors": 3327,
+          "words": 10582,
+          "character_errors": 10908,
+          "characters": 70691,
+          "empty": 0
+        },
+        "whisper_zeroshot": {
+          "wer": 88.31978831978832,
+          "cer": 27.939907484686877,
+          "word_errors": 9346,
+          "words": 10582,
+          "character_errors": 19751,
+          "characters": 70691,
+          "empty": 0
+        },
+        "whisper_finetuned": {
+          "wer": 36.91173691173691,
+          "cer": 16.78572944222037,
+          "word_errors": 3906,
+          "words": 10582,
+          "character_errors": 11866,
+          "characters": 70691,
+          "empty": 0
+        },
+        "indicconformer_zeroshot": {
+          "wer": 22.273672273672275,
+          "cer": 6.763237187194975,
+          "word_errors": 2357,
+          "words": 10582,
+          "character_errors": 4781,
+          "characters": 70691,
+          "empty": 0
+        },
+        "indicconformer_finetuned": {
+          "wer": 32.1961821961822,
+          "cer": 16.28071465957477,
+          "word_errors": 3407,
+          "words": 10582,
+          "character_errors": 11509,
+          "characters": 70691,
+          "empty": 0
+        }
+      },
+      "paired_by_prompt": {
+        "khuskhus-selector-v1_minus_khuskhus-accuracy": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -0.44415044415044413,
+          "ci95_pp": [
+            -0.7250335085936972,
+            -0.1815181576778576
+          ]
+        },
+        "khuskhus-selector-v1_minus_sravaani_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -5.792855792855793,
+          "ci95_pp": [
+            -6.875984562410246,
+            -4.71625207808708
+          ]
+        },
+        "khuskhus-selector-v1_minus_indicconformer_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -5.443205443205443,
+          "ci95_pp": [
+            -6.4416538277428534,
+            -4.446810583766173
+          ]
+        },
+        "khuskhus-lm_minus_khuskhus": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -2.9106029106029108,
+          "ci95_pp": [
+            -3.4794594784674415,
+            -2.359727518123759
+          ]
+        }
+      }
+    },
+    "ordinary": {
+      "results": {
+        "khuskhus": {
+          "wer": 23.064561867851403,
+          "cer": 7.350611136260752,
+          "word_errors": 2440,
+          "words": 10579,
+          "character_errors": 5196,
+          "characters": 70688,
+          "empty": 0
+        },
+        "khuskhus-lm": {
+          "wer": 20.15313356649967,
+          "cer": 6.8766976007243095,
+          "word_errors": 2132,
+          "words": 10579,
+          "character_errors": 4861,
+          "characters": 70688,
+          "empty": 0
+        },
+        "khuskhus-accuracy": {
+          "wer": 17.241705265147935,
+          "cer": 5.235683567224989,
+          "word_errors": 1824,
+          "words": 10579,
+          "character_errors": 3701,
+          "characters": 70688,
+          "empty": 0
+        },
+        "khuskhus-selector-v1": {
+          "wer": 16.79742886851309,
+          "cer": 5.11260751471254,
+          "word_errors": 1777,
+          "words": 10579,
+          "character_errors": 3614,
+          "characters": 70688,
+          "empty": 0
+        },
+        "khuskhus-spoken": {
+          "wer": 21.911333774458832,
+          "cer": 7.247340425531915,
+          "word_errors": 2318,
+          "words": 10579,
+          "character_errors": 5123,
+          "characters": 70688,
+          "empty": 0
+        },
+        "sravaani_zeroshot": {
+          "wer": 22.601380092636354,
+          "cer": 6.7592802172928925,
+          "word_errors": 2391,
+          "words": 10579,
+          "character_errors": 4778,
+          "characters": 70688,
+          "empty": 0
+        },
+        "sravaani_finetuned_6ep": {
+          "wer": 31.08989507514888,
+          "cer": 15.562754640108647,
+          "word_errors": 3289,
+          "words": 10579,
+          "character_errors": 11001,
+          "characters": 70688,
+          "empty": 0
+        },
+        "sravaani_finetuned_12ep": {
+          "wer": 31.43019188959259,
+          "cer": 15.429775916704392,
+          "word_errors": 3325,
+          "words": 10579,
+          "character_errors": 10907,
+          "characters": 70688,
+          "empty": 0
+        },
+        "whisper_zeroshot": {
+          "wer": 88.36373948388317,
+          "cer": 27.94392258940697,
+          "word_errors": 9348,
+          "words": 10579,
+          "character_errors": 19753,
+          "characters": 70688,
+          "empty": 0
+        },
+        "whisper_finetuned": {
+          "wer": 36.90329898856225,
+          "cer": 16.787856496152106,
+          "word_errors": 3904,
+          "words": 10579,
+          "character_errors": 11867,
+          "characters": 70688,
+          "empty": 0
+        },
+        "indicconformer_zeroshot": {
+          "wer": 22.24217789961244,
+          "cer": 6.762109551833409,
+          "word_errors": 2353,
+          "words": 10579,
+          "character_errors": 4780,
+          "characters": 70688,
+          "empty": 0
+        },
+        "indicconformer_finetuned": {
+          "wer": 32.20531241138104,
+          "cer": 16.27999094612947,
+          "word_errors": 3407,
+          "words": 10579,
+          "character_errors": 11508,
+          "characters": 70688,
+          "empty": 0
+        }
+      },
+      "paired_by_prompt": {
+        "khuskhus-selector-v1_minus_khuskhus-accuracy": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -0.4442763966348426,
+          "ci95_pp": [
+            -0.7251796060309156,
+            -0.1815181576778576
+          ]
+        },
+        "khuskhus-selector-v1_minus_sravaani_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -5.803951224123263,
+          "ci95_pp": [
+            -6.887201867047347,
+            -4.728974968318794
+          ]
+        },
+        "khuskhus-selector-v1_minus_indicconformer_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -5.444749031099348,
+          "ci95_pp": [
+            -6.445803624151212,
+            -4.448096156991226
+          ]
+        },
+        "khuskhus-lm_minus_khuskhus": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -2.9114283013517346,
+          "ci95_pp": [
+            -3.4803964021458524,
+            -2.35974377516532
+          ]
+        }
+      }
+    },
+    "rewritten": {
+      "results": {
+        "khuskhus": {
+          "wer": 29.49798460974716,
+          "cer": 15.160567587752054,
+          "word_errors": 3220,
+          "words": 10916,
+          "character_errors": 10759,
+          "characters": 70967,
+          "empty": 0
+        },
+        "khuskhus-lm": {
+          "wer": 26.951264199340418,
+          "cer": 14.62933476122705,
+          "word_errors": 2942,
+          "words": 10916,
+          "character_errors": 10382,
+          "characters": 70967,
+          "empty": 0
+        },
+        "khuskhus-accuracy": {
+          "wer": 25.018321729571273,
+          "cer": 13.369594318486056,
+          "word_errors": 2731,
+          "words": 10916,
+          "character_errors": 9488,
+          "characters": 70967,
+          "empty": 0
+        },
+        "khuskhus-selector-v1": {
+          "wer": 24.578600219860753,
+          "cer": 13.242774810827568,
+          "word_errors": 2683,
+          "words": 10916,
+          "character_errors": 9398,
+          "characters": 70967,
+          "empty": 0
+        },
+        "khuskhus-spoken": {
+          "wer": 28.517772077684132,
+          "cer": 15.019657023687065,
+          "word_errors": 3113,
+          "words": 10916,
+          "character_errors": 10659,
+          "characters": 70967,
+          "empty": 0
+        },
+        "sravaani_zeroshot": {
+          "wer": 30.010993037742764,
+          "cer": 14.950610847295222,
+          "word_errors": 3276,
+          "words": 10916,
+          "character_errors": 10610,
+          "characters": 70967,
+          "empty": 0
+        },
+        "sravaani_finetuned_6ep": {
+          "wer": 23.424331256870648,
+          "cer": 9.047867318612877,
+          "word_errors": 2557,
+          "words": 10916,
+          "character_errors": 6421,
+          "characters": 70967,
+          "empty": 0
+        },
+        "sravaani_finetuned_12ep": {
+          "wer": 24.019787467936972,
+          "cer": 9.255005847788409,
+          "word_errors": 2622,
+          "words": 10916,
+          "character_errors": 6568,
+          "characters": 70967,
+          "empty": 0
+        },
+        "whisper_zeroshot": {
+          "wer": 87.91681934774643,
+          "cer": 34.521679090281395,
+          "word_errors": 9597,
+          "words": 10916,
+          "character_errors": 24499,
+          "characters": 70967,
+          "empty": 0
+        },
+        "whisper_finetuned": {
+          "wer": 29.0216196408941,
+          "cer": 10.87829554581707,
+          "word_errors": 3168,
+          "words": 10916,
+          "character_errors": 7720,
+          "characters": 70967,
+          "empty": 0
+        },
+        "indicconformer_zeroshot": {
+          "wer": 29.140710883107364,
+          "cer": 14.775881747854637,
+          "word_errors": 3181,
+          "words": 10916,
+          "character_errors": 10486,
+          "characters": 70967,
+          "empty": 0
+        },
+        "indicconformer_finetuned": {
+          "wer": 26.410773176987906,
+          "cer": 11.370073414403878,
+          "word_errors": 2883,
+          "words": 10916,
+          "character_errors": 8069,
+          "characters": 70967,
+          "empty": 0
+        }
+      },
+      "paired_by_prompt": {
+        "khuskhus-selector-v1_minus_khuskhus-accuracy": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -0.43972150971051666,
+          "ci95_pp": [
+            -0.7030093487151682,
+            -0.19736517699574385
+          ]
+        },
+        "khuskhus-selector-v1_minus_sravaani_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -5.4323928178820085,
+          "ci95_pp": [
+            -6.418581158755658,
+            -4.435717802969769
+          ]
+        },
+        "khuskhus-selector-v1_minus_indicconformer_zeroshot": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -4.56211066324661,
+          "ci95_pp": [
+            -5.465205992509364,
+            -3.6519418468123095
+          ]
+        },
+        "khuskhus-lm_minus_khuskhus": {
+          "groups": 275,
+          "draws": 10000,
+          "delta_wer_pp": -2.5467204104067425,
+          "ci95_pp": [
+            -3.0737826425715062,
+            -2.031618791513346
+          ]
+        }
+      }
+    }
+  }
+}

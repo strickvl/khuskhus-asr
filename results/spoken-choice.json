@@ -1,0 +1,72 @@
+{
+  "clips": 1748,
+  "model": "spoken",
+  "fusion": false,
+  "scale": 0.2,
+  "bonus": 1,
+  "nbest_hash": "e54cc985e4a1b9d6e14cea61e177841df9c288d1091a7c654bae8c5cef28f7c3",
+  "graph_hash": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf",
+  "file": {
+    "wer": 14.265583861756962,
+    "cer": 4.4217407522143475,
+    "word_errors": 3847,
+    "words": 26967,
+    "character_errors": 6994,
+    "characters": 158173
+  },
+  "release": {
+    "wer": 15.626506470871806,
+    "cer": 5.338458523262504,
+    "word_errors": 4214,
+    "words": 26967,
+    "character_errors": 8444,
+    "characters": 158173
+  },
+  "top": {
+    "wer": 14.284125041717655,
+    "cer": 4.414154122384984,
+    "word_errors": 3852,
+    "words": 26967,
+    "character_errors": 6982,
+    "characters": 158173
+  },
+  "same_settings": {
+    "wer": 13.798346126747505,
+    "cer": 4.515309186776504,
+    "word_errors": 3721,
+    "words": 26967,
+    "character_errors": 7142,
+    "characters": 158173
+  },
+  "winner": {
+    "wer": 13.572143731227055,
+    "cer": 4.395819766964021,
+    "word_errors": 3660,
+    "words": 26967,
+    "character_errors": 6953,
+    "characters": 158173
+  },
+  "vs_file": {
+    "groups": 7,
+    "draws": 10000,
+    "delta_wer_pp": -0.6934401305299069,
+    "ci95_pp": [
+      -0.9877719548991584,
+      -0.37117415204360693
+    ]
+  },
+  "predictions": "fc734dc8c67741f755950b139cab66066b89d3ee84da4bcb3b785eda28fc2725",
+  "elapsed_s": 169.50008007703582,
+  "files": {
+    "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+    "config.json": "0f9443259dffe076d592efcbc17e16bdf43fcaecaaec5bc66182addcf1deb669",
+    "lm.onnx": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf"
+  },
+  "bytes": 9523680,
+  "code": {
+    "selector_spoken.py": "e0ab80c7964e098a15d6e32ada2c4ade393d29f897c1f9872b1775f053b1cca3",
+    "selector_spoken_rank.py": "6c4d6dd8aa6815600bae4fd5c384c94eb2e86bff3d807b6e3ee29e535fdf3082",
+    "selector_spoken_train.py": "21b8f3c249faf6eb1f5524561bf7a705d5dde0862e6a33758cade16e7fa92119"
+  },
+  "plan": "2d047e8ed094c9b877aaece31ef2a5edfee41b5b034d7dd192144b1f96b67853"
+}

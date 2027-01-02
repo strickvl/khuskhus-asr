@@ -1,0 +1,360 @@
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -1271,6 +1271,15 @@
+     }
+ }
+ 
++// Cached decoder convolutions are pure functions of a short token window.
++// Direct mapped: collisions evict an entry, but never substitute another row.
++type ConvSlot = (Vec<u32>, Vec<f32>);
++
++fn conv_slot<'a>(cache: &'a mut [ConvSlot], ids: &[u32]) -> &'a mut ConvSlot {
++    let h = ids.iter().fold(0usize, |x, &id| x.wrapping_mul(31).wrapping_add(id as usize));
++    &mut cache[h % cache.len()]
++}
++
+ /// LSTM input products (W_ih x + b) by token, for one beam-search pass (a few hundred KiB at most).
+ #[derive(Default)]
+ struct IhCache {
+@@ -1313,9 +1322,18 @@
+     ctx: u16,      // Aho-Corasick context biasing state (0 when unused)
+ }
+ 
+-// The offline decoder can consider thousands of token/duration pairs per frame.
++// Within one search, every surviving prefix gets a unique ID. Extending it
++// yields (prefix ID, nonblank token). A blank keeps the same key. By induction
++// key equality is exact sequence equality. (0, 0) denotes the empty sequence.
++type TdtKey = (usize, u32);
++#[cfg(feature = "std")]
++type TdtIndex = std::collections::HashMap<TdtKey, usize>;
++#[cfg(not(feature = "std"))]
++type TdtIndex = BTreeMap<TdtKey, usize>;
++
+ // Share a prefix's decoder buffers until a candidate survives pruning.
+ struct TdtPath {
++    key: TdtKey,
+     parent: alloc::rc::Rc<Hyp>,
+     token: Option<Token>,
+     logp: f32,
+@@ -1346,38 +1364,79 @@
+ #[derive(Default)]
+ struct TdtBucket {
+     rows: Vec<TdtPath>,
+-    // Use full token IDs for equality. Never use hash iteration order for ties.
+-    #[cfg(feature = "std")]
+-    index: std::collections::HashMap<Vec<u32>, usize>,
+-    #[cfg(not(feature = "std"))]
+-    index: BTreeMap<Vec<u32>, usize>,
++    index: TdtIndex,
++}
++
++// f32::total_cmp flips all but the sign bit of negative numbers. The same
++// operation reverses that transform, so ranking never rounds a score.
++fn tdt_order(bits: i32) -> i32 {
++    if bits < 0 { bits ^ i32::MAX } else { bits }
++}
++
++// Higher scores win. On ties, the original insertion loops keep the earlier
++// item. Its reversed position makes this order unique even for unstable sorts.
++#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
++struct TdtRank(i64);
++
++impl TdtRank {
++    fn new(score: f32, position: usize) -> Self {
++        debug_assert!(u32::try_from(position).is_ok());
++        let rank = tdt_order(score.to_bits() as i32);
++        Self(((rank as i64) << 32) | (!(position as u32) as i64))
++    }
++
++    fn position(self) -> usize {
++        !(self.0 as u32) as usize
++    }
++
++    fn score(self) -> f32 {
++        f32::from_bits(tdt_order((self.0 >> 32) as i32) as u32)
++    }
++
++    fn best(order: &mut Vec<Self>, keep: usize) {
++        if keep < order.len() {
++            order.select_nth_unstable_by(keep, |a, b| b.cmp(a));
++            order.truncate(keep);
++        }
++        order.sort_unstable_by(|a, b| b.cmp(a));
++    }
+ }
+ 
+ impl TdtBucket {
+-    fn push(&mut self, ids: &[u32], path: TdtPath) {
+-        if let Some(&j) = self.index.get(ids) {
+-            let prev = &mut self.rows[j].logp;
++    fn push(&mut self, path: TdtPath, beam: usize) {
++        // Reserve on first use, never for every future frame up front.
++        if self.rows.is_empty() {
++            let capacity = beam.min(32).pow(2) / 2;
++            self.rows.reserve(capacity);
++            #[cfg(feature = "std")]
++            self.index.reserve(capacity);
++        }
++        let j = *self.index.entry(path.key).or_insert(self.rows.len());
++        if let Some(row) = self.rows.get_mut(j) {
++            let prev = &mut row.logp;
+             let (a, b) = (prev.max(path.logp), prev.min(path.logp));
+             *prev = a + (1.0 + exp(b - a)).ln();
+         } else {
+-            self.index.insert(ids.to_vec(), self.rows.len());
+             self.rows.push(path);
+         }
+     }
+ 
+-    fn survivors(mut self, beam: usize, model: &Model, ctx: Option<&crate::context::ContextGraph>) -> Vec<Hyp> {
+-        // Preserve the original sequence of swaps, including equal scores.
++    fn survivors(mut self, beam: usize, model: &Model, ctx: Option<&crate::context::ContextGraph>) -> Vec<(Hyp, TdtKey)> {
+         let keep = beam.min(self.rows.len());
++        // Compare contiguous integer keys in f32::total_cmp order, including signed
++        // zero. Use the first maximum after each swap so ties resolve as before.
++        let mut keys: Vec<_> = self.rows.iter().map(|path| tdt_order(path.logp.to_bits() as i32)).collect();
+         for j in 0..keep {
+-            let mut best = j;
+-            for m in j + 1..self.rows.len() {
+-                if self.rows[m].logp.total_cmp(&self.rows[best].logp).is_gt() {
+-                    best = m;
+-                }
+-            }
+-            self.rows.swap(j, best);
+-        }
+-        self.rows.into_iter().take(keep).map(|p| p.into_hyp(model, ctx)).collect()
++            let tail = &keys[j..];
++            let best = *tail.iter().max().unwrap();
++            let at = j + tail.iter().position(|&x| x == best).unwrap();
++            keys.swap(j, at);
++            self.rows.swap(j, at);
++        }
++        self.rows.into_iter().take(keep).map(|p| {
++            let key = p.key;
++            (p.into_hyp(model, ctx), key)
++        }).collect()
+     }
+ }
+ 
+@@ -1946,7 +2005,7 @@
+ 
+     /// `advance` for several hypotheses at once: the LSTM, its projection and the joiner's decoder projection run as
+     /// one batch.
+-    fn advance_batch(&self, decs: &mut [&mut Decoding], ids: &[u32], ihc: &mut IhCache) {
++    fn advance_batch(&self, decs: &mut [&mut Decoding], ids: &[u32], ihc: &mut IhCache, cache: &mut [ConvSlot]) {
+         let n = decs.len();
+         if n == 0 {
+             return;
+@@ -1958,7 +2017,25 @@
+             let mut last_h1s = vec![0.0f32; n * d];
+             for (b, (dec, &id)) in decs.iter_mut().zip(ids).enumerate() {
+                 dec.ctx.push(id);
+-                self.decoder_conv2_pre(&dec.ctx, c2, &mut dws[b * d..(b + 1) * d], &mut last_h1s[b * d..(b + 1) * d]);
++                let dw = &mut dws[b * d..(b + 1) * d];
++                let tail = &mut last_h1s[b * d..(b + 1) * d];
++                if cache.is_empty() {
++                    self.decoder_conv2_pre(&dec.ctx, c2, dw, tail);
++                    continue;
++                }
++                let ids = &dec.ctx[dec.ctx.len() - self.context..];
++                let (key, saved) = conv_slot(cache, ids);
++                if key == ids {
++                    dw.copy_from_slice(&saved[..d]);
++                    tail.copy_from_slice(&saved[d..]);
++                } else {
++                    self.decoder_conv2_pre(&dec.ctx, c2, dw, tail);
++                    key.clear();
++                    key.extend_from_slice(ids);
++                    saved.clear();
++                    saved.extend_from_slice(dw);
++                    saved.extend_from_slice(tail);
++                }
+             }
+             let vg = c2.lin_in.apply(&dws, n);
+             let half = d / 2;
+@@ -2276,7 +2353,7 @@
+             pend.clear();
+             pend.extend(next.iter().filter(|h| h.pending).map(|h| h.toks.last().unwrap().id));
+             let mut decs: Vec<&mut Decoding> = next.iter_mut().filter(|h| h.pending).map(|h| { h.pending = false; &mut h.dec }).collect();
+-            self.advance_batch(&mut decs, &pend, &mut ihc);
++            self.advance_batch(&mut decs, &pend, &mut ihc, &mut []);
+             *hyps = next;
+         }
+     }
+@@ -2301,16 +2378,20 @@
+         };
+         let mut buckets: Vec<TdtBucket> = (0..t).map(|_| TdtBucket::default()).collect();
+         let mut done = TdtBucket::default();
++        let mut prefixes = TdtIndex::default();
++        // About 512 KiB at 512 channels, local to this search.
++        let mut conv = vec![ConvSlot::default(); if beam >= 16 { 128 } else { 0 }];
+         if t == 0 {
+             return Vec::new();
+         }
+         let mut lt: Vec<f32> = Vec::new();
+         let mut ld: Vec<f32> = Vec::new();
+         let mut pend: Vec<u32> = Vec::with_capacity(beam);
++        let mut order = Vec::new();
+         let mut top: Vec<(f32, usize)> = Vec::with_capacity(beam + 1);
+         let mut cand: Vec<(f32, usize, usize)> = Vec::with_capacity(beam + 1);
+         for h in self.start_beam(lang) {
+-            buckets[0].push(&[], TdtPath { logp: h.logp, parent: h.into(), token: None, forced: false });
++            buckets[0].push(TdtPath { key: (0, 0), logp: h.logp, parent: h.into(), token: None, forced: false }, beam);
+         }
+         for i in 0..t {
+             let mut queue = core::mem::take(&mut buckets[i]);
+@@ -2321,42 +2402,57 @@
+                 let mut cur = queue.survivors(beam, self, ctx);
+                 {  // decoder step for the survivors only, as one batch
+                     pend.clear();
+-                    pend.extend(cur.iter().filter(|h| h.pending).map(|h| h.toks.last().unwrap().id));
+-                    let mut decs: Vec<&mut Decoding> = cur.iter_mut().filter(|h| h.pending).map(|h| { h.pending = false; &mut h.dec }).collect();
+-                    self.advance_batch(&mut decs, &pend, &mut ihc);
++                    pend.extend(cur.iter().filter(|(h, _)| h.pending).map(|(h, _)| h.toks.last().unwrap().id));
++                    let mut decs: Vec<&mut Decoding> = cur.iter_mut().filter(|(h, _)| h.pending).map(|(h, _)| { h.pending = false; &mut h.dec }).collect();
++                    self.advance_batch(&mut decs, &pend, &mut ihc, &mut conv);
+                 }
+                 let mut stay = TdtBucket::default(); // zero-duration tokens: same frame, next round
+                 let nh = cur.len();
+-                let hrows = self.joint_rows(&ep, i, &cur.iter().map(|h| &h.dec).collect::<Vec<_>>());
++                let hrows = self.joint_rows(&ep, i, &cur.iter().map(|(h, _)| &h.dec).collect::<Vec<_>>());
+                 let lgall = out.apply(&hrows, nh);
+                 let ldall = dur.apply(&hrows, nh);
+                 let (vn, dn) = (lgall.len() / nh, ldall.len() / nh);
+-                for (hi, h) in cur.into_iter().enumerate() {
++                for (hi, (h, key)) in cur.into_iter().enumerate() {
+                     let hy = alloc::rc::Rc::new(h);
+-                    let mut key = Vec::with_capacity(hy.toks.len() + 1);
+-                    key.extend(hy.toks.iter().map(|t| t.id));
++                    let next = prefixes.len() + 1;
++                    let prefix = *prefixes.entry(key).or_insert(next);
+                     lsm_into(&lgall[hi * vn..(hi + 1) * vn], &mut lt);
+                     lsm_into(&ldall[hi * dn..(hi + 1) * dn], &mut ld);
+                     // this hypothesis' best `beam` (token, duration) pairs
+                     let kk = beam.min(lt.len());
+                     top.clear();
+-                    for (idx, &val) in lt.iter().enumerate() {
+-                        let biased = if let Some(cg) = ctx {
+-                            let id = ids[idx];
+-                            if id != 0 { val + cg.delta(hy.ctx, id) } else { val }
+-                        } else {
+-                            val
+-                        };
+-                        if top.len() < kk || biased > top.last().unwrap().0 {
+-                            let pos = top.iter().position(|&(v, _)| biased > v).unwrap_or(top.len());
+-                            top.insert(pos, (biased, idx));
+-                            if top.len() > kk {
+-                                top.pop();
++                    // Insertion is cheaper on narrow beams. Keep its partial
++                    // comparison for NaNs and the original graph-bias path.
++                    if kk >= 16 && ctx.is_none() && u32::try_from(lt.len()).is_ok()
++                        && !lt.iter().fold(false, |any, v| any | v.is_nan())
++                    {
++                        // Strict > on acoustic scores treats +0 and -0 as equal.
++                        order.clear();
++                        order.extend(lt.iter().enumerate().map(|(i, &v)| TdtRank::new(v + 0.0, i)));
++                        TdtRank::best(&mut order, kk);
++                        top.extend(order.iter().map(|rank| (lt[rank.position()], rank.position())));
++                    } else {
++                        for (idx, &val) in lt.iter().enumerate() {
++                            let biased = if let Some(cg) = ctx {
++                                let id = ids[idx];
++                                if id != 0 { val + cg.delta(hy.ctx, id) } else { val }
++                            } else {
++                                val
++                            };
++                            if top.len() < kk || biased > top.last().unwrap().0 {
++                                let pos = top.iter().position(|&(v, _)| biased > v).unwrap_or(top.len());
++                                top.insert(pos, (biased, idx));
++                                if top.len() > kk {
++                                    top.pop();
++                                }
+                             }
+                         }
+                     }
+                     cand.clear();
+-                    for &(mut biased, k) in &top {
++                    order.clear();
++                    // Bound the temporary array even for unusual duration heads.
++                    let compact = kk >= 16 && kk.saturating_mul(dn) <= 65_536;
++                    for (rank, &(mut biased, k)) in top.iter().enumerate() {
+                         if ids[k] != 0 {
+                             if let Some(bonus) = &self.token_bonus {
+                                 let mut prev = hy.toks.iter().rev().map(|t| t.id);
+@@ -2370,7 +2466,9 @@
+                                 continue;
+                             }
+                             let score = hy.logp + biased + l;
+-                            if cand.len() < beam || score.total_cmp(&cand.last().unwrap().0).is_gt() {
++                            if compact {
++                                order.push(TdtRank::new(score, rank * dn + d));
++                            } else if cand.len() < beam || score.total_cmp(&cand.last().unwrap().0).is_gt() {
+                                 let pos = cand.iter().position(|c| score.total_cmp(&c.0).is_gt()).unwrap_or(cand.len());
+                                 cand.insert(pos, (score, k, d));
+                                 if cand.len() > beam {
+@@ -2379,20 +2477,24 @@
+                             }
+                         }
+                     }
++                    if compact {
++                        TdtRank::best(&mut order, beam);
++                        cand.extend(order.iter().map(|rank| {
++                            let i = rank.position();
++                            (rank.score(), top[i / dn].1, i % dn)
++                        }));
++                    }
+                     for &(score, k, d) in &cand {
+                         let id = ids[k];
+                         let token = if id != 0 {
+-                            key.push(id);
+                             Some(Token { id, frame: i as u32, logp: lt[k] })
+                         } else {
+                             None
+                         };
+-                        let path = TdtPath { parent: hy.clone(), token, logp: score, forced: false };
++                        let key = if id == 0 { key } else { (prefix, id) };
++                        let path = TdtPath { key, parent: hy.clone(), token, logp: score, forced: false };
+                         let target = if d == 0 { &mut stay } else if i + d >= t { &mut done } else { &mut buckets[i + d] };
+-                        target.push(&key, path);
+-                        if token.is_some() {
+-                            key.pop();
+-                        }
++                        target.push(path, beam);
+                     }
+                 }
+                 queue = stay;
+@@ -2400,9 +2502,8 @@
+             // Merge the already combined zero-duration paths in insertion order.
+             for mut path in queue.rows {
+                 path.forced = true;
+-                let key: Vec<u32> = path.parent.toks.iter().chain(path.token.iter()).map(|x| x.id).collect();
+                 let target = if i + 1 >= t { &mut done } else { &mut buckets[i + 1] };
+-                target.push(&key, path);
++                target.push(path, beam);
+             }
+         }
+         done.rows.into_iter().map(|path| {
+@@ -2803,6 +2904,23 @@
+     }
+ 
+     #[test]
++    fn tdt_ranks_preserve_score_bits_and_earlier_ties() {
++        let scores = [0.0, -0.0, 0.0, -1.0, f32::INFINITY, f32::NEG_INFINITY,
++                      f32::from_bits(0xffc00001), f32::from_bits(0x7fc00001), -1.0];
++        let mut reference: Vec<_> = (0..scores.len()).collect();
++        reference.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
++        for keep in 1..=scores.len() {
++            let mut ranks: Vec<_> = scores.iter().enumerate().map(|(i, &v)| TdtRank::new(v, i)).collect();
++            TdtRank::best(&mut ranks, keep);
++            assert_eq!(ranks.len(), keep);
++            for (r, &i) in ranks.iter().zip(&reference) {
++                assert_eq!(r.position(), i);
++                assert_eq!(r.score().to_bits(), scores[i].to_bits());
++            }
++        }
++    }
++
++    #[test]
+     fn vad_thresholds_parse() {
+         assert_eq!(vad_thresholds(&map(&[])), Ok((0.5, 0.35)));
+         assert_eq!(vad_thresholds(&map(&[("vad_on", "0.10"), ("vad_off", "0.06")])), Ok((0.10, 0.06)));

@@ -1,0 +1,206 @@
+{
+  "note": "The two reading subsets overlap the same 726-clip test. The mixed-language track uses 300 lectures. Descriptive only.",
+  "units": "LTDI gives percentages. NepASR-Bench v0 gives fractions for fleurs_ne and cs_conv.",
+  "ltdi_revision": "ca96f0c835c61dd04a67e273108ac48b8217d1d9",
+  "test_tsv_sha256": "49c316f56b01887cd581f701b913545a42dcf22ca00af8cb306b9e25066cebbf",
+  "ltdi_clips": 334,
+  "fleurs_ne_inventory": "e24da3c7b7818e336b3532392a988be611e1b2e6a0c002b0800b62f6b2e2cecc",
+  "cs_conv_inventory": "5bd3566a7fbf9e2af9e054c833bbdc27cc2d5a3be0000ebb0c92bbb6d2ef3ef6",
+  "systems": {
+    "khuskhus": {
+      "test_fleurs_sha256": "dd39bf0c85169629975f7ad01d356a3632608b3824fb24b88cfcc6ea72dc2157",
+      "test_nepbench_sha256": "166a959edbd413be03257f2584fddc9c0081949727ea413c64988da30a08f38f",
+      "ltdi": {
+        "wer": 24.89,
+        "cer": 8.53,
+        "ci95": 1.52,
+        "empty": 0,
+        "error_rate_uncapped": 24.9,
+        "n_capped_clips": 1,
+        "error_rate_digit_free": 22.91
+      },
+      "fleurs_ne": {
+        "wer": 0.24499229583975346,
+        "cer": 0.07895704496072205,
+        "wer_ci95": [
+          0.2288016439042396,
+          0.26198867800059733
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.02127659574468085,
+        "en_tokens": 47,
+        "en_tokens_matched": 1,
+        "covered": 250
+      },
+      "cs_conv": {
+        "wer": 0.5200147801453381,
+        "cer": 0.4322617946345976,
+        "wer_ci95": [
+          0.5034694637230726,
+          0.5374591789469151
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.0,
+        "en_tokens": 2365,
+        "en_tokens_matched": 0,
+        "covered": 300
+      }
+    },
+    "khuskhus-lm": {
+      "test_fleurs_sha256": "fbfacafd724b9790ba7e965c7b0cfac849cbb0c0b9a574920c69d1a0b3b8cede",
+      "test_nepbench_sha256": "aab45d6cc31a4051b540d4c1251efb9b15b248e9b7a1ce20ac02e6b23c88e008",
+      "ltdi": {
+        "wer": 21.85,
+        "cer": 7.89,
+        "ci95": 1.53,
+        "empty": 0,
+        "error_rate_uncapped": 21.87,
+        "n_capped_clips": 1,
+        "error_rate_digit_free": 19.53
+      },
+      "fleurs_ne": {
+        "wer": 0.21307506053268765,
+        "cer": 0.07240514791910413,
+        "wer_ci95": [
+          0.1975981022986038,
+          0.22887094172079103
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.06382978723404255,
+        "en_tokens": 47,
+        "en_tokens_matched": 3,
+        "covered": 250
+      },
+      "cs_conv": {
+        "wer": 0.5240793201133145,
+        "cer": 0.4350138760407031,
+        "wer_ci95": [
+          0.5074848352094253,
+          0.5417600979128051
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.0,
+        "en_tokens": 2365,
+        "en_tokens_matched": 0,
+        "covered": 300
+      }
+    },
+    "khuskhus-accuracy": {
+      "test_fleurs_sha256": "6a921f0eb774a7df3e5c99fc9725b85f72cec42629cc7b064ff24b033d096c7d",
+      "test_nepbench_sha256": "1df19efbde5138e4935f887b77edf33a284933eb05203343c0052d4cf0c0f6cb",
+      "ltdi": {
+        "wer": 17.36,
+        "cer": 5.46,
+        "ci95": 1.34,
+        "empty": 0,
+        "error_rate_uncapped": 17.36,
+        "n_capped_clips": 0,
+        "error_rate_digit_free": 16.49
+      },
+      "fleurs_ne": {
+        "wer": 0.187541272287035,
+        "cer": 0.05773023566772522,
+        "wer_ci95": [
+          0.1720839546590414,
+          0.2042343439989357
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.1276595744680851,
+        "en_tokens": 47,
+        "en_tokens_matched": 6,
+        "covered": 250
+      },
+      "cs_conv": {
+        "wer": 0.622983126000739,
+        "cer": 0.5037927844588345,
+        "wer_ci95": [
+          0.5985010382241016,
+          0.6530910218452161
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.024101479915433405,
+        "en_tokens": 2365,
+        "en_tokens_matched": 57,
+        "covered": 300
+      }
+    },
+    "khuskhus-selector-v1": {
+      "test_fleurs_sha256": "f75595a002e5caf777d7061303b771fb84eecc4ba9cfb1a0bedcfdbbb884b58e",
+      "test_nepbench_sha256": "58ee01e75cff93e1ee0cd1eb49607faf3b2878c675081e3c5a66481233bc8a43",
+      "ltdi": {
+        "wer": 16.88,
+        "cer": 5.33,
+        "ci95": 1.31,
+        "empty": 0,
+        "error_rate_uncapped": 16.88,
+        "n_capped_clips": 0,
+        "error_rate_digit_free": 16.09
+      },
+      "fleurs_ne": {
+        "wer": 0.18005723090468853,
+        "cer": 0.055925121176667224,
+        "wer_ci95": [
+          0.16412818374144678,
+          0.19758343635576336
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.1276595744680851,
+        "en_tokens": 47,
+        "en_tokens_matched": 6,
+        "covered": 250
+      },
+      "cs_conv": {
+        "wer": 0.6066017982510161,
+        "cer": 0.4762025901942646,
+        "wer_ci95": [
+          0.5845278079978966,
+          0.635238840498507
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.02536997885835095,
+        "en_tokens": 2365,
+        "en_tokens_matched": 60,
+        "covered": 300
+      }
+    },
+    "khuskhus-spoken": {
+      "test_fleurs_sha256": "c088b6b7e9236e061155bb1d907198bb71a2e4c3eb71c16018f551b0c2e38879",
+      "test_nepbench_sha256": "e0e3491c670b9ae4243068c8c07086db8d471573aab5835ae0b1d17b6bb4b61a",
+      "ltdi": {
+        "wer": 23.2,
+        "cer": 8.39,
+        "ci95": 1.61,
+        "empty": 0,
+        "error_rate_uncapped": 23.22,
+        "n_capped_clips": 1,
+        "error_rate_digit_free": 21.27
+      },
+      "fleurs_ne": {
+        "wer": 0.2317851639885538,
+        "cer": 0.07715193046966405,
+        "wer_ci95": [
+          0.21539303579128935,
+          0.24896972515484053
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.0,
+        "en_tokens": 47,
+        "en_tokens_matched": 0,
+        "covered": 250
+      },
+      "cs_conv": {
+        "wer": 0.5211232910456953,
+        "cer": 0.431059204440333,
+        "wer_ci95": [
+          0.504698758122087,
+          0.5385995484052178
+        ],
+        "empty_rate": 0.0,
+        "en_token_recall": 0.0,
+        "en_tokens": 2365,
+        "en_tokens_matched": 0,
+        "covered": 300
+      }
+    }
+  }
+}

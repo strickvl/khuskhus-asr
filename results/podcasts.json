@@ -1,0 +1,387 @@
+{
+  "dataset": {
+    "revision": "740e25277698d71ca5688bd3152910efc712da24",
+    "pilot": false,
+    "files": 10214,
+    "shows": 3,
+    "episodes": 25,
+    "audio_s": 43862.172,
+    "extra_ms": {
+      "100": 10212,
+      "50": 2
+    },
+    "listed_s": 42840.872,
+    "duplicate_pcm_extra": 0,
+    "duplicate_pcm_groups": 0,
+    "validation_episodes_in_test": 13,
+    "manifest_sha256": "f616308ae1fd077c17db453d42d30b33823a7480eae2d24ff0de252dccc40c50",
+    "audio_sha256": "54aedb884253488d0500ea06f5c1c9374b8ae86b60721d133006db04fce77e98",
+    "fingerprints_sha256": "74c3ed6b8fbd9982ba5b46c6729f12f4b41f6052af42522207f18e294bc89384"
+  },
+  "systems": {
+    "file": {
+      "n": 10214,
+      "empty": 58,
+      "audio_s": 43862.172,
+      "wer": 61.081990051151436,
+      "cer": 45.194966046629204,
+      "word_errors": 86814,
+      "words": 142127,
+      "character_errors": 337897,
+      "characters": 747643,
+      "raw": {
+        "wer": 63.52084279872785,
+        "cer": 45.82784115973574,
+        "word_errors": 89478,
+        "words": 140864,
+        "character_errors": 346980,
+        "characters": 757138
+      },
+      "latin": {
+        "reference": 46800,
+        "predicted": 0,
+        "matched_within_clip": 0
+      },
+      "original": {
+        "model": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+        "binary": "beab2c9b96222c5c78a80902defb3c3c620fdf94106195d52e0daf2edc345b70",
+        "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+      },
+      "output_sha256": "ee044d94d7010c56e638ec45bba014f5a3c813546b97e36ec861559c6ba0979f",
+      "accelerated": {
+        "binary": "0a96c075946fd34fb07f931129717f6bc3d424034bf6d34a8779cdcc166a1be4",
+        "changed": 0,
+        "changed_first_pass": 0,
+        "changed_normalized": 0,
+        "new_id_text_sha256": "ee044d94d7010c56e638ec45bba014f5a3c813546b97e36ec861559c6ba0979f"
+      }
+    },
+    "rescore": {
+      "n": 10214,
+      "empty": 164,
+      "audio_s": 43862.172,
+      "wer": 60.730192011370114,
+      "cer": 46.18166691856943,
+      "word_errors": 86314,
+      "words": 142127,
+      "character_errors": 345274,
+      "characters": 747643,
+      "raw": {
+        "wer": 63.103418900499776,
+        "cer": 46.82013054423368,
+        "word_errors": 88890,
+        "words": 140864,
+        "character_errors": 354493,
+        "characters": 757138
+      },
+      "before_rescoring": {
+        "wer": 60.54796062676339,
+        "cer": 45.267594292998126,
+        "word_errors": 86055,
+        "words": 142127,
+        "character_errors": 338440,
+        "characters": 747643
+      },
+      "latin": {
+        "reference": 46800,
+        "predicted": 5,
+        "matched_within_clip": 0
+      },
+      "original": {
+        "model": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+        "binary": "5fbdc1baa94bdf62c6d182efac3d8f7ac4b011a2e78f4742ffb8217d76b186e1",
+        "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+        "config.json": "5d68b5e7116c8ba6c1af4e51b45cd2047f5f2775b8b5e8dfbc7e55f08393ac00",
+        "lm.onnx": "1261407e614aadc49c1003d6cd9f55b36c858abb54eb07dd73857d0231225c93",
+        "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707",
+        "trigram.bin": "e6a39f430f6f242052e25272dbf06d7c46badcb14cd1be8c811bc7d40ea312ef"
+      },
+      "output_sha256": "81cb255da215550532da47a4c8f02820e120989ee8cd7140dd04512303dde969",
+      "accelerated": {
+        "binary": "38e958ab4c3991d7616e50800fc10df0e54f3b0d887c7372d68430d66506f2cb",
+        "changed": 0,
+        "changed_first_pass": 0,
+        "changed_normalized": 0,
+        "new_id_text_sha256": "81cb255da215550532da47a4c8f02820e120989ee8cd7140dd04512303dde969"
+      }
+    },
+    "interview": {
+      "n": 10214,
+      "empty": 101,
+      "audio_s": 43862.172,
+      "wer": 60.898351474385585,
+      "cer": 45.599570918205615,
+      "word_errors": 86553,
+      "words": 142127,
+      "character_errors": 340922,
+      "characters": 747643,
+      "raw": {
+        "wer": 63.275925715583824,
+        "cer": 46.23807020648812,
+        "word_errors": 89133,
+        "words": 140864,
+        "character_errors": 350086,
+        "characters": 757138
+      },
+      "before_rescoring": {
+        "wer": 61.00318729024042,
+        "cer": 45.20392754295834,
+        "word_errors": 86702,
+        "words": 142127,
+        "character_errors": 337964,
+        "characters": 747643
+      },
+      "latin": {
+        "reference": 46800,
+        "predicted": 0,
+        "matched_within_clip": 0
+      },
+      "original": {
+        "model": "45fb64b54132ad3aa74eae5d20a6fe0aaf48a39e5f952781ec60b4128ac49cbc",
+        "binary": "5fbdc1baa94bdf62c6d182efac3d8f7ac4b011a2e78f4742ffb8217d76b186e1",
+        "vad": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+        "config.json": "0f9443259dffe076d592efcbc17e16bdf43fcaecaaec5bc66182addcf1deb669",
+        "lm.onnx": "b7a4cf95cded092b033fee74b8da409de77848478d34d29d04947262cac17eaf",
+        "bpe.model": "4b3a9d1ac0b4ce8b0de6e2bc56f563a81fba136acf726b2f69b3461400886707"
+      },
+      "output_sha256": "3200de1ff911f7e14e9d0b9453937c9c3ab1554df027b94c4e0fc34ad3698752",
+      "accelerated": {
+        "binary": "38e958ab4c3991d7616e50800fc10df0e54f3b0d887c7372d68430d66506f2cb",
+        "changed": 0,
+        "changed_first_pass": 0,
+        "changed_normalized": 0,
+        "new_id_text_sha256": "3200de1ff911f7e14e9d0b9453937c9c3ab1554df027b94c4e0fc34ad3698752"
+      }
+    }
+  },
+  "all": {
+    "n": 10214,
+    "scores": {
+      "file": {
+        "wer": 61.081990051151436,
+        "cer": 45.194966046629204,
+        "word_errors": 86814,
+        "words": 142127,
+        "character_errors": 337897,
+        "characters": 747643
+      },
+      "rescore": {
+        "wer": 60.730192011370114,
+        "cer": 46.18166691856943,
+        "word_errors": 86314,
+        "words": 142127,
+        "character_errors": 345274,
+        "characters": 747643
+      },
+      "interview": {
+        "wer": 60.898351474385585,
+        "cer": 45.599570918205615,
+        "word_errors": 86553,
+        "words": 142127,
+        "character_errors": 340922,
+        "characters": 747643
+      }
+    },
+    "episodes_improved": 17,
+    "episodes_worsened": 7,
+    "episodes_tied": 1,
+    "interview_minus_file_by_episode": {
+      "groups": 25,
+      "draws": 10000,
+      "delta_wer_pp": -0.18363857676585027,
+      "ci95_pp": [
+        -0.27156143627555346,
+        -0.05699699726194007
+      ]
+    },
+    "interview_minus_file_by_show": {
+      "groups": 3,
+      "draws": 10000,
+      "delta_wer_pp": -0.18363857676585027,
+      "ci95_pp": [
+        -0.268893291819983,
+        0.1049009734810339
+      ]
+    }
+  },
+  "with_latin": {
+    "n": 8227,
+    "scores": {
+      "file": {
+        "wer": 63.52435944863526,
+        "cer": 48.35703881088749,
+        "word_errors": 78990,
+        "words": 124346,
+        "character_errors": 317036,
+        "characters": 655615
+      },
+      "rescore": {
+        "wer": 63.20669744101137,
+        "cer": 49.20357221845138,
+        "word_errors": 78595,
+        "words": 124346,
+        "character_errors": 322586,
+        "characters": 655615
+      },
+      "interview": {
+        "wer": 63.39890306081418,
+        "cer": 48.7026684868406,
+        "word_errors": 78834,
+        "words": 124346,
+        "character_errors": 319302,
+        "characters": 655615
+      }
+    },
+    "episodes_improved": 15,
+    "episodes_worsened": 7,
+    "episodes_tied": 3,
+    "interview_minus_file_by_episode": {
+      "groups": 25,
+      "draws": 10000,
+      "delta_wer_pp": -0.1254563878210799,
+      "ci95_pp": [
+        -0.19808844880963944,
+        -0.018867188847796718
+      ]
+    },
+    "interview_minus_file_by_show": {
+      "groups": 3,
+      "draws": 10000,
+      "delta_wer_pp": -0.1254563878210799,
+      "ci95_pp": [
+        -0.2009748434937282,
+        0.16852850539291217
+      ]
+    }
+  },
+  "without_latin": {
+    "n": 1987,
+    "scores": {
+      "file": {
+        "wer": 44.00202463303526,
+        "cer": 22.668101012735253,
+        "word_errors": 7824,
+        "words": 17781,
+        "character_errors": 20861,
+        "characters": 92028
+      },
+      "rescore": {
+        "wer": 43.411506664417075,
+        "cer": 24.653366366757943,
+        "word_errors": 7719,
+        "words": 17781,
+        "character_errors": 22688,
+        "characters": 92028
+      },
+      "interview": {
+        "wer": 43.411506664417075,
+        "cer": 23.492850002173252,
+        "word_errors": 7719,
+        "words": 17781,
+        "character_errors": 21620,
+        "characters": 92028
+      }
+    },
+    "episodes_improved": 14,
+    "episodes_worsened": 7,
+    "episodes_tied": 3,
+    "interview_minus_file_by_episode": {
+      "groups": 24,
+      "draws": 10000,
+      "delta_wer_pp": -0.590517968618188,
+      "ci95_pp": [
+        -0.9980296894581798,
+        -0.10438916699393784
+      ]
+    },
+    "interview_minus_file_by_show": {
+      "groups": 3,
+      "draws": 10000,
+      "delta_wer_pp": -0.590517968618188,
+      "ci95_pp": [
+        -0.7451806253037421,
+        -0.3263707571801567
+      ]
+    }
+  },
+  "training_script_counts": {
+    "fleurs": {
+      "clips": 3319,
+      "words": 59617,
+      "clips_with_latin": 350,
+      "words_with_latin": 643
+    },
+    "slr54": {
+      "clips": 151900,
+      "words": 450015,
+      "clips_with_latin": 1,
+      "words_with_latin": 1
+    },
+    "parliament": {
+      "clips": 25552,
+      "words": 218638,
+      "clips_with_latin": 91,
+      "words_with_latin": 143
+    },
+    "iv": {
+      "clips": 180162,
+      "words": 3000261,
+      "clips_with_latin": 94,
+      "words_with_latin": 102
+    }
+  },
+  "matching_speech_training_clips": {
+    "audio": 0,
+    "prompt": 7
+  },
+  "without_exact_training_matches": {
+    "n": 10207,
+    "scores": {
+      "file": {
+        "wer": 61.07870386658692,
+        "cer": 45.18878486671295,
+        "word_errors": 86802,
+        "words": 142115,
+        "character_errors": 337830,
+        "characters": 747597
+      },
+      "rescore": {
+        "wer": 60.72828343243148,
+        "cer": 46.176349022267345,
+        "word_errors": 86304,
+        "words": 142115,
+        "character_errors": 345213,
+        "characters": 747597
+      },
+      "interview": {
+        "wer": 60.895049783625936,
+        "cer": 45.593414633820096,
+        "word_errors": 86541,
+        "words": 142115,
+        "character_errors": 340855,
+        "characters": 747597
+      }
+    },
+    "episodes_improved": 17,
+    "episodes_worsened": 7,
+    "episodes_tied": 1,
+    "interview_minus_file_by_episode": {
+      "groups": 25,
+      "draws": 10000,
+      "delta_wer_pp": -0.1836540829609823,
+      "ci95_pp": [
+        -0.27157263650375363,
+        -0.05700565402977649
+      ]
+    },
+    "interview_minus_file_by_show": {
+      "groups": 3,
+      "draws": 10000,
+      "delta_wer_pp": -0.1836540829609823,
+      "ci95_pp": [
+        -0.2689096018924766,
+        0.10491418020059591
+      ]
+    }
+  }
+}

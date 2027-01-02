@@ -1,0 +1,105 @@
+--- a/src/bin/quick.rs
++++ b/src/bin/quick.rs
+@@ -1,19 +1,58 @@
+-//! File-only Nepali transcription for prepared local weights and 16 kHz mono audio.
++//! Local Nepali file recognition with embedded speech and voice detector weights.
+ use nbest::Result;
+ use std::env;
+-use std::io::{self, Write};
++use std::io::{self, IsTerminal, Read, Write};
+ use std::path::Path;
+ use std::time::Instant;
+ 
+-use tinyasr::{Models, SAMPLE_RATE, Transcription};
++use tinyasr::{Files, Models, SAMPLE_RATE, Transcription};
+ 
+ // Reuse the pinned runner's WAV and FLAC readers in this separate Cargo target.
+ #[path = "../main.rs"]
+ #[allow(dead_code)]
+ mod nbest;
+ 
+-const HELP: &str = "usage: quick [--json] RECORDING.wav [RECORDING.flac ...]\n\
+-    Run from the repository root after scripts/prepare_fast.py. Use 16 kHz mono audio.";
++const HELP: &str = "KhusKhus | Offline Nepali transcription\n\
++Usage: khuskhus [--json] RECORDING.wav [RECORDING.flac ...]\n\
++       khuskhus [--json] -\n\
++Use 16 kHz mono WAV/FLAC files or pipe raw 16 kHz mono signed 16-bit little-endian PCM to -.\n\
++--json includes word start and end times in seconds. Output follows input order.";
++
++// The input need not arrive on sample boundaries. Avoid buffering a second
++// copy of the complete recording when reading from a pipe.
++fn push_pcm(tr: &mut Transcription<'_>, mut input: impl Read) -> Result<usize> {
++    let mut bytes = [0u8; 32768];
++    let mut pcm = [0f32; 16384];
++    let mut samples = 0;
++    loop {
++        let mut n = match input.read(&mut bytes) {
++            Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
++            other => other?,
++        };
++        if n == 0 {
++            break;
++        }
++        if n % 2 == 1 {
++            input.read_exact(&mut bytes[n..=n]).map_err(|e| {
++                if e.kind() == io::ErrorKind::UnexpectedEof {
++                    io::Error::new(e.kind(), "truncated 16-bit sample")
++                } else {
++                    e
++                }
++            })?;
++            n += 1;
++        }
++        for (sample, raw) in pcm.iter_mut().zip(bytes[..n].as_chunks::<2>().0) {
++            *sample = f32::from(i16::from_le_bytes(*raw)) / 32768.0;
++        }
++        tr.push(&pcm[..n / 2]);
++        samples += n / 2;
++    }
++    if samples == 0 {
++        return Err("empty PCM input".into());
++    }
++    Ok(samples)
++}
+ 
+ fn main() -> Result<()> {
+     let mut files = env::args_os().skip(1).peekable();
+@@ -28,20 +67,28 @@
+     if files.peek().is_none() {
+         return Err(HELP.into());
+     }
+-    let mut models = Models::load_file(
+-        "models/khuskhus-ready/model.tzf",
+-        "upstream/tinyasr/models/silero_vad.onnx",
+-    )?;
++    let mut models = Models::load(Files {
++        asr: include_bytes!("../../model.tzf"),
++        vad: include_bytes!("../../silero_vad.onnx"),
++    })?;
+     models.set_threads(4);
+     let mut out = io::stdout().lock();
+     for file in files {
+-        let path = Path::new(&file);
+-        let pcm = nbest::read_audio(path).map_err(|e| format!("{}: {e}", path.display()))?;
+-        let seconds = pcm.len() as f64 / SAMPLE_RATE as f64;
++        let mut tr = Transcription::new(&models, "ne", 4)?;
++        let samples = if file == "-" {
++            let input = io::stdin();
++            if input.is_terminal() {
++                return Err("pipe 16 kHz mono s16le to stdin".into());
++            }
++            push_pcm(&mut tr, input.lock())?
++        } else {
++            let path = Path::new(&file);
++            let pcm = nbest::read_audio(path).map_err(|e| format!("{}: {e}", path.display()))?;
++            tr.push(&pcm);
++            pcm.len()
++        };
++        let seconds = samples as f64 / SAMPLE_RATE as f64;
+         let start = Instant::now();
+-        let mut tr = Transcription::new(&models, "ne", 4)?;
+-        tr.push(&pcm);
+-        drop(pcm);
+         tr.finish();
+         let mut text = String::new();
+         let mut words = Vec::new();

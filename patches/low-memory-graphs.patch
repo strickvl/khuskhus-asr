@@ -1,0 +1,40 @@
+--- scripts/transcribe_low_memory.py
++++ logs/selector_low_replay.py
+@@ -1,4 +1,4 @@
+-"""Run the frozen Nepali selector with the audio tower's weights in system memory."""
++"""Run the lower-memory selector with character graph replay for batches."""
+ from __future__ import annotations
+ 
+ import argparse
+@@ -13,6 +13,7 @@
+ import torch
+ import transformers
+ from beam_cache import BeamCache, SharedLayer
++from fast_prior import FastPrior
+ from selector_features import ROOT
+ from transcribe import load_audio
+ from transcribe_selector import Search, Selector, emit, parallel
+@@ -135,18 +136,19 @@
+         rows = [prepare(self.proc, audio_views(pcm, self.spec["views"])) for pcm in waves]
+         return encode_group(self.model, self.layers, rows)
+ 
+-    def decode(self, data):
++    def decode(self, data, accelerated=None):
+         with deferred_cache(self.model):
+-            return super().decode(data)
++            return super().decode(data, accelerated)
+ 
+     def recognize(self, paths, selector, group_size):
+-        with ThreadPoolExecutor(max_workers=1) as cpu:
++        graphs = FastPrior(self.model, self.prior, max_prefix=96)
++        with closing(graphs), ThreadPoolExecutor(max_workers=1) as cpu:
+             pending = None
+             for start in range(0, len(paths), group_size):
+                 waves = [load_audio(p) for p in paths[start:start + group_size]]
+                 encoded = self.encode_files(waves)
+                 for pcm, row in zip(waves, encoded, strict=True):
+-                    options = self.decode(row)
++                    options = self.decode(row, graphs)
+                     row.to("cpu")  # Search moves the input tensors in place.
+                     if pending is not None:
+                         yield pending.result()

@@ -27,3 +27,4 @@ release/
 *.jsonl.gz
 .DS_Store
 tools/tinyasr-eval/target/
+tools/fast/

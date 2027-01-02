@@ -1,0 +1,77 @@
+--- a/src/kernels.rs
++++ b/src/kernels.rs
+@@ -1641,6 +1641,39 @@
+ }
+ 
+ impl Quant {
++    /// Convert two offset-binary codes per TZF byte straight to the packed kernel layout.
++    pub(crate) fn from_tzf4(n: usize, k: usize, group: usize, data: &[u8], scales: &[f32]) -> Quant {
++        let lay = if path() == Path::Dot { Lay::Dot4 } else { Lay::Pair };
++        Self::pack_tzf4(n, k, group, data, scales, lay)
++    }
++
++    fn pack_tzf4(n: usize, k: usize, group: usize, data: &[u8], scales: &[f32], lay: Lay) -> Quant {
++        assert!(n > 0 && k > 0 && group > 0 && group % 16 == 0 && k % group == 0);
++        let wd = lay.width();
++        let ng = k / group;
++        let np = n.div_ceil(wd);
++        assert!(data.len() == n * (k / 2) && scales.len() == n * ng);
++        let mut w = vec![0u8; np * (k / 2) * wd];
++        let mut s = crate::pool::zeros(np * ng * wd);
++        let half = if lay == Lay::Pair { 8 } else { 4 };
++        for (j, row) in data.chunks_exact(k / 2).enumerate() {
++            let (jp, o) = (j / wd, j % wd);
++            for (p, block) in row.chunks_exact(half).enumerate() {
++                let off = jp * k / 2 * wd + place(lay, true, o, p * 2 * half).0;
++                let (low, high) = block.split_at(half / 2);
++                for (i, dst) in w[off..off + half].chunks_exact_mut(2).enumerate() {
++                    // Sign conversion flips bit 3 of each nibble.
++                    dst[0] = ((low[i] & 15) | (high[i] << 4)) ^ 0x88;
++                    dst[1] = ((low[i] >> 4) | (high[i] & 0xf0)) ^ 0x88;
++                }
++            }
++            for c in 0..ng {
++                s[(jp * ng + c) * wd + o] = scales[j * ng + c] / 16.0;
++            }
++        }
++        Quant { n, k, group, int4: true, lay, w, s }
++    }
++
+     /// From codes (int8 values, or int4 in -8..=7) and the scale of each (row, group); `group` divides k and is a
+     /// multiple of 16.
+     pub fn new(n: usize, k: usize, group: usize, int4: bool, code: impl Fn(usize, usize) -> i8, scale: impl Fn(usize, usize) -> f32) -> Quant {
+@@ -5768,5 +5801,22 @@
+     }
+ 
++    #[test]
++    fn packed_tzf_matches_each_code_and_scale() {
++        for lay in [Lay::Pair, Lay::Dot4] {
++            for (n, k, group) in [(1, 16, 16), (7, 64, 32), (8, 512, 64), (19, 96, 16), (33, 768, 128)] {
++                let raw: Vec<u8> = (0..n * k / 2).map(|i| (79 * i + i / 3) as u8).collect();
++                let scale: Vec<f32> = (0..n * k / group).map(|i| (i + 1) as f32 * 0.0001).collect();
++                let expected = Quant::with_layout(n, k, group, true, lay, |j, c| {
++                    let byte = raw[(j * k + c) / 2];
++                    (if c % 2 == 0 { byte & 15 } else { byte >> 4 }) as i8 - 8
++                }, |j, g| scale[j * (k / group) + g]);
++                let got = Quant::pack_tzf4(n, k, group, &raw, &scale, lay);
++                assert_eq!(got.w, expected.w);
++                assert_eq!(got.s, expected.s);
++            }
++        }
++    }
++
+     /// Every integer kernel this CPU has agrees with the f32 product of the dequantized weights (within int8
+     /// activation rounding) and with the portable one (to float rounding).
+     #[test]
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -452,6 +452,9 @@
+         };
+         let w = match data {
+             // integer weights stay integer (int4 packed two per byte) when the groups tile the row in steps of 16
++            Data::Int(q) if q.bits == 4 && q.row == kk && q.group % 16 == 0 => {
++                Weight::Int(Quant::from_tzf4(rows, kk, q.group, &q.raw, &q.scale))
++            }
+             Data::Int(q) if q.row == kk && q.group % 16 == 0 => {
+                 Weight::Int(Quant::new(rows, kk, q.group, q.bits == 4, |j, p| q.code(j, p), |j, c| q.scale(j, c * q.group)))
+             }

@@ -1,0 +1,36 @@
+--- scripts/benchmark_selector.py
++++ logs/selector-low-graphs-bench.py
+@@ -97,7 +97,10 @@
+                 or audio_hash(manifest) != pins["audio"][split]):
+             raise ValueError("Original predictions, manifest or audio changed")
+         sources = SOURCES + (("transcribe_low_memory",) if args.low_memory else ())
+-        return {p: sha256(Path(p)) for p in (f"scripts/{k}.py" for k in sources)}
++        code = {p: sha256(Path(p)) for p in (f"scripts/{k}.py" for k in sources)}
++        for p in ["logs/selector_low_replay.py", "logs/selector-low-graphs-bench.py"]:
++            code[p] = sha256(Path(p))
++        return code
+ 
+     code = verify()
+     refs = read(manifest)
+@@ -106,8 +109,10 @@
+         by_length = sorted(range(len(refs)), key=lambda i: refs[i]["duration"])
+         indices = list(dict.fromkeys([0, by_length[0], by_length[-1], 1, 2, 7, 5, 3, 8]))
+         refs, predictions = ([items[i] for i in indices] for items in (refs, predictions))
+-    program = "transcribe_low_memory.py" if args.low_memory else "transcribe_selector.py"
+-    command = [sys.executable, "-u", f"scripts/{program}", "--gpus", str(args.gpus),
++    if not (args.low_memory and args.split == "dev_fleurs" and args.gpus == 1 and args.threads == 4 and args.group_size == 16):
++        raise ValueError("Check measurement settings")
++    program = "logs/selector_low_replay.py"
++    command = [sys.executable, "-u", program, "--gpus", str(args.gpus),
+                "--group-size", str(args.group_size), "--threads", str(args.threads), "--json"]
+     if args.low_memory:
+         command.append("--stats")
+@@ -151,7 +156,7 @@
+         "started_utc": started, "split": split, "pilot": args.pilot, "code": code,
+         "selector_sha256": sha256(LOCK), "threads": args.threads, "gpus": args.gpus,
+         "group_size": args.group_size, "shared_prefix": args.shared_prefix or args.low_memory,
+-        "cuda_graphs": args.cuda_graphs, "low_memory": args.low_memory,
++        "cuda_graphs": True, "low_memory": True, "max_prefix": 96,
+         "audio_s": total, "elapsed_s": elapsed, "wall_x": total / elapsed, **result, **peaks,
+     }
+ 

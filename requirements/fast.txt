@@ -1,0 +1,3 @@
+-r rescore.txt
+onnx==1.24.0
+ml_dtypes==0.7.0

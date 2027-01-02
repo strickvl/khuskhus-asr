@@ -1,0 +1,30 @@
+--- a/train_nepali.py
++++ b/train_nepali.py
+@@ -376,6 +376,7 @@
+     p.add_argument("--phone-prob", type=float, default=0.0)
+     p.add_argument("--gain-prob", type=float, default=0.0)
+     p.add_argument("--strict-init", action="store_true")
++    p.add_argument("--spectral", action="store_true")
+     args = p.parse_args()
+     if (args.exp_dir / "valid_history.json").exists() or any(args.exp_dir.glob("*.pt")):
+         raise FileExistsError("Use a fresh --exp-dir. --init loads weights, not optimizer or RNG state.")
+@@ -385,6 +386,8 @@
+     if world_size > 1:
+         dist.init_process_group("nccl")
+     torch.cuda.set_device(local_rank)
++    if os.getenv("KHUSKHUS_MEMORY_FRACTION"):
++        torch.cuda.set_per_process_memory_fraction(float(os.environ["KHUSKHUS_MEMORY_FRACTION"]), local_rank)
+     device = torch.device("cuda", local_rank)
+     import numpy as np
+     random.seed(args.seed + local_rank)
+@@ -478,6 +481,10 @@
+         args.no_spec_aug, args.speed_perturb, args.phone_prob, args.gain_prob, args.quadratic_duration,
+     )
+ 
++    if args.spectral:
++        from selector_spectral import SpectralAugment
++        train_dl.dataset.input_transforms.insert(0, SpectralAugment())
++        print(f"Rank {local_rank} training input transforms include SpectralAugment",flush=True)
+     valid_history = []
+     if local_rank == 0:
+         args.exp_dir.mkdir(parents=True, exist_ok=True)

@@ -12,6 +12,15 @@ streaming measurements, and optional language-model scoring. The separate
 file decoder patches the pinned Rust runtime to expose alternative paths,
 score token trigrams, share decoder states and index duplicate paths.
 
+The optional runtime patches change CPU kernels, speech detection, search
+and live previews. The interview scorer adapts our text model to training
+transcripts from the Nepali portion of AI4Bharat's IndicVoices.
+The selector adds two adapted Nepali text models and
+learned weights for choosing a transcript. It uses separate downloads of
+OmniASR and OpenVoiceOS's ONNX conversion of AI4Bharat's IndicConformer.
+https://huggingface.co/hf-audio/omniasr-llm-7b-v2/tree/fb443900ac5b6eb2596459d3499657eb28690801
+https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-ne-onnx/tree/5b29dcf7cf27dfc6dbd2e5d2f72583cb9001ddb6
+
 https://github.com/strickvl/taktak-asr
 https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
 https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239

@@ -1,0 +1,151 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,16 +1,23 @@
+ use std::env;
+ use std::io::{self, BufRead, Write};
+-use std::time::Instant;
+-use tinyasr::{Event, Models, Options, SAMPLE_RATE, Session, Transcription, Word};
+-
+-fn read_pcm(r: &mut impl BufRead) -> io::Result<Option<Vec<f32>>> {
++use std::time::{Duration, Instant};
++use tinyasr::{Draft, Event, Models, Options, SAMPLE_RATE, Session, Transcription, Word};
++
++fn read_pcm(r: &mut impl BufRead, draft: bool) -> io::Result<Option<Vec<f32>>> {
+     if r.fill_buf()?.is_empty() {
+         return Ok(None);
+     }
+     let mut header = [0; 4];
+     r.read_exact(&mut header)?;
+     let n = u32::from_le_bytes(header) as usize;
+-    if n == 0 {
++    // Draft frames carry at most one second. Zero finishes a recording.
++    if draft && n > SAMPLE_RATE as usize {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            "draft chunk exceeds 16000 samples",
++        ));
++    }
++    if !draft && n == 0 {
+         return Err(io::Error::new(
+             io::ErrorKind::InvalidData,
+             "empty recording",
+@@ -100,9 +107,9 @@
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let args: Vec<String> = env::args().collect();
+     let mode = args.get(7).map(String::as_str).unwrap_or("file");
+-    if !(4..=8).contains(&args.len()) || !matches!(mode, "file" | "stream") {
++    if !(4..=8).contains(&args.len()) || !matches!(mode, "file" | "stream" | "draft") {
+         eprintln!(
+-            "Usage: tinyasr-eval <model.tzf> <silero_vad.onnx> <lang> [beam=4] [threads=4] [emit_words=0] [file|stream]"
++            "Usage: tinyasr-eval <model.tzf> <silero_vad.onnx> <lang> [beam=4] [threads=4] [emit_words=0] [file|stream|draft]"
+         );
+         std::process::exit(2);
+     }
+@@ -132,11 +139,40 @@
+     let mut stdin = io::stdin().lock();
+     let mut stdout = io::BufWriter::new(io::stdout().lock());
+ 
+-    while let Some(pcm) = read_pcm(&mut stdin)? {
+-        let n = pcm.len();
++    let mut draft = None;
++    let mut seen = 0usize;
++    let mut active = Duration::ZERO;
++    while let Some(pcm) = read_pcm(&mut stdin, mode == "draft")? {
++        let mut n = pcm.len();
+         let t0 = Instant::now();
+         let mut result = ClipResult::default();
+-        if mode == "stream" {
++        if mode == "draft" {
++            if n != 0 {
++                // Use the ordinary file protocol's maximum recording length.
++                seen = seen
++                    .checked_add(n)
++                    .filter(|n| u32::try_from(*n).is_ok())
++                    .ok_or("recording exceeds the file sample limit")?;
++                let session = match &mut draft {
++                    Some(session) => session,
++                    None => draft.insert(Draft::new(&models, lang, beam)?),
++                };
++                let delta = session.push(&pcm);
++                let elapsed = t0.elapsed();
++                active += elapsed;
++                writeln!(
++                    stdout,
++                    r#"{{"delta":"{}","audio_s":{:.4},"elapsed_s":{:.6}}}"#,
++                    json_escape(&delta),
++                    seen as f64 / SAMPLE_RATE as f64,
++                    elapsed.as_secs_f64()
++                )?;
++                stdout.flush()?;
++                continue;
++            }
++            result.words = draft.take().ok_or("empty draft recording")?.finish();
++            n = std::mem::take(&mut seen);
++        } else if mode == "stream" {
+             let chunk_samples = models.chunk_ms() as usize * SAMPLE_RATE as usize / 1000;
+             if chunk_samples == 0 {
+                 return Err("model has no streaming chunk size".into());
+@@ -191,7 +227,8 @@
+                 ));
+             }
+         }
+-        let elapsed = t0.elapsed().as_secs_f64();
++        // Exclude the caller's recording time and all waits on the pipes.
++        let elapsed = (std::mem::take(&mut active) + t0.elapsed()).as_secs_f64();
+         let diagnostics = if mode == "stream" {
+             result.stream_fields(models.chunk_ms())
+         } else {
+@@ -208,6 +245,9 @@
+         )?;
+         stdout.flush()?;
+     }
++    if draft.is_some() {
++        return Err("draft recording ended without a zero-length frame".into());
++    }
+     Ok(())
+ }
+ 
+@@ -225,11 +265,11 @@
+             }
+         }
+         let mut input = wire.as_slice();
+-        let first = read_pcm(&mut input).unwrap().unwrap();
++        let first = read_pcm(&mut input, false).unwrap().unwrap();
+         assert_eq!(first.len(), 4097);
+         assert_eq!(first[4096], 4096.0);
+-        assert_eq!(read_pcm(&mut input).unwrap().unwrap(), [0.0]);
+-        assert!(read_pcm(&mut input).unwrap().is_none());
++        assert_eq!(read_pcm(&mut input, false).unwrap().unwrap(), [0.0]);
++        assert!(read_pcm(&mut input, false).unwrap().is_none());
+     }
+ 
+     #[test]
+@@ -240,7 +280,27 @@
+             &[0, 0, 0, 0],
+             &[1, 0, 0, 0, 0, 0, 128, 127],
+         ] {
+-            assert!(read_pcm(&mut &data[..]).is_err());
++            assert!(read_pcm(&mut &data[..], false).is_err());
++        }
++    }
++
++    #[test]
++    fn draft_frames_distinguish_sentinel_eof_and_invalid_data() {
++        let mut data = Vec::new();
++        data.extend(1u32.to_le_bytes());
++        data.extend(0.25f32.to_le_bytes());
++        data.extend(0u32.to_le_bytes());
++        let mut reader = data.as_slice();
++        assert_eq!(read_pcm(&mut reader, true).unwrap().unwrap(), [0.25]);
++        assert!(read_pcm(&mut reader, true).unwrap().unwrap().is_empty());
++        assert!(read_pcm(&mut reader, true).unwrap().is_none());
++        for malformed in [
++            (SAMPLE_RATE + 1).to_le_bytes().to_vec(),
++            [1u32.to_le_bytes(), f32::NAN.to_le_bytes()].concat(),
++            vec![1, 0],
++            vec![1, 0, 0, 0, 1],
++        ] {
++            assert!(read_pcm(&mut malformed.as_slice(), true).is_err());
+         }
+     }
+ 

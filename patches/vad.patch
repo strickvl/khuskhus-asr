@@ -1,0 +1,186 @@
+diff --git a/src/file.rs b/src/file.rs
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -151,21 +151,28 @@
+     /// piece doesn't wait for all of it to be heard.
+     fn heard_to(&mut self, to: usize) {
+         let to = to.min(self.total_frames());
++        let first = self.base_frame + self.vf.len();
++        if first >= to {
++            return;
++        }
+         let (vad_on, vad_off) = (self.m.asr.vad_on, self.m.asr.vad_off);
+-        let base_samp = self.base_frame * FR as usize;
+-        for f in self.base_frame + self.vf.len()..to {
++        // drain_old retains the first unprocessed sample. Do not feed the
++        // detector past this request's last complete 32 ms audio chunk.
++        let off = self.vad_done - self.base_frame * FR as usize;
++        let n = (to * FR as usize - self.vad_done) / CHUNK;
++        let mut probs = vec![0.0; n];
++        self.m.vad.chunks(&mut self.vad, &self.audio[off..off + n * CHUNK], &mut probs);
++        let mut next = probs.into_iter();
++        for f in first..to {
+             let end = (f + 1) * FR as usize;
+             while self.vad_done + CHUNK <= end {
+-                let off = self.vad_done.saturating_sub(base_samp);
+-                let Some(chunk) = self.audio.get(off..off + CHUNK) else {
+-                    break;
+-                };
+-                let p = self.m.vad.chunk(&mut self.vad, chunk);
++                let p = next.next().expect("one probability per full VAD chunk");
+                 self.vad_in = p > vad_on || (self.vad_in && p > vad_off);
+                 self.vad_done += CHUNK;
+             }
+             self.vf.push(self.vad_in);
+         }
++        debug_assert!(next.next().is_none());
+     }
+ 
+     /// The first global frame of speech from `from` on, if any (heard as far as available).
+diff --git a/src/vad.rs b/src/vad.rs
+--- a/src/vad.rs
++++ b/src/vad.rs
+@@ -92,35 +92,68 @@
+ 
+     /// Speech probability of the next 512 samples.
+     pub fn chunk(&self, st: &mut VadState, x: &[f32]) -> f32 {
+-        assert_eq!(x.len(), CHUNK);
+-        // context + chunk, reflect-padded by 64 on the right
+-        let n = CTX + CHUNK;
+-        let mut a = vec![0.0; n + 64];
+-        a[..CTX].copy_from_slice(&st.ctx);
+-        a[CTX..n].copy_from_slice(x);
+-        for i in 0..64 {
+-            a[n + i] = a[n - 2 - i];
+-        }
+-        st.ctx.copy_from_slice(&x[CHUNK - CTX..]);
+-        // STFT magnitudes: 4 frames x 129 bins (time-major)
+-        let t = (a.len() - 256) / 128 + 1;
+-        let mut frames = vec![0.0; t * 256];
+-        for (i, f) in frames.chunks_exact_mut(256).enumerate() {
+-            f.copy_from_slice(&a[i * 128..i * 128 + 256]);
+-        }
+-        let spec = gemm(&frames, t, &self.basis, None);
+-        let mut h: Vec<f32> = spec.chunks_exact(258).flat_map(|r| (0..129).map(move |k| (r[k] * r[k] + r[129 + k] * r[129 + k]).sqrt())).collect();
+-        let (mut frames, mut ch) = (t, 129);
+-        for c in &self.convs {
+-            let out_t = (frames - 1) / c.stride + 1;
+-            let col = im2col(&h, frames, ch, out_t, c.stride);
+-            h = gemm(&col, out_t, &c.w, Some(&c.b));
+-            h.iter_mut().for_each(|v| *v = v.max(0.0));
+-            (frames, ch) = (out_t, c.w.n);
+-        }
+-        // one frame of 128 left: LSTM cell (gates i, f, g, o)
+-        let gi = gemm(&h[..H], 1, &self.w_ih, Some(&self.b));
+-        let gh = gemm(&st.h, 1, &self.w_hh, None);
++        let mut p = [0.0];
++        self.chunks(st, x, &mut p);
++        p[0]
++    }
++
++    /// The convolution sees each 32 ms window separately. Batch the matrix
++    /// operations, but update both the 64-sample context and LSTM in time order.
++    pub(crate) fn chunks(&self, st: &mut VadState, x: &[f32], probabilities: &mut [f32]) {
++        assert_eq!(x.len(), probabilities.len() * CHUNK);
++        const BLOCK: usize = 32;
++        for (samples, out) in x.chunks(BLOCK * CHUNK).zip(probabilities.chunks_mut(BLOCK)) {
++            let count = out.len();
++            let mut frames = crate::pool::any(count * 4 * 256);
++            let mut a = [0.0; CTX + CHUNK + 64];
++            for (window, rows) in samples.chunks_exact(CHUNK).zip(frames.chunks_exact_mut(4 * 256)) {
++                let n = CTX + CHUNK;
++                a[..CTX].copy_from_slice(&st.ctx);
++                a[CTX..n].copy_from_slice(window);
++                for i in 0..64 {
++                    a[n + i] = a[n - 2 - i];
++                }
++                st.ctx.copy_from_slice(&window[CHUNK - CTX..]);
++                for (i, row) in rows.chunks_exact_mut(256).enumerate() {
++                    row.copy_from_slice(&a[i * 128..i * 128 + 256]);
++                }
++            }
++            let spec = gemm(&frames, count * 4, &self.basis, None);
++            crate::pool::give(frames);
++            let mut h = crate::pool::any(count * 4 * 129);
++            for (row, dst) in spec.chunks_exact(258).zip(h.chunks_exact_mut(129)) {
++                for k in 0..129 {
++                    dst[k] = (row[k] * row[k] + row[129 + k] * row[129 + k]).sqrt();
++                }
++            }
++            crate::pool::give(spec);
++            let (mut steps, mut ch) = (4, 129);
++            for c in &self.convs {
++                let next = (steps - 1) / c.stride + 1;
++                // Keep zero padding at both ends of each window, even in a batch.
++                let mut col = crate::pool::zeros(count * next * ch * 3);
++                for (src, dst) in h.chunks_exact(steps * ch).zip(col.chunks_exact_mut(next * ch * 3)) {
++                    im2col(src, steps, ch, dst, c.stride);
++                }
++                crate::pool::give(h);
++                h = gemm(&col, count * next, &c.w, Some(&c.b));
++                crate::pool::give(col);
++                h.iter_mut().for_each(|v| *v = v.max(0.0));
++                (steps, ch) = (next, c.w.n);
++            }
++            debug_assert_eq!((steps, ch), (1, H));
++            let projected = gemm(&h, count, &self.w_ih, Some(&self.b));
++            crate::pool::give(h);
++            for (gi, p) in projected.chunks_exact(4 * H).zip(out) {
++                *p = self.recurrent(st, gi);
++            }
++            crate::pool::give(projected);
++        }
++    }
++
++    fn recurrent(&self, st: &mut VadState, gi: &[f32]) -> f32 {
++        let mut gh = [0.0; 4 * H];
++        crate::kernels::gemm_into(&st.h, 1, &self.w_hh, None, &mut gh);
+         for j in 0..H {
+             let g = |k: usize| gi[k * H + j] + gh[k * H + j];
+             let (i, f, c, o) = (sigmoid(g(0)), sigmoid(g(1)), tanh(g(2)), sigmoid(g(3)));
+@@ -133,8 +166,7 @@
+ }
+ 
+ /// Rows of [channel][tap] for a k=3, pad=1 convolution over time-major input (frames x ch).
+-pub fn im2col(x: &[f32], frames: usize, ch: usize, out_frames: usize, stride: usize) -> Vec<f32> {
+-    let mut col = vec![0.0; out_frames * ch * 3];
++fn im2col(x: &[f32], frames: usize, ch: usize, col: &mut [f32], stride: usize) {
+     for (t, row) in col.chunks_exact_mut(ch * 3).enumerate() {
+         for j in 0..3 {
+             let src = (t * stride + j) as isize - 1;
+@@ -147,5 +179,33 @@
+             }
+         }
+     }
+-    col
+-}
++}
++
++#[cfg(all(test, feature = "std"))]
++mod chunk_tests {
++    use super::*;
++
++    #[test]
++    fn detector_output_is_independent_of_batch_size() {
++        let Some(path) = std::env::var_os("KHUSKHUS_TEST_VAD") else { return };
++        let vad = Vad::from_onnx(&std::fs::read(path).unwrap()).unwrap();
++        let mut seed = 10391_u32;
++        let audio: Vec<f32> = (0..67 * CHUNK).map(|i| {
++            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
++            if i < 4 * CHUNK { 0.0 } else { (seed as i32 as f32) / 4_294_967_296.0 }
++        }).collect();
++        let mut solo = VadState::new();
++        let expected: Vec<f32> = audio.chunks_exact(CHUNK).map(|x| vad.chunk(&mut solo, x)).collect();
++        for width in [2, 5, 16, 31, 32, 33, 67] {
++            let mut state = VadState::new();
++            let mut out = vec![0.0; 67];
++            for (chunk, values) in audio.chunks(width * CHUNK).zip(out.chunks_mut(width)) {
++                vad.chunks(&mut state, chunk, values);
++            }
++            assert_eq!(out, expected);
++            assert_eq!(state.ctx, solo.ctx);
++            assert_eq!(state.c, solo.c);
++            assert_eq!(state.h, solo.h);
++        }
++    }
++}

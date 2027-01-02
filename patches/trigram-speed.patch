@@ -1,0 +1,73 @@
+--- a/src/trigram.rs
++++ b/src/trigram.rs
+@@ -2,7 +2,11 @@
+ use crate::Result;
+ use std::fs;
+ 
++// Group adjacent token histories so a lookup only searches a short run of keys.
++const HISTORIES: usize = 16;
++
+ pub struct Trigram {
++    starts: Vec<u32>,
+     pub vocab: u32,
+     bigrams: Vec<u8>,
+     backoff: Vec<u8>,
+@@ -48,7 +52,17 @@
+         if keys.windows(2).any(|p| p[0] >= p[1]) || keys.last().is_some_and(|&k| k >= capacity) {
+             return Err("out-of-order or out-of-range trigram table".into());
+         }
++        // The file stores n as u32. Empty blocks point at the next block's
++        // first key, or n for the sentinel and any trailing empty blocks.
++        let blocks = slots.div_ceil(HISTORIES);
++        let mut starts = Vec::with_capacity(blocks + 1);
++        for (i, &key) in keys.iter().enumerate() {
++            let history = (key / u64::from(vocab)) as usize;
++            starts.resize(history / HISTORIES + 1, i as u32);
++        }
++        starts.resize(blocks + 1, n as u32);
+         Ok(Self {
++            starts,
+             vocab,
+             bigrams: data[12..12 + slots].to_vec(),
+             backoff: data[12 + slots..12 + 2 * slots].to_vec(),
+@@ -61,8 +75,11 @@
+         let v = self.vocab;
+         let history = a * v + b;
+         let key = u64::from(history) * u64::from(v) + u64::from(c);
+-        let cost = match self.keys.binary_search(&key) {
+-            Ok(j) => self.trigrams[j] as f32,
++        let block = history as usize / HISTORIES;
++        let lo = self.starts[block] as usize;
++        let hi = self.starts[block + 1] as usize;
++        let cost = match self.keys[lo..hi].binary_search(&key) {
++            Ok(j) => self.trigrams[lo + j] as f32,
+             Err(_) => {
+                 self.backoff[history as usize] as f32 + self.bigrams[(b * v + c) as usize] as f32
+             }
+@@ -93,6 +110,26 @@
+     }
+ 
+     #[test]
++    fn blocks_cover_sparse_histories_and_boundaries() {
++        let v = 9u32;
++        let keys = [5 * v, 15 * v + 8, 16 * v, 63 * v + 1];
++        let mut data = b"NE01".to_vec();
++        data.extend(v.to_le_bytes());
++        data.extend((keys.len() as u32).to_le_bytes());
++        data.resize(12 + 2 * v.pow(2) as usize, 12);
++        for key in keys {
++            data.extend(key.to_le_bytes());
++        }
++        data.extend([1, 2, 3, 4]);
++        let model = Trigram::parse(&data).unwrap();
++        for key in 0..v.pow(3) {
++            let actual = model.logp(key / (v * v), key / v % v, key % v);
++            let expected = keys.iter().position(|&x| x == key).map_or(-2.0, |i| -((i + 1) as f32) / 12.);
++            assert_eq!(actual, expected);
++        }
++    }
++
++    #[test]
+     fn exact_and_backoff() {
+         let mut bytes = b"NE01".to_vec();
+         bytes.extend(4u32.to_le_bytes());
