@@ -1,4 +1,4 @@
-"""Download pinned model files into models/ or research inputs into data/raw."""
+"""Download pinned KhusKhus models or inputs for the research recipes."""
 from __future__ import annotations
 
 import argparse
@@ -10,15 +10,22 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path("data/raw")
-HUB_REVISION = "7dbdda3445a9db0a3e826450b5dca32ab71f6d64"
+HUB_REVISION = "ae6e25e6f164fbae3b597976ca3a5d6bee2d04e1"
 HUB = f"https://huggingface.co/strickvl/khuskhus-asr/resolve/{HUB_REVISION}"
+SPEECH = "models/khuskhus-ne.tzf.gz"
+TEXT_FILES = ("config.json", "lm.onnx", "bpe.model")
+READING = tuple(f"models/khuskhus-ne-lm/{name}" for name in (*TEXT_FILES, "trigram.bin"))
+INTERVIEW = tuple(f"models/khuskhus-ne-spoken/{name}" for name in TEXT_FILES)
+GPU_TEXT = tuple(f"models/khuskhus-accuracy/{name}" for name in (
+    "settings.json", "best.pt", "bpe.model", "char/best.pt", "char/bpe.model",
+))
+STYLE = {f"data/selector/style-{kind}.pt": kind for kind in ("bpe", "char")}
 MODEL_GROUPS = {
-    "khuskhus-file": ("khuskhus-ne.tzf.gz",),
-    "khuskhus": ("khuskhus-ne.tzf.gz", "khuskhus-ne-lm/config.json", "khuskhus-ne-lm/lm.onnx",
-                 "khuskhus-ne-lm/bpe.model", "khuskhus-ne-lm/trigram.bin"),
-    "khuskhus-gpu": ("khuskhus-accuracy/settings.json", "khuskhus-accuracy/best.pt",
-                     "khuskhus-accuracy/bpe.model", "khuskhus-accuracy/char/best.pt",
-                     "khuskhus-accuracy/char/bpe.model"),
+    "khuskhus-file": (SPEECH,),
+    "khuskhus": (SPEECH, *READING),
+    "khuskhus-interview": (SPEECH, *INTERVIEW),
+    "khuskhus-gpu": GPU_TEXT,
+    "khuskhus-selector": (*GPU_TEXT, *STYLE),
 }
 TINY_V3 = "https://huggingface.co/siddarthan007/TinyASR-ne-en-cs-v3/resolve/5f81e793ade853b5eb8598b9d46b9b7d6e12d7db"
 GOOGLE = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd"
@@ -122,12 +129,24 @@ def downloads():
     return jobs
 
 
-def fetch_model(name: str) -> None:
-    """Only download released artifacts. Skip correct local copies, reject mismatched ones."""
+def model_files(name: str) -> dict[str, str]:
+    """Return only the requested files, with digests from their own evaluation."""
     inventory = json.loads(Path("results/selection.json").read_text())["files"]
-    for path in MODEL_GROUPS[name]:
-        filename = f"models/{path}"
-        fetch((f"{HUB}/{filename}", path, inventory[filename]["sha256"]), root=Path("models"))
+    digests = {path: inventory[path]["sha256"] for path in MODEL_GROUPS[name]
+               if path not in INTERVIEW and path not in STYLE}
+    if name == "khuskhus-interview":
+        spoken = json.loads(Path("results/spoken-choice.json").read_text())["files"]
+        digests.update({path: spoken[Path(path).name] for path in INTERVIEW})
+    if name == "khuskhus-selector":
+        adapted = json.loads(Path("results/selector-frozen.json").read_text())["models"]["style"]
+        digests.update({path: adapted[kind] for path, kind in STYLE.items()})
+    return digests
+
+
+def fetch_model(name: str) -> None:
+    """Skip correct local copies and reject mismatched ones, including partial downloads."""
+    for path, digest in model_files(name).items():
+        fetch((f"{HUB}/{path}", path, digest), root=Path("."))
 
 
 def main() -> None:

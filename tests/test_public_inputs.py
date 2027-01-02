@@ -21,6 +21,39 @@ class PublicInputsTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(chdir(self.enterContext(tempfile.TemporaryDirectory())))
 
+    def test_interview_and_selector_install_only_the_requested_files(self):
+        source = Path("hub").resolve()
+        Path("results").mkdir()
+        speech = "models/khuskhus-ne.tzf.gz"
+        spoken = [f"models/khuskhus-ne-spoken/{name}" for name in ("config.json", "lm.onnx", "bpe.model")]
+        gpu = [f"models/khuskhus-accuracy/{name}" for name in
+               ("settings.json", "best.pt", "bpe.model", "char/best.pt", "char/bpe.model")]
+        style = {kind: f"data/selector/style-{kind}.pt" for kind in ("bpe", "char")}
+        digests = {}
+        for name in [speech, *spoken, *gpu, *style.values()]:
+            (source / name).parent.mkdir(parents=True, exist_ok=True)
+            (source / name).write_bytes(name.encode())
+            digests[name] = hashlib.sha256(name.encode()).hexdigest()
+        Path("results/selection.json").write_text(json.dumps({
+            "files": {n: {"sha256": digests[n]} for n in [speech, *gpu]}
+        }))
+        Path("results/spoken-choice.json").write_text(json.dumps({
+            "files": {Path(n).name: digests[n] for n in spoken}
+        }))
+        Path("results/selector-frozen.json").write_text(json.dumps({
+            "models": {"style": {k: digests[n] for k, n in style.items()}}
+        }))
+        with patch.object(download, "HUB", source.as_uri()):
+            download.fetch_model("khuskhus-interview")
+            self.assertEqual({name for name in digests if Path(name).exists()}, {speech, *spoken})
+            download.fetch_model("khuskhus-selector")
+            for name in digests:
+                self.assertEqual(Path(name).read_bytes(), name.encode())
+            Path(style["char"]).write_bytes(b"unfinished training")
+            with self.assertRaisesRegex(ValueError, "SHA256"):
+                download.fetch_model("khuskhus-selector")
+            self.assertEqual(Path(style["char"]).read_bytes(), b"unfinished training")
+
     def test_skip_verified_model_and_preserve_unexpected_local_file(self):
         name = "models/khuskhus-ne.tzf.gz"
         Path("results").mkdir()

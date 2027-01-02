@@ -3,16 +3,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import tempfile
 from pathlib import Path
 
+from download import SPEECH, model_files
 from rescore import Rescorer, sha256
 
-MODEL = Path("models/khuskhus-ne.tzf.gz")
+MODEL = Path(SPEECH)
 LM = Path("models/khuskhus-ne-lm")
+SPOKEN = Path("models/khuskhus-ne-spoken")
 NOTICES = ("LICENSE", "MODEL_LICENSE.md", "NOTICE")
-CHARTS = ("compact.png", "recordings.png", "speed.png")
+CHARTS = ("compact.png", "recordings.png", "speed.png", "fast.png", "second-pass.png")
 RUNTIME = (
     *NOTICES, "scripts/setup.sh", "scripts/transcribe.py", "scripts/nepali.py",
     "scripts/rescore.py", "requirements/runtime.txt", "requirements/rescore.txt",
@@ -26,10 +29,20 @@ GPU_RUNTIME = (
     "scripts/baselines.py", "scripts/nepali.py", "scripts/partition.py", "scripts/score.py",
     "scripts/rescore.py", "scripts/transcribe.py",
 )
-GPU_TEXT = Path("models/khuskhus-accuracy")
-GPU_FILES = tuple(GPU_TEXT / name for name in (
-    "settings.json", "best.pt", "bpe.model", "char/best.pt", "char/bpe.model",
-))
+
+
+def extra_runtime(name: str) -> dict[str, str]:
+    """Keep new deployment files separate from the original frozen selection."""
+    manifest = Path(f"configs/{name}-runtime.sha256")
+    files = {}
+    for line in manifest.read_text().splitlines():
+        digest, path = line.split("  ", 1)
+        if not re.fullmatch(r"(scripts|requirements|results|patches)/[\w-]+\.(py|sh|txt|json|patch)", path):
+            raise ValueError(f"Unexpected runtime path {path}")
+        if path in files or sha256(Path(path)) != digest:
+            raise ValueError(f"{path} differs from {manifest}")
+        files[path] = digest
+    return files
 
 
 def stage(destination: Path, *, gpu: bool = False, hub: bool = False):
@@ -40,32 +53,46 @@ def stage(destination: Path, *, gpu: bool = False, hub: bool = False):
     selection = json.loads(Path("results/selection.json").read_text())
     expected = {**selection["decoder_hashes"], "scripts/nepali.py": selection["normalizer_sha256"]}
     runtime = set()
-    artifacts = []
+    artifacts = {}
     card = "accuracy-card.md" if gpu else "model-card.md"
     entries = {Path("README.md"): Path("docs") / card}
     if gpu or hub:
         runtime.update(GPU_RUNTIME)
         expected["scripts/score.py"] = selection["scorer_sha256"]
-        artifacts.extend(GPU_FILES)
-        entries[Path("requirements/accuracy.txt")] = Path("requirements/accuracy.txt")
+        extra = extra_runtime("selector")
+        frozen = json.loads(Path("results/selector-frozen.json").read_text())
+        if frozen["release_sha256"] != extra["results/selection.json"]:
+            raise ValueError("Selector differs from the original release")
+        for path, digest in frozen["code"].items():
+            if not re.fullmatch(r"scripts/\w+\.py", path) or digest != expected.get(path, digest):
+                raise ValueError(f"{path} differs from the evaluated selector")
+            extra[path] = digest
+        expected.update(extra)
+        runtime.update(extra)
+        artifacts.update(model_files("khuskhus-selector"))
     if hub:
         entries[Path("docs/accuracy-card.md")] = Path("docs/accuracy-card.md")
     if not gpu:
         runtime.update(RUNTIME)
-        rescorer = Rescorer(LM, MODEL, 1)
-        artifacts.extend([MODEL, LM / "config.json", LM / "lm.onnx", LM / "bpe.model"])
-        if rescorer.fusion:
-            artifacts.append(LM / "trigram.bin")
+        extra = extra_runtime("fast")
+        expected.update(extra)
+        runtime.update(extra)
+        artifacts.update(model_files("khuskhus"))
+        artifacts.update(model_files("khuskhus-interview"))
         for chart in CHARTS:
             entries[Path("charts") / chart] = Path("docs/charts") / chart
     for path in runtime:
         if path not in NOTICES and expected.get(path) != sha256(Path(path)):
             raise ValueError(f"{path} differs from the evaluated runtime")
         entries[Path(path)] = Path(path)
-    for path in artifacts:
-        if sha256(path) != selection["files"][str(path)]["sha256"]:
+    for name, digest in artifacts.items():
+        path = Path(name)
+        if sha256(path) != digest:
             raise ValueError(f"{path} differs from the frozen model")
         entries[path] = path
+    if not gpu:
+        for scorer in (LM, SPOKEN):
+            Rescorer(scorer, MODEL, 1)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         target = Path(temp) / "candidate"
