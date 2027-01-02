@@ -1,6 +1,6 @@
 --- a/src/bin/quick.rs
 +++ b/src/bin/quick.rs
-@@ -1,19 +1,58 @@
+@@ -1,47 +1,118 @@
 -//! File-only Nepali transcription for prepared local weights and 16 kHz mono audio.
 +//! Local Nepali file recognition with embedded speech and voice detector weights.
  use nbest::Result;
@@ -21,9 +21,10 @@
 -const HELP: &str = "usage: quick [--json] RECORDING.wav [RECORDING.flac ...]\n\
 -    Run from the repository root after scripts/prepare_fast.py. Use 16 kHz mono audio.";
 +const HELP: &str = "KhusKhus | Offline Nepali transcription\n\
-+Usage: khuskhus [--json] RECORDING.wav [RECORDING.flac ...]\n\
-+       khuskhus [--json] -\n\
++Usage: khuskhus [--threads N] [--json] RECORDING.wav [RECORDING.flac ...]\n\
++       khuskhus [--threads N] [--json] -\n\
 +Use 16 kHz mono WAV/FLAC files or pipe raw 16 kHz mono signed 16-bit little-endian PCM to -.\n\
++--threads sets the CPU thread count from 1 to 16 (default 4).\n\
 +--json includes word start and end times in seconds. Output follows input order.";
 +
 +// The input need not arrive on sample boundaries. Avoid buffering a second
@@ -64,7 +65,44 @@
  
  fn main() -> Result<()> {
      let mut files = env::args_os().skip(1).peekable();
-@@ -28,20 +67,28 @@
+-    if files
+-        .peek()
+-        .is_some_and(|arg| arg == "--help" || arg == "-h")
+-    {
+-        println!("{HELP}");
+-        return Ok(());
++    let mut json = false;
++    let mut threads: Option<usize> = None;
++    while let Some(arg) = files.peek().and_then(|a| a.to_str()) {
++        match arg {
++            "-h" | "--help" => {
++                println!("{HELP}");
++                return Ok(());
++            }
++            "--" => {
++                files.next();
++                break;
++            }
++            "--json" if !json => {
++                files.next();
++                json = true;
++            }
++            "--threads" if threads.is_none() => {
++                files.next();
++                let n = files
++                    .next()
++                    .and_then(|v| v.into_string().ok())
++                    .and_then(|v| v.parse::<usize>().ok())
++                    .filter(|n| (1..=16).contains(n))
++                    .ok_or("--threads requires an integer from 1 to 16")?;
++                threads = Some(n);
++            }
++            "-" => break,
++            s if s.starts_with('-') => return Err(HELP.into()),
++            _ => break,
++        }
+     }
+-    let json = files.next_if(|arg| arg == "--json").is_some();
      if files.peek().is_none() {
          return Err(HELP.into());
      }
@@ -72,11 +110,12 @@
 -        "models/khuskhus-ready/model.tzf",
 -        "upstream/tinyasr/models/silero_vad.onnx",
 -    )?;
+-    models.set_threads(4);
 +    let mut models = Models::load(Files {
 +        asr: include_bytes!("../../model.tzf"),
 +        vad: include_bytes!("../../silero_vad.onnx"),
 +    })?;
-     models.set_threads(4);
++    models.set_threads(threads.unwrap_or(4));
      let mut out = io::stdout().lock();
      for file in files {
 -        let path = Path::new(&file);
