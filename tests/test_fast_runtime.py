@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -45,12 +46,52 @@ class FastRuntimeTests(unittest.TestCase):
         self.bin.chmod(0o700)
         self.model = self.root / "model.tzf.gz"
         self.model.write_bytes(gzip.compress(b"model"))
-        self.flags = ["--model", str(self.model), "--bin", str(self.bin), "--jobs", "2"]
+        vad = self.root / "vad.onnx"
+        vad.touch()
+        self.flags = ["--model", str(self.model), "--vad", str(vad), "--bin", str(self.bin), "--jobs", "2"]
 
     def wav(self, n):
         path = self.root / f"{n}.wav"
         sf.write(path, np.zeros(n, dtype=np.float32), 16000)
         return path
+
+    def cli_failure(self, *args, command="fast", no_site=False):
+        script = ROOT / f"scripts/transcribe_{command}.py"
+        result = subprocess.run(
+            [sys.executable, "-BS" if no_site else "-B", script, *args],
+            cwd=self.root, capture_output=True, text=True, timeout=15, check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertNotIn("Traceback", result.stderr)
+        return result.stderr
+
+    def test_commands_explain_how_to_install_python_dependencies(self):
+        for command in ("fast", "live", "pieces"):
+            with self.subTest(command=command):
+                message = self.cli_failure("clip.wav", command=command, no_site=True)
+                self.assertIn("bash scripts/setup_fast.sh", message)
+                self.assertIn(".venv/bin/python", message)
+
+    def test_cli_names_missing_runtime_files(self):
+        for option, name in (("--model", "speech model"), ("--vad", "voice detector"),
+                             ("--bin", "decoder"), ("--rescore", "scorer")):
+            with self.subTest(option=option):
+                message = self.cli_failure(*self.flags, option, "absent", "clip.wav")
+                self.assertIn(f"Missing {name}", message)
+                self.assertIn("absent", message)
+                self.assertIn("bash scripts/setup_fast.sh", message)
+
+    def test_cli_distinguishes_unreadable_audio_from_a_failed_decoder(self):
+        bad = self.root / "bad.wav"
+        bad.write_bytes(b"not audio")
+        for path in (bad, self.root / "missing.m4a"):
+            message = self.cli_failure(*self.flags, path)
+            self.assertIn(f"Cannot read recording {path}", message)
+            self.assertNotIn("setup_fast", message)
+        message = self.cli_failure(*self.flags, self.wav(8001))
+        self.assertIn("Decoder or scorer failed", message)
+        self.assertIn("bash scripts/setup_fast.sh", message)
 
     def test_multiple_independent_files_and_one_model_in_input_order(self):
         samples = [8000, 9000, 8100, 8500, 8000, 9999]

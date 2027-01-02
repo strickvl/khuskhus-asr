@@ -14,16 +14,18 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import BinaryIO
 
-import numpy as np
 from build_fast import OUTPUT
-from transcribe import (
-    DEFAULT_MODEL,
-    DEFAULT_VAD,
-    Recognizer,
-    load_audio,
-    runtime,
-    validate_result,
-)
+from cpu_cli import check_runtime, cli_errors, read_recording
+
+with cli_errors(__name__):
+    import numpy as np
+    from transcribe import (
+        DEFAULT_MODEL,
+        DEFAULT_VAD,
+        Recognizer,
+        runtime,
+        validate_result,
+    )
 
 CHUNK = 5120  # one 320 ms model update at 16 kHz
 # First convolution needs 32 + 13 filterbank frames. Frame i ends at 160*i + 280.
@@ -137,13 +139,12 @@ def main(argv=None):
         parser.error("Use positive beam and thread counts")
     name = "paced" if args.paced else "live"
     args.bin = args.bin or OUTPUT / "native" / name
-    if not args.bin.is_file():
-        parser.error(f"Build the runner with python scripts/build_fast.py --mode {name}")
+    check_runtime(args.model, args.vad, args.bin)
     args.bin = args.bin.absolute()
 
     with runtime(args) as rec:
         for path in args.audio or [None]:
-            blocks = chunks(load_audio(path)) if path is not None else raw_chunks(sys.stdin.buffer, args.pcm)
+            blocks = chunks(read_recording(path)) if path is not None else raw_chunks(sys.stdin.buffer, args.pcm)
             if not args.json:
                 print("Draft  ", end="", file=sys.stderr, flush=True)
             for row in events(rec, blocks):
@@ -157,4 +158,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    with cli_errors(__name__):
+        main()

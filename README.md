@@ -12,7 +12,7 @@ Our best result on Google’s Nepali read-speech test is **17.74% word error** w
 
 ## Transcribe a recording
 
-On macOS or Linux, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [stable Rust with Cargo](https://rustup.rs/). You’ll also need Bash, Git, curl and gzip. Run these commands once on the computer you’ll use for transcription.
+On macOS or Linux, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [stable Rust with Cargo](https://rustup.rs/). You’ll also need Bash, Git, curl, gzip and a system linker (Xcode Command Line Tools on macOS or `build-essential` on Ubuntu). Run these commands once on the computer you’ll use for transcription.
 
 ```bash
 git clone https://github.com/strickvl/khuskhus-asr.git
@@ -20,7 +20,7 @@ cd khuskhus-asr
 bash scripts/setup_fast.sh
 ```
 
-Replace `recording.m4a` with your own file. WAV, FLAC, MP3, M4A and Ogg all work. This saves the transcript in `recording.txt`.
+You can now disconnect from the internet. Replace `recording.m4a` with your own file. WAV, FLAC, MP3, M4A and Ogg all work. This saves the transcript in `recording.txt`.
 
 ```bash
 .venv/bin/python scripts/transcribe_fast.py recording.m4a > recording.txt
@@ -49,9 +49,19 @@ For long recordings with natural pauses, try splitting at gaps of at least 0.8 s
 .venv/bin/python scripts/transcribe_live.py recording.wav
 ```
 
-For the smallest download, replace `bash scripts/setup_fast.sh` with `bash scripts/setup.sh runtime` and `.venv/bin/python scripts/download.py khuskhus-file`. Then run `.venv/bin/python scripts/transcribe.py recording.wav`. Both setups create a Python 3.12 environment, fetch a 2.10 MiB voice detector and check the downloaded weights against the evaluation hashes.
+For the [smallest download](docs/fast.md#set-up-once), replace `bash scripts/setup_fast.sh` with these three commands. You can still use `transcribe_fast.py` for plain files. This skips the second passes, live previews and standalone program.
+
+```bash
+bash scripts/setup.sh runtime
+.venv/bin/python scripts/download.py khuskhus-file
+.venv/bin/python scripts/build_fast.py --mode file
+```
+
+Both setups create a Python 3.12 environment, fetch the voice detector and check the downloaded weights against the evaluation hashes.
 
 </details>
+
+The [clean-install test](.github/workflows/clean-install.yml) uses one public [Google FLEURS](https://huggingface.co/datasets/google/fleurs) recording ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). With networking blocked, it checks that the same clip produces identical text before and after two seconds of silence, and that silence produces no text.
 
 ## How accurate is it?
 

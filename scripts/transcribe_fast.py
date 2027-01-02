@@ -17,15 +17,17 @@ from pathlib import Path
 from queue import SimpleQueue
 
 from build_fast import OUTPUT, PATCHES
-from transcribe import (
-    Recognizer,
-    decode,
-    decode_at_pauses,
-    load_audio,
-    options,
-    pause_boundaries,
-    runtime,
-)
+from cpu_cli import check_runtime, cli_errors, read_recording
+
+with cli_errors(__name__):
+    from transcribe import (
+        Recognizer,
+        decode,
+        decode_at_pauses,
+        options,
+        pause_boundaries,
+        runtime,
+    )
 
 
 def binary_path(variant: str, rescore: bool) -> Path:
@@ -81,7 +83,7 @@ def transcribe(
         raise ValueError("At least one decoder is required")
 
     def run(rec, path):
-        pcm = load_audio(path)
+        pcm = read_recording(path)
         if rec.mode == "draft":
             from transcribe_live import replay
 
@@ -124,7 +126,7 @@ def _ordered(decoders, items, run) -> Iterator[dict]:
 
 def parallel_segments(args: argparse.Namespace, path: Path, detector) -> dict:
     """Decode independent turns from one recording, at exactly the usual cuts."""
-    pcm = load_audio(path)
+    pcm = read_recording(path)
     started = time.perf_counter()
     bounds = chain([0], pause_boundaries(pcm, detector), [len(pcm)])
     pieces = (pcm[a:b] for a, b in pairwise(bounds))
@@ -167,16 +169,22 @@ def main(argv=None):
         p.error("--jobs and --threads must be positive")
     if args.mode == "stream" and (args.rescore or args.split_on_pauses):
         p.error("Rescoring and splitting on pauses require file mode")
+    args.bin = args.bin or binary_path(args.variant, bool(args.rescore))
+    check_runtime(args.model, args.vad, args.bin, args.rescore)
     detector = None
     if args.split_on_pauses:
         import onnxruntime as ort
 
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = opts.inter_op_num_threads = 1
-        detector = ort.InferenceSession(str(args.vad), opts, providers=["CPUExecutionProvider"])
+        try:
+            detector = ort.InferenceSession(str(args.vad), opts, providers=["CPUExecutionProvider"])
+        except Exception as exc:
+            raise ValueError(f"Cannot load voice detector {args.vad}. {exc}") from exc
     for row in results(args, detector):
         print(json.dumps(row, ensure_ascii=False) if args.json else row["text"], flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    with cli_errors(__name__):
+        main()

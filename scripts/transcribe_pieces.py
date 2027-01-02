@@ -8,11 +8,14 @@ import math
 import struct
 from pathlib import Path
 
-import numpy as np
 from build_fast import OUTPUT, ROOT
-from rescore import sha256
-from transcribe import DEFAULT_MODEL, DEFAULT_VAD, Recognizer, load_audio
-from transcribe_fast import fast_runtime
+from cpu_cli import check_runtime, cli_errors, read_recording
+
+with cli_errors(__name__):
+    import numpy as np
+    from rescore import sha256
+    from transcribe import DEFAULT_MODEL, DEFAULT_VAD, Recognizer
+    from transcribe_fast import fast_runtime
 
 CHOICE = "4b6b8c7e5d7859d76eaadcad02da3ccd5f3a035d2927cabbdc8f36c47f6239ff"
 VAD = "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
@@ -20,15 +23,14 @@ VAD = "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
 
 def settings(threads: int, stock: bool) -> argparse.Namespace:
     spoken = ROOT / "models/khuskhus-ne-spoken"
+    binary = OUTPUT / "native/pieces"
+    check_runtime(DEFAULT_MODEL, DEFAULT_VAD, binary, spoken)
     choice = ROOT / "results/spoken-choice.json"
     if sha256(choice) != CHOICE or sha256(DEFAULT_VAD) != VAD:
         raise ValueError("Expected the original interview settings and voice detector")
     for filename, digest in json.loads(choice.read_text())["files"].items():
         if sha256(spoken / filename) != digest:
             raise ValueError(f"Incorrect interview scorer file {filename}")
-    binary = OUTPUT / "native/pieces"
-    if not binary.is_file():
-        raise FileNotFoundError("Run python scripts/build_fast.py --mode pieces")
     return argparse.Namespace(bin=binary, mode="file", beam=32, model=DEFAULT_MODEL,
                               vad=DEFAULT_VAD, rescore=spoken, threads=threads, stock_rescore=stock)
 
@@ -74,9 +76,10 @@ def main() -> None:
         parser.error("--threads must be positive")
     with fast_runtime(settings(args.threads, args.stock_rescore)) as rec:
         for path in args.audio:
-            row = decode(rec, load_audio(path))
+            row = decode(rec, read_recording(path))
             print(json.dumps(row, ensure_ascii=False) if args.json else row["text"], flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    with cli_errors(__name__):
+        main()
