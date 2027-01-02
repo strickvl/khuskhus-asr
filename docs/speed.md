@@ -1,5 +1,7 @@
 # Local CPU benchmark
 
+These are the original CPU timings. See [Faster offline transcription](fast.md) for the current decoder, the standalone program and comparisons on Apple and AMD processors.
+
 Run from the repository root on Linux or macOS with the prepared Nepali FLEURS development manifest, WAV files and local model files. The benchmark opens local files only. It saves no audio or per-clip transcripts. Keep the report private, since it includes CPU details, timing measurements and fingerprints of the inputs and outputs.
 
 ## Selected models on Apple silicon

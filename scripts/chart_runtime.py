@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["matplotlib==3.10.8"]
 # ///
-"""Draw the experimental CPU comparison from aggregate results only."""
+"""Draw the CPU comparison from aggregate results only."""
 from __future__ import annotations
 
 from charts import BASE, GRID, INK, MUTED, OUTPUT, RESCORE, label, panel, report, save
@@ -50,7 +50,7 @@ def speed(hosts):
             ax.add_patch(Rectangle((373, y + offset), scale * value, 11, color=color, lw=0))
         label(ax, 730, y, f"{old:.2f} s", 14, MUTED, False, "right")
         label(ax, 914, y, f"{new:.2f} s", 14, RESCORE, True, "right")
-    label(ax, 26, height - 31, "Both runners used the same weights in each pair. The interview scorer is experimental.",
+    label(ax, 26, height - 31, "Each pair used the same weights. Times include reading and converting the audio.",
           12, MUTED)
     return ax
 

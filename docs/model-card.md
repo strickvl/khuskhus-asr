@@ -24,37 +24,48 @@ datasets:
 
 # KhusKhus (खुसखुस)
 
-**Nepali speech to Devanagari text, offline on a CPU.** KhusKhus uses a 35 MiB TinyASR fine-tune. Start with file mode for interviews. For someone reading aloud, an optional Nepali text model can pick a better transcript from a list of alternatives.
+**Transcribe Nepali on your laptop.** KhusKhus turns speech into Devanagari text using a **35 MiB** speech model. After setup, the CPU tools work offline. Recordings stay on your machine.
 
-[Code and training recipe](https://github.com/strickvl/khuskhus-asr) · [Test results](https://github.com/strickvl/khuskhus-asr/blob/main/docs/results.md) · [Speech weights](https://huggingface.co/strickvl/khuskhus-asr/resolve/main/models/khuskhus-ne.tzf.gz)
+[GitHub](https://github.com/strickvl/khuskhus-asr) · [Speech weights](https://huggingface.co/strickvl/khuskhus-asr/resolve/main/models/khuskhus-ne.tzf.gz) · [Full evaluation](https://github.com/strickvl/khuskhus-asr/blob/main/docs/results.md) · [Training recipe](https://github.com/strickvl/khuskhus-asr/blob/main/docs/training.md)
 
-On all 726 Nepali FLEURS test recordings, word error fell from **32.66%** for the original TinyASR-ne to **23.80%** for KhusKhus. Rescoring brought it down to **20.85%**. This test covers read speech. For mixed Nepali and English, especially if you need English words written in Latin script, see the limitations below.
+| Choose this for | Model files | Measured result |
+|---|---:|---|
+| A quick draft on a CPU | 35.27 MiB | 20 short recordings in 1.53 seconds on an M5 Pro |
+| [Interviews](https://github.com/strickvl/khuskhus-asr/blob/main/docs/interviews.md) | 44.35 MiB | 17.47% word error on 4,560 IndicVoices clips from India |
+| Reading aloud | 53.08 MiB | 20.85% word error on 726 Nepali FLEURS clips |
+| [Short read speech on an NVIDIA GPU](https://github.com/strickvl/khuskhus-asr/blob/main/docs/accuracy-card.md) | 92.53 MiB plus two external speech models | 17.74% word error on the same FLEURS clips |
 
-![Word error on Nepali FLEURS for compact recognizers. KhusKhus scored 23.80% in file mode and 20.85% with rescoring.](charts/compact.png)
-
-The speech model is **35.27 MiB**, or **53.08 MiB** including the offline language files. Both modes also need a 2.10 MiB Silero voice detector downloaded at setup. These are file sizes. The decoder, audio and working buffers use additional memory.
+The first three modes share the same speech weights. Each CPU setup also needs a 2.10 MiB voice detector. The GPU system uses OmniASR and IndicConformer. Its setup requires a separate download of roughly 31 GB for OmniASR alone. File sizes exclude the runtime and working memory.
 
 ## Run locally
 
-The `.tzf.gz` file needs the TinyASR runtime. A standard Transformers pipeline cannot load this format. Use macOS or Linux with Bash, [uv](https://docs.astral.sh/uv/getting-started/installation/), [stable Rust with Cargo](https://rustup.rs/), Git, curl and gzip.
+Use macOS or Linux with Bash, [uv](https://docs.astral.sh/uv/getting-started/installation/), [stable Rust with Cargo](https://rustup.rs/), Git, curl and gzip. The `.tzf.gz` speech weights need the TinyASR runtime. A standard Transformers pipeline cannot load them.
 
-To get the full inference package, including the optional research files, use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli). To download just the compact models, follow the [GitHub quickstart](https://github.com/strickvl/khuskhus-asr#transcribe-a-recording).
+Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) for the complete package. For just the CPU files, use the [GitHub quickstart](https://github.com/strickvl/khuskhus-asr#transcribe-a-recording).
 
-```sh
+```bash
 hf download strickvl/khuskhus-asr --local-dir khuskhus-asr
 cd khuskhus-asr
-bash scripts/setup.sh nbest
-source .venv/bin/activate
-python scripts/transcribe.py speech.wav
-python scripts/transcribe.py --rescore models/khuskhus-ne-lm speech.wav
+bash scripts/setup_fast.sh
+.venv/bin/python scripts/transcribe_fast.py recording.m4a
 ```
 
-Replace `speech.wav` with your own recording. To verify the download, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Setup downloads dependencies, the pinned Rust runtime and the Silero voice detector. The programs then work offline. The CLI loads each recording into memory, converts it to 16 kHz mono and prints one result per input. It leaves the recording unchanged.
+Replace `recording.m4a` with your own file. The command reads the recording into memory, converts it to 16 kHz mono and prints one transcript per input. It leaves the recording unchanged. Setup builds the decoder for your CPU and downloads its dependencies and the Silero voice detector. To check the package, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
 
-- File mode can use surrounding speech to revise a transcript. It uses a beam width of four by default.
-- Offline rescoring adds a trigram during decoding and a neural language model after decoding. Keep the matching model and language files together.
-- For long files with pauses, try `--split-on-pauses` after the `nbest` setup. It makes a separate recognition pass on each side of a detected pause of at least 0.8 seconds. It keeps all the audio. The voice detector may miss a pause or split a sentence in the wrong place. With `--json`, check `segment_count` to see how many pieces it decoded.
-- `python scripts/transcribe.py --mode stream --json speech.wav` replays a file through a live session in 320 ms chunks. It returns the final transcript, preview counts and the amount of audio needed for the first preview. The final pass can change earlier guesses.
+**For a second pass**, choose the text model that fits the recording. The first command is for interviews. The second is for reading aloud. Both choose from up to 64 transcripts.
+
+```bash
+.venv/bin/python scripts/transcribe_fast.py --rescore models/khuskhus-ne-spoken interview.m4a
+.venv/bin/python scripts/transcribe_fast.py --rescore models/khuskhus-ne-lm reading.wav
+```
+
+**For word timestamps**, use the standalone command with a 16 kHz mono WAV or FLAC file. It includes the speech model and voice detector. It uses four CPU threads by default and accepts `--threads 1` through `--threads 16`.
+
+```bash
+tools/fast/native/khuskhus --json recording.wav
+```
+
+For longer recordings with natural pauses, try `--split-on-pauses` with the Python command. Check the boundaries because a pause can split a sentence. For [live drafts](https://github.com/strickvl/khuskhus-asr/blob/main/docs/fast.md#see-words-as-you-speak), run `.venv/bin/python scripts/transcribe_live.py recording.wav`. Let the final text replace earlier guesses.
 
 ## Where to use it
 
@@ -62,50 +73,53 @@ Try it for private drafts, search and personal notes. Check names, numbers, acro
 
 ## Evaluation
 
-We selected the weights and settings on 305 Nepali FLEURS development recordings, then evaluated the exported CPU decoder on **all 726 [Nepali FLEURS test recordings](https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ne_np)**. These contain 13,385 words across 343 distinct prompts, including multiple readings. The source labels all 726 recordings male. This test measures read speech.
+We selected the original compact weights and settings on 305 Nepali FLEURS development recordings. We then evaluated the exported CPU decoder on **all 726 [Nepali FLEURS test recordings](https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ne_np)**. These contain 13,385 words across 343 distinct prompts, including multiple readings. The source labels all 726 recordings male. This test measures read speech.
+
+Word error rate (WER) counts missing, extra and incorrect words per 100 reference words. Lower is better. KhusKhus made **27% fewer word errors** than TinyASR-ne at almost the same size.
+
+![KhusKhus scored 23.80% at 35.27 MiB and 20.85% with the reading model at 53.08 MiB. TinyASR-ne scored 32.66% and 28.05% respectively.](charts/compact.png)
 
 | CPU decoder | Word errors | Word error rate | Character error rate |
 |---|---:|---:|---:|
 | [TinyASR-ne](https://github.com/strickvl/khuskhus-asr/blob/main/docs/baselines.md#historical-checkpoint), file | 4,372 | 32.66% | 12.75% |
 | KhusKhus, file | 3,185 | 23.80% | 7.92% |
-| KhusKhus, stream final | 3,190 | 23.83% | 7.94% |
+| KhusKhus, original stream final | 3,190 | 23.83% | 7.94% |
 | TinyASR-ne, matched offline search | 3,755 | 28.05% | 11.57% |
-| KhusKhus, offline rescoring | 2,791 | **20.85%** | **7.35%** |
+| KhusKhus, reading model | 2,791 | **20.85%** | **7.35%** |
 
-Both offline runs used a beam of 32, up to 64 candidates, vocabulary-specific trigrams learned from the same text and the same neural text model. The change from TinyASR-ne to KhusKhus was −8.87 percentage points in file mode and −7.20 with offline scoring. The 95% paired bootstrap intervals were −9.91 to −7.86 and −8.27 to −6.21 respectively, using 10,000 draws grouped by prompt.
+The two read-speech rescoring runs used a beam of 32, up to 64 candidates, vocabulary-specific trigrams learned from the same text and the same neural text model. The change from TinyASR-ne to KhusKhus was −8.87 percentage points in file mode and −7.20 with offline scoring. The 95% paired bootstrap intervals were −9.91 to −7.86 and −8.27 to −6.21 respectively, using 10,000 draws grouped by prompt.
 
 The Linux evaluation folds case, normalizes to NFC, maps Devanagari digits to ASCII, ignores format controls and separates punctuation. It retains letters, vowel marks, viramas and numbers. Character errors count Unicode code points including spaces. We count all insertions, substitutions and deletions. The offline result used each original file without splitting on pauses.
 
-For the 193 clips containing a digit or Latin letter, offline word error was 25.33%, compared with 19.05% on the other 533. These are whole-clip scores. Review numbers and mixed-language material against the audio. The live decoder showed at least one preview for all 726 clips. The median first preview followed 1.28 seconds of audio. The result above scores the final transcript only.
+For the 193 clips containing a digit or Latin letter, the reading model’s WER was 25.33%, compared with 19.05% on the other 533. These are whole-clip scores. Review numbers and mixed-language material against the audio.
 
 ### Other recordings
 
-![Rescoring helped on the four read-speech tests. File mode performed better on IndicVoices, calls and mixed lectures.](charts/recordings.png)
+**Use the interview model for short stretches of spontaneous speech.** It saved 546 word errors on 4,560 IndicVoices clips, reducing WER from 18.35% to **17.47%**. The reading model raised it to 19.97%. On conversation alone, the three results were 22.31% for file mode, 21.58% for interviews and 25.45% for reading. The 19 test speakers were all in India. Evidence is weaker for [long interviews](https://github.com/strickvl/khuskhus-asr/blob/main/docs/interviews.md#continuous-speech).
 
-The same frozen settings gave the following word error rates in percent. All recordings count, including empty outputs. Each offline column uses the matching decoder and text scoring setup for that speech model.
+![The reading model helped most on FLEURS, PVSpeech and OpenSLR 54. The interview model helped most on OpenSLR 43 and IndicVoices. All three CPU modes struggled with phone calls, mixed-language lectures and podcasts.](charts/second-pass.png)
 
-| Recording set | Clips | TinyASR-ne file | KhusKhus file | TinyASR-ne offline | KhusKhus offline |
-|---|---:|---:|---:|---:|---:|
-| PVSpeech, two speakers | 50 | 18.35 | 14.89 | 14.36 | 11.17 |
-| OpenSLR 43, women reading | 2,064 | 24.15 | 21.69 | 20.93 | 19.79 |
-| OpenSLR 54, four reserved speakers | 1,105 | 15.19 | 15.41 | 17.29 | 13.89 |
-| IndicVoices, 19 reserved speakers | 4,560 | 17.74 | 18.35 | 21.60 | 19.97 |
-| NepTel v0.2, telephone | 78 | 50.06 | 43.11 | 48.51 | 43.56 |
-| NepASR-Bench, mixed-language lectures | 300 | 53.05 | 51.96 | 52.94 | 52.38 |
+All recordings count, including empty transcripts. On IndicVoices, file mode returned an empty transcript on 35 clips, interview mode on 38 and the reading model on 108. Check for omissions on short clips.
 
-**Use file mode first for conversation.** On the conversational part of IndicVoices, word error rose from 22.31% to 25.45% with offline rescoring. The text model also hurt on the telephone and mixed-language sets. On the full IndicVoices test, file mode returned an empty transcript on 35 clips and offline mode on 108, usually very short clips. Check for omissions.
+**Avoid this model when English words must stay in Latin script.** On [10,214 Nepali-English podcast clips from Nepal](https://github.com/strickvl/khuskhus-asr/blob/main/docs/podcasts.md), all three modes scored near 61% WER. None matched any of the 46,800 Latin-script words exactly. This measure gives no credit for writing an English term phonetically in Devanagari. A separate bilingual TinyASR v3 benchmark scored 36% WER with the same decoder.
 
-**Avoid this model when English words must stay in Latin script.** On the 300 NepASR-Bench lecture clips, neither compact mode emitted any Latin letters. Both matched zero of the 2,365 Latin-script tokens under the benchmark's v0 rules. This measure gives no credit for writing an English term phonetically in Devanagari. The model did produce Latin letters on some FLEURS recordings.
-
-The [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) and [OpenSLR 54](https://www.openslr.org/54/) tests are project holdouts within larger collections. Our training excluded those speaker groups and matching prompts. The training histories of other systems may overlap. [OpenSLR 43](https://www.openslr.org/43/) contains women reading. [PVSpeech](https://huggingface.co/datasets/ampixa/pvspeech) and [NepTel](https://huggingface.co/datasets/ampixa/neptel) are small samples. The [NepASR-Bench](https://huggingface.co/datasets/DontHash/nepasr-bench) lecture transcripts are silver labels and may contain errors. We applied the same text rules as for FLEURS in every row.
+The [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) and [OpenSLR 54](https://www.openslr.org/54/) tests are project holdouts within larger collections. Our training excluded those speaker groups and matching prompts. The training histories of other systems may overlap. [OpenSLR 43](https://www.openslr.org/43/) contains women reading. [PVSpeech](https://huggingface.co/datasets/ampixa/pvspeech) and [NepTel](https://huggingface.co/datasets/ampixa/neptel) are small samples. The [NepASR-Bench](https://huggingface.co/datasets/DontHash/nepasr-bench) lecture transcripts are silver labels and may contain errors. See the [comparison protocol](https://github.com/strickvl/khuskhus-asr/blob/main/docs/protocol.md) for scoring rules and limitations.
 
 ## Speed and portability
 
-![Median CPU throughput on a four-thread Apple M5 Pro benchmark. File mode reached 77.86× real time, rescoring 26.25× and live replay 4.89×.](charts/speed.png)
+![Time to transcribe 20 short recordings fell from 2.90 to 1.53 seconds on an Apple M5 Pro and from 3.06 to 1.66 seconds on a Ryzen 9 7950X. Both second passes also ran faster.](charts/fast.png)
 
-On an Apple M5 Pro with four decoder threads, file mode processed 77.86 seconds of audio per second, offline rescoring 26.25 and live replay 4.89. These are medians over six rounds on 20 short development clips (220.56 seconds). Timings include file reading and conversion after one warm-up clip. Live replay feeds the chunks as fast as possible. Longer recordings and other hardware can behave differently.
+We measured eight warm runs on four CPU threads, including file reading and conversion. The 20 recordings contained 220.56 seconds of speech. The medians above describe a batch of short files. For longer audio, see [measurements on real interviews](https://github.com/strickvl/khuskhus-asr/blob/main/docs/fast.md#how-much-time-do-you-save-on-a-real-interview). The live decoder needed a median 1.42 seconds of audio for its first draft on the development recordings.
 
-On the full test, macOS file WER was 23.77% and offline WER was 20.85%. Despite the same total word error count as Linux in offline mode, 65 of 726 normalized transcripts differed across the native builds.
+On each machine the fast decoder reproduced the original file and reading transcripts on all 1,031 development and test recordings. Results can vary between CPUs. On the full test, macOS file WER was 23.77% and reading WER was 20.85%. Despite the same total word error count as Linux with the reading model, 65 of 726 normalized transcripts differed across the native builds.
+
+## GPU transcript selector
+
+On the same 726 FLEURS clips, the [GPU selector](https://github.com/strickvl/khuskhus-asr/blob/main/docs/selector.md) reduced WER from 18.15% to **17.74%**. It saved 54 errors by choosing among OmniASR transcripts using Nepali text models and a second check against the audio. Telephone WER was 85.65%, with frequent repetitions.
+
+On [LTDI’s one-hour comparison](https://github.com/strickvl/khuskhus-asr/blob/main/docs/ltdi.md), the selector scored 16.88% against 16.44% for ElevenLabs Scribe v3. LTDI uses 334 of those same recordings and scores them differently.
+
+The download includes the selector’s text models in `models/khuskhus-accuracy/` and `data/selector/`. Follow the [GPU installation guide](https://github.com/strickvl/khuskhus-asr/blob/main/docs/accuracy-card.md#run-locally) for the external speech models, Linux requirements and lower-memory command. The CPU recognizer runs independently of these files.
 
 ## Model and training
 
@@ -113,9 +127,9 @@ We started from [Telegram's Bengali TinyASR checkpoint](https://huggingface.co/T
 
 We then ran 2,716 small updates on 24,285 screened training examples, optimizing the probability of their reference transcripts. The selected export uses 192 training recordings to calibrate quantization. It contains 63.87 million model values across 570 tensors. About 93% of those values are 4-bit integers. Other layers use 8-bit integers or 32-bit floats. The four auxiliary training tensors are absent from this file.
 
-The optional offline mode uses a trigram table during search and a 4.62 million parameter Transformer to rank up to 64 transcripts. It searches with a beam width of 32. The text model learns from filtered web text and then from a mixture of web text and 1,500 distinct FLEURS training prompts. The same speech model powers all compact modes.
+The reading model uses a trigram table during search and a 4.62 million parameter Transformer to rank up to 64 transcripts. It searches with a beam width of 32. The text model learns from filtered web text and then from a mixture of web text and 1,500 distinct FLEURS training prompts.
 
-The [separate GPU experiment](https://github.com/strickvl/khuskhus-asr/blob/main/docs/accuracy-card.md) uses the text models in `models/khuskhus-accuracy/` and a separate 31 GB download of OmniASR. It scored 18.15% WER on FLEURS but repeated phrases on phone calls. The compact recognizer needs none of these files.
+The [interview scorer](https://github.com/strickvl/khuskhus-asr/blob/main/docs/interviews.md) learned from 167,118 transcribed IndicVoices training clips. Its search omits the trigram table. We calibrated the settings on seven connected groups of development speakers and checked them on seven other groups before scoring the test speakers. The measurement combines both changes to search and text scoring.
 
 ## Data
 

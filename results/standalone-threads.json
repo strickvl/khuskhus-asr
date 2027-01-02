@@ -1,5 +1,5 @@
 {
-  "description": "Apple M5 Pro, one fresh command per recording, JSON output. Long runs alternate the original four-thread executable and the updated executable at eight threads. Short runs include both executables at four threads and the update at eight. See docs/fast.md.",
+  "description": "Apple M5 Pro, one fresh command per recording or batch, JSON output. Long runs alternate the original four-thread executable and the updated executable at eight threads. Short runs include both executables at four threads and the update at eight. See docs/fast.md.",
   "timing": {
     "build": "de6129b63c6a401e864d48ae95fb5693300721a750348c9d458b7f02bf52a156",
     "control": "df2fa653cd6d850ac3d2f2b10b05c9bdbe3dba9e2b830c0081050dfdf23cb13b",

@@ -1,0 +1,51 @@
+{
+  "scope": "Selector scoring only, using the original Linux OmniASR development candidates. No new GPU search or test-set evaluation.",
+  "split": "dev_fleurs",
+  "lock_sha256": "919499becf52fde032a06f583c5e7990b403b3aa40065cdcb0b1200f09fa4a62",
+  "inputs": {
+    "manifest_sha256": "6538bef2b9a7a2e7a1e9cfd84d61d7e10e33076e0ab86579d90632ddca112f89",
+    "nbest_sha256": "e2b4119dd3001d360d649cfbd0a92efc3d4b1946c8976d787b15035f3c88167b",
+    "neutral": 39,
+    "features": {
+      "base": "091c90e3f2d5b65ee980e7bf93de100d9b58e5d360889e1eb652940c4bbcc6b5",
+      "style": "7a64465be1f755cda8a92dec8ff92fd758d33754b3c15c493878fc798c8fc93d",
+      "indic": "2071802a90025d3d743d251ba695880ff21a87936b32bc5b8ee099d813aa3ffa"
+    }
+  },
+  "reference_predictions_sha256": "48021061a6003e1006ec299b7915fe6de7b80b31a05b13e417124d7779c9eb33",
+  "host": {
+    "cpu": "Apple M5 Pro",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "cpu_threads": 2,
+    "packages": {
+      "onnxruntime": "1.32.0",
+      "onnx-asr": "0.14.0",
+      "torch": "2.9.1",
+      "numpy": "2.5.5",
+      "sentencepiece": "0.2.3",
+      "soundfile": "0.14.0"
+    }
+  },
+  "procedure": [
+    "Check the candidate, reference, feature and manifest hashes in results/selector-frozen.json.",
+    "Rebuild each pool with view_pool.pool_views from its saved view_score values. Require identical raw hypotheses, order, ranks and metadata. Verify the absolute score deltas are below 1e-12.",
+    "For each list use Selector.choose with the original waveform, the hash-checked text models and the quantized IndicConformer CPU encoder. Compare the chosen raw text with the original selector prediction. Count word edits after the project normalization.",
+    "For the same complete candidates, repeat select with just the CTC column replaced by the corresponding recorded Linux ctc_logp values. Also check the reverse intervention on the differing predictions."
+  ],
+  "clips": 305,
+  "words": 5216,
+  "pools_with_roundoff": 4,
+  "max_pool_score_difference": 2.220446049250313e-16,
+  "linux_word_errors": 898,
+  "mac_word_errors": 901,
+  "changed_choices": 3,
+  "mac_with_linux_ctc": {
+    "matches_linux": 305
+  },
+  "linux_with_mac_ctc_on_changed_choices": {
+    "matches_mac": 3,
+    "checked": 3
+  },
+  "conclusion": "Substituting the audio scores accounts for all three changes on this replay. The experiment does not isolate a particular kernel or hardware cause."
+}
